@@ -230,6 +230,15 @@ def other_readme(sem, w, folder: Path) -> str:
                 "- reproducible code under this folder", "- the report", "- a 15-minute talk",
                 "- one human review: ask a supervisor or colleague to read the report", ""]
     status = "" if is_ready(folder) else "\n**Materials:** outline only — the detailed brief, rubric and exam specification are not written yet\n"
+    if is_ready(folder):
+        names = [("brief.md", "how the week runs, the exam specification, the oral pool, what to do below the mark"),
+                 ("sample_gate.md", "one complete written paper"),
+                 ("solutions/sample_gate_solutions.md", "its solutions"),
+                 ("solutions/rubric.md", "rubrics for the written and the oral part"),
+                 ("diagnostic_part_c.md", "diagnostic for the next part"),
+                 ("report_template.md", "template for the report")]
+        present = [f"- [`{n}`]({n}): {what}" for n, what in names if (ROOT / folder / n).exists()]
+        body += ["## Materials", "", *present, ""]
     return "\n".join([GENERATED, "", f"# {w['id']} — {w['title']}", "", sem["title"], status, *body,
                       f"[Syllabus]({depth}SYLLABUS.md)", ""])
 

@@ -39,6 +39,6 @@ def run(week: Path) -> bool:
 
 
 if __name__ == "__main__":
-    weeks = [Path(a).resolve() for a in sys.argv[1:]] or sorted({p.parent for p in ROOT.glob("**/*_master.py")})
+    weeks = [Path(a).resolve() for a in sys.argv[1:]] or sorted({p.parent for p in ROOT.glob("**/*_master.py")} | {p.parent.parent for p in ROOT.glob("*/*/tests/test_*.py")})
     ok = all([run(w) for w in weeks])
     sys.exit(0 if ok else 1)

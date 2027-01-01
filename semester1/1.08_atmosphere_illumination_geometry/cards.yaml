@@ -1,0 +1,33 @@
+- q: "In-band radiance at a sensor h metres above the target."
+  a: "\\(L_{in}^s=\\frac{rE_{in}}{\\pi}t_r+F\\,t_F\\): reflected sunlight and fluorescence have different band transmittances, \\(t_r=\\overline{E\\,T_\\uparrow}/\\overline{E}\\) and \\(t_F=\\overline{T_\\uparrow}\\)."
+  tags: [atmosphere, fld]
+- q: "Error of F when the path to the sensor is ignored."
+  a: "\\(-G(1-t_r)-F(1-t_F)/(1-d)\\). Teaching model: -6 % at 10 m, -18 % at 30 m, -60 % at 100 m."
+  tags: [atmosphere, fld]
+- q: "Exact path correction, and what a ground reference seen from flight height provides."
+  a: "\\(F=(L_{in}^s-d\\,t_r L_{out})/(t_F-d\\,t_r)\\). The reference gives \\(d\\,t_r\\) directly; it cannot give \\(t_F\\), leaving a scale error (-6 % at 100 m)."
+  tags: [atmosphere, fld]
+- q: "Why is fluorescence absorbed more strongly than reflected sunlight on the same path?"
+  a: "Sunlight has lost its line cores on the way down and is absorbed only in the wings. Fluorescence is emitted with a smooth spectrum and meets the full line absorption. Model: five times more."
+  tags: [atmosphere]
+- q: "Why does a band not follow Beer–Lambert's law?"
+  a: "Its transmittance is a mean of exponentials with very different coefficients. Saturated line cores stop absorbing; a saturated Lorentzian line absorbs as \\(2\\sqrt{S\\gamma u}\\). The log–log slope falls from 1 towards 1/2."
+  tags: [atmosphere]
+- q: "Sensitivity of the corrected F to the height above the target."
+  a: "\\(\\delta F=(G\\kappa_r+F\\kappa_F/(1-d))\\,\\delta h\\approx 0.009\\) per metre: 16 m for 10 % of F. Height above the target: terrain and canopy count."
+  tags: [atmosphere, fld]
+- q: "How does the band depth change with the sun, and for how long is one determination valid?"
+  a: "\\(-\\ln d\\approx a\\,m^b\\) with b between 1/2 and 1 (model: 0.58). About -0.5 % per degree at 30 degrees; tolerance 0.27 degrees: one to three minutes."
+  tags: [atmosphere, fld]
+- q: "Does a change of irradiance bias the FLD?"
+  a: "Not through brightness: only the ratio d enters. It does when the spectral shape changes, that is when the mixture of direct and diffuse light changes."
+  tags: [fld, illumination]
+- q: "Error of F for a partly shaded pixel processed with a sunlit reference's depth."
+  a: "\\((1-s)\\,q(1-q)\\,\\Delta\\,rE_{out}/(\\pi(1-d))\\): proportional to the shaded fraction, to the depth difference between diffuse and direct light, and largest at a diffuse share of one half."
+  tags: [illumination, fld]
+- q: "Why does the BRDF not bias the FLD?"
+  a: "It multiplies both bands by the same factor if it does not depend on wavelength over 3 nm, and cancels like any factor on the reflectance. Geometry enters through the sunlit fraction and the emission's own directionality."
+  tags: [illumination, fld]
+- q: "INTEGRATIVE. List what changes the band depth between its determination and its use, with the tolerance for 10 % of F, and the single measure that meets most of them."
+  a: "Sun angle (0.27 degrees, about 2 min); column pressure if modelled (1.4 hPa); height above target (16 m); diffuse share and shade (illustrative: 0.017 and 0.13). Measure: a non-fluorescent reference seen by the same pixels, from flight height, every few minutes, interpolated in time. Left to a model: the absorption of fluorescence itself, and per-pixel shade."
+  tags: [integrative, fld, atmosphere]

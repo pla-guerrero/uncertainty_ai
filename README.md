@@ -57,7 +57,7 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 ## Progress
 
 <!-- progress:start -->
-5 of 75 entries have full materials; the rest are outlines.
+10 of 75 entries have full materials; the rest are outlines.
 
 | Week | Topic | Materials |
 |---|---|---|
@@ -67,11 +67,11 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 | 1.2 | [Probability toolkit and concentration](semester1/1.02_probability_toolkit_and_concentration/) | ready |
 | 1.3 ◆ | [Frequentist inference and resampling](semester1/1.03_frequentist_inference_and_resampling/) | ready |
 | 1.4 ◆ | [Testing, multiple testing, e-values](semester1/1.04_testing_multiple_testing_e_values/) | ready |
-| 1.5 ◆ | [Camera model and noise](semester1/1.05_camera_model_and_noise/) | outline |
-| 1.6 ◆ | [Calibration chain, traceability, error correlation](semester1/1.06_calibration_chain_traceability_error_correlation/) | outline |
-| 1.7 ◆ | [Retrieval theory: anatomy of the FLD error](semester1/1.07_retrieval_theory_anatomy_of_the_fld/) | outline |
-| 1.8 | [Atmosphere, illumination, geometry](semester1/1.08_atmosphere_illumination_geometry/) | outline |
-| 1.C | [Consolidation and gate](semester1/1.08c_consolidation_gate/) | outline |
+| 1.5 ◆ | [Camera model and noise](semester1/1.05_camera_model_and_noise/) | ready |
+| 1.6 ◆ | [Calibration chain, traceability, error correlation](semester1/1.06_calibration_chain_traceability_error_correlation/) | ready |
+| 1.7 ◆ | [Retrieval theory: anatomy of the FLD error](semester1/1.07_retrieval_theory_anatomy_of_the_fld/) | ready |
+| 1.8 | [Atmosphere, illumination, geometry](semester1/1.08_atmosphere_illumination_geometry/) | ready |
+| 1.C | [Consolidation and gate](semester1/1.08c_consolidation_gate/) | ready |
 | 1.9 ◆ | [Bayesian inference](semester1/1.09_bayesian_inference/) | outline |
 | 1.10 ◆ | [Hierarchical models, empirical Bayes, model comparison](semester1/1.10_hierarchical_models_empirical_bayes_model_comparison/) | outline |
 | 1.11 ◆ | [Information theory and proper scoring rules](semester1/1.11_information_theory_and_proper_scoring_rules/) | outline |

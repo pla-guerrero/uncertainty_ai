@@ -4,8 +4,6 @@
 
 Semester 1 — Foundations and the measurement
 
-**Materials:** outline only — the detailed brief, rubric and exam specification are not written yet
-
 ## What happens this week
 
 Catch-up, drills from the error log, 60-minute written gate and 20-minute oral on Parts A–B.
@@ -20,5 +18,13 @@ Catch-up, drills from the error log, 60-minute written gate and 20-minute oral o
 | Concept inventory re-take and Brier score of your logged confidences | 1 |
 
 Below 80% on either gate: remediate the weak objectives before starting the next part. Never skip a gate.
+
+## Materials
+
+- [`brief.md`](brief.md): how the week runs, the exam specification, the oral pool, what to do below the mark
+- [`sample_gate.md`](sample_gate.md): one complete written paper
+- [`solutions/sample_gate_solutions.md`](solutions/sample_gate_solutions.md): its solutions
+- [`solutions/rubric.md`](solutions/rubric.md): rubrics for the written and the oral part
+- [`diagnostic_part_c.md`](diagnostic_part_c.md): diagnostic for the next part
 
 [Syllabus](../../SYLLABUS.md)

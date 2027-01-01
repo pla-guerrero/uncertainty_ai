@@ -143,3 +143,11 @@ def test_wide_field_flight_in_standin(tmp_path):
     assert frames["in"].shape == (6, 64, 80) and frames["out"].max() < 65535
     d_map = np.load(root / "flight_fov" / "truth_band_depth.npy")
     assert d_map[32, 40] == pytest.approx(0.40, abs=0.002) and d_map.min() < 0.38
+
+
+def test_reference_series_in_standin(tmp_path):
+    root = data.write_standin(tmp_path)
+    series = data.load_reference_series(data.load_manifest(root))
+    assert len(series) == 15 and series[0]["frames"]["in"].shape == (3, 16, 16)
+    assert series[0]["sza_deg"] == 33.0 and series[-1]["height_m"] == 120.0
+    assert max(e["frames"]["out"].max() for e in series) < 65535
