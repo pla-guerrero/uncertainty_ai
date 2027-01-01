@@ -1,0 +1,33 @@
+- q: "Define the score and give its two key properties under regularity."
+  a: "\\(s=\\partial_\\theta \\log p(x;\\theta)\\). \\(\\mathbb{E}[s]=0\\) and \\(\\mathbb{V}[s]=I(\\theta)=-\\mathbb{E}[\\partial_\\theta^2\\log p]\\)."
+  tags: [likelihood]
+- q: "State the Cramér–Rao bound and the two-line idea of its proof."
+  a: "Unbiased T from n independent observations: \\(\\mathbb{V}[T]\\ge 1/(nI)\\). Differentiate \\(\\mathbb{E}[T]=\\theta\\) to get \\(\\mathrm{Cov}(T,S_n)=1\\), then Cauchy–Schwarz with \\(\\mathbb{V}[S_n]=nI\\)."
+  tags: [cramer-rao]
+- q: "When is the Cramér–Rao bound attained exactly?"
+  a: "When \\(T-\\theta\\) is proportional to the score: the mean parameter of an exponential family estimated by its sufficient statistic (normal mean, Poisson mean). Otherwise only asymptotically, by the MLE."
+  tags: [cramer-rao]
+- q: "Fisher information for a Poisson mean, and what it says about photon-limited measurements."
+  a: "\\(I=1/\\lambda\\). Best relative uncertainty is \\(1/\\sqrt{N_{total}}\\): only collecting more photons helps."
+  tags: [cramer-rao, camera]
+- q: "Asymptotic distribution of the MLE in a correct regular model."
+  a: "\\(\\sqrt n(\\hat\\theta-\\theta_0)\\to\\mathcal{N}(0,I^{-1})\\). A limit statement; at small n check it."
+  tags: [mle]
+- q: "How does the delta method relate to the GUM law of propagation?"
+  a: "Same formula, \\(\\nabla g^\\top\\Sigma\\nabla g\\). The delta method propagates sampling variability of estimates; the GUM law propagates whatever is in \\(\\Sigma\\), including Type B terms that sampling cannot reveal."
+  tags: [delta-method]
+- q: "Confidence interval versus prediction interval for normal data."
+  a: "Mean: \\(\\bar x\\pm t\\,s/\\sqrt n\\). New observation: \\(\\bar x\\pm t\\,s\\sqrt{1+1/n}\\); it includes the noise of the new observation and does not shrink to zero."
+  tags: [intervals]
+- q: "Why is the percentile bootstrap interval too short at small n?"
+  a: "Its spread uses the divisor n (factor \\(\\sqrt{(n-1)/n}\\)) and its quantiles are near-normal rather than Student's t. About 93 % coverage at n = 20; the studentised bootstrap fixes both."
+  tags: [bootstrap]
+- q: "Name three situations in which the ordinary bootstrap fails."
+  a: "Extremes such as the maximum (atom of 63 % at the sample maximum); dependent observations (use blocks); components that did not vary in the sample, such as a common calibration error."
+  tags: [bootstrap]
+- q: "Sandwich variance of the MLE under misspecification."
+  a: "\\(A^{-1}BA^{-1}/n\\) with \\(A=-\\mathbb{E}[\\partial^2\\log p]\\), \\(B=\\mathbb{E}[s^2]\\) under the true distribution. Equals \\(I^{-1}/n\\) only if the model is right."
+  tags: [misspecification]
+- q: "Integrative. From 20 frames you have a t-interval, a percentile bootstrap interval and a Poisson-model interval for a radiance. They differ. For each, say what it assumes and the one check that would tell you whether to trust it."
+  a: "t-interval: independent, roughly normal frame values; check serial correlation of the frames. Percentile bootstrap: independent frames, smooth statistic, and it is too short at n = 20; compare with the studentised version. Poisson model: variance equals mean in the units used; check the ratio of sample variance to mean (it equals the gain in DN units). None of the three contains anything common to all frames."
+  tags: [integrative]

@@ -1,0 +1,33 @@
+- q: "Define a valid p-value."
+  a: "A statistic P with \\(P_{H_0}(P\\le u)\\le u\\) for all u. For a continuous test statistic it is exactly uniform under the null."
+  tags: [testing]
+- q: "Neyman–Pearson lemma, in one sentence, and the inequality that proves it."
+  a: "Among tests of a given level, rejecting for large likelihood ratio has the most power. Pointwise \\((\\phi^*-\\phi)(p_1-c\\,p_0)\\ge 0\\); integrate."
+  tags: [testing]
+- q: "FWER versus FDR."
+  a: "FWER \\(=P(V\\ge 1)\\): probability of any false discovery. FDR \\(=\\mathbb{E}[V/\\max(R,1)]\\): expected fraction of discoveries that are false."
+  tags: [multiple-testing]
+- q: "Bonferroni: rule, guarantee, assumption on dependence."
+  a: "Reject if \\(p_i\\le\\alpha/m\\). FWER \\(\\le\\alpha\\) by the union bound. No assumption on dependence."
+  tags: [multiple-testing]
+- q: "State the Benjamini–Hochberg procedure."
+  a: "Sort the p-values; \\(\\hat k=\\max\\{k:p_{(k)}\\le kq/m\\}\\); reject the \\(\\hat k\\) smallest. Step-up: take the largest k, not the first failure."
+  tags: [multiple-testing]
+- q: "What does BH guarantee, and under what conditions?"
+  a: "FDR \\(=q\\,m_0/m\\le q\\) for independent p-values with uniform nulls; also under positive dependence (PRDS). Arbitrary dependence: divide q by \\(\\sum_{k\\le m}1/k\\)."
+  tags: [multiple-testing]
+- q: "Why does recomputing a fixed-n test after each new observation break its level?"
+  a: "The level bounds rejection at one pre-chosen n, not at some n. Two looks at 1.96 give 8.3 %; looking forever gives 100 %."
+  tags: [sequential]
+- q: "Define an e-value and give the test it yields."
+  a: "\\(E\\ge 0\\) with \\(\\mathbb{E}_{H_0}[E]\\le 1\\). Reject when \\(E\\ge 1/\\alpha\\); level \\(\\alpha\\) by Markov. Likelihood ratios are e-values; they multiply sequentially and average under any dependence."
+  tags: [e-values]
+- q: "State Ville's inequality and the two properties its proof uses."
+  a: "Non-negative supermartingale: \\(P(\\sup_n M_n\\ge c)\\le \\mathbb{E}M_0/c\\). Uses \\(\\{\\tau\\ge k\\}\\in\\mathcal{F}_{k-1}\\) (optional stopping for \\(\\tau\\wedge n\\)) and non-negativity (\\(c\\,\\mathbf{1}\\{\\tau\\le n\\}\\le M_{\\tau\\wedge n}\\))."
+  tags: [e-values, sequential]
+- q: "What is a confidence sequence, and what does it cost compared with a fixed-n interval?"
+  a: "Intervals \\(C_n\\) with \\(P(\\theta\\in C_n\\ \\forall n)\\ge 1-\\alpha\\); valid at any stopping time. Roughly twice as wide at n = 2000 for a coverage near 0.95."
+  tags: [sequential]
+- q: "Integrative. You are handed 5120 per-pixel p-values from one orthomosaic and asked which pixels are anomalous. List, in order, the checks and choices you make before reporting a list."
+  a: "(1) Are the null p-values valid? Histogram on known-background pixels; a wrong noise model breaks everything downstream. (2) Which error rate fits the use: any false flag (FWER, Bonferroni) or a tolerated fraction (FDR, BH)? (3) Dependence: positive spatial correlation keeps BH valid in expectation but makes the realised fraction erratic; arbitrary dependence needs BY or e-BH. (4) What the p-values did not include: common calibration error shifts all pixels together. (5) Was the analysis fixed before seeing the data?"
+  tags: [integrative]

@@ -1,0 +1,33 @@
+- q: "Define \\(\\mathbb{E}[X|\\mathcal{G}]\\) geometrically."
+  a: "The orthogonal projection of X in \\(L^2\\) onto the \\(\\mathcal{G}\\)-measurable variables: the Z computable from \\(\\mathcal{G}\\) that minimises \\(\\mathbb{E}(X-Z)^2\\); the residual is orthogonal to every \\(\\mathcal{G}\\)-measurable W."
+  tags: [conditional-expectation]
+- q: "Why is the law of total variance a Pythagorean identity?"
+  a: "\\(X-\\mathbb{E}X\\) splits into the projection residual and the centred projection, which are orthogonal; squared norms add."
+  tags: [conditional-expectation]
+- q: "State Markov's inequality and the one-line reason."
+  a: "For \\(X\\ge 0\\): \\(P(X\\ge t)\\le \\mathbb{E}X/t\\), because \\(t\\,\\mathbf{1}\\{X\\ge t\\}\\le X\\) pointwise."
+  tags: [concentration]
+- q: "What is the Chernoff method?"
+  a: "Apply Markov to \\(e^{sX}\\) and optimise: \\(P(X\\ge t)\\le \\inf_{s>0} e^{-st}\\,\\mathbb{E}e^{sX}\\)."
+  tags: [concentration]
+- q: "Hoeffding's lemma."
+  a: "If \\(\\mathbb{E}X=0\\) and \\(a\\le X\\le b\\) then \\(\\mathbb{E}e^{sX}\\le \\exp(s^2(b-a)^2/8)\\). Proof: chord bound by convexity, then a second-derivative bound of 1/4."
+  tags: [concentration]
+- q: "Hoeffding's interval for the mean of n independent variables in [a,b]."
+  a: "With probability at least \\(1-\\alpha\\): \\(|\\bar X-\\mu|\\le (b-a)\\sqrt{\\log(2/\\alpha)/(2n)}\\). Any n, any distribution on [a,b]."
+  tags: [concentration]
+- q: "What does Bernstein's inequality use that Hoeffding's does not, and when does it pay?"
+  a: "The variance. It pays when the variance is far below the worst case \\((b-a)^2/4\\), as for a coverage indicator near 0.95."
+  tags: [concentration]
+- q: "Clopper–Pearson limits for k successes in n trials."
+  a: "\\(p_{lo}=B^{-1}(\\alpha/2;k,n-k+1)\\), \\(p_{hi}=B^{-1}(1-\\alpha/2;k+1,n-k)\\). Obtained by inverting the exact binomial test; coverage at least \\(1-\\alpha\\) for every n and p."
+  tags: [binomial]
+- q: "DKW inequality, and what it is used for in this course."
+  a: "\\(P(\\sup_x|F_n-F|>\\varepsilon)\\le 2e^{-2n\\varepsilon^2}\\). A simultaneous band for the whole empirical CDF: checks uniformity of PIT values, i.e. coverage at all levels at once."
+  tags: [concentration, calibration]
+- q: "Design effect for the mean of blocks of m equicorrelated observations with correlation \\(\\rho\\)."
+  a: "\\(1+(m-1)\\rho\\). Effective sample size is n divided by it; intervals that assume independence are too narrow by its square root."
+  tags: [dependence]
+- q: "Integrative. You must decide the number of simulated cases for a coverage checkpoint and the level at which to test it. What are the two competing errors, and how do the tools of this week set each?"
+  a: "False alarms: a level-\\(\\alpha\\) check fails by chance with probability \\(\\alpha\\); choose \\(\\alpha\\) small enough that the union bound over the suite is acceptable (0.001 for about 50 checks), and use an exact interval so the level is real. Missed defects: power to see a shortfall \\(\\delta\\) needs n of order \\(p(1-p)(z_{\\alpha/2}+z_\\beta)^2/\\delta^2\\), about 1000 for two points at 5 %, more at stricter levels. Both assume independent cases."
+  tags: [integrative]

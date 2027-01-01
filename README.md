@@ -57,16 +57,16 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 ## Progress
 
 <!-- progress:start -->
-2 of 75 entries have full materials; the rest are outlines.
+5 of 75 entries have full materials; the rest are outlines.
 
 | Week | Topic | Materials |
 |---|---|---|
 | 0 | [Orientation and pilot](week0_orientation/) | ready |
 | | **Semester 1 — Foundations and the measurement** | |
 | 1.1 ◆ | [What uncertainty is](semester1/1.01_what_uncertainty_is/) | ready |
-| 1.2 | [Probability toolkit and concentration](semester1/1.02_probability_toolkit_and_concentration/) | outline |
-| 1.3 ◆ | [Frequentist inference and resampling](semester1/1.03_frequentist_inference_and_resampling/) | outline |
-| 1.4 ◆ | [Testing, multiple testing, e-values](semester1/1.04_testing_multiple_testing_e_values/) | outline |
+| 1.2 | [Probability toolkit and concentration](semester1/1.02_probability_toolkit_and_concentration/) | ready |
+| 1.3 ◆ | [Frequentist inference and resampling](semester1/1.03_frequentist_inference_and_resampling/) | ready |
+| 1.4 ◆ | [Testing, multiple testing, e-values](semester1/1.04_testing_multiple_testing_e_values/) | ready |
 | 1.5 ◆ | [Camera model and noise](semester1/1.05_camera_model_and_noise/) | outline |
 | 1.6 ◆ | [Calibration chain, traceability, error correlation](semester1/1.06_calibration_chain_traceability_error_correlation/) | outline |
 | 1.7 ◆ | [Retrieval theory: anatomy of the FLD error](semester1/1.07_retrieval_theory_anatomy_of_the_fld/) | outline |
