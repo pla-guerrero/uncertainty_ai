@@ -1,0 +1,33 @@
+- q: "State the photon-transfer relation and the one fact it rests on."
+  a: "\\(\\sigma_t^2 = K\\,S + \\sigma_r^2 + \\tfrac{1}{12}\\) in DN\\(^2\\), with S the mean signal above dark and K the gain in DN per electron. It rests on the electron count being Poisson: variance equals mean."
+  tags: [camera]
+- q: "Why does the slope of variance against mean give the gain without knowing the light level?"
+  a: "Mean scales with K and variance with K\\(^2\\) times the same electron count; their ratio is K whatever the count."
+  tags: [camera]
+- q: "Why difference two frames to measure temporal noise?"
+  a: "Each pixel's mean (scene, response pattern, offset pattern) is identical in both frames and cancels; the variance over pixels of the difference is \\(2\\sigma_t^2\\)."
+  tags: [camera]
+- q: "Variance over pixels of a single frame of a uniform target."
+  a: "\\(\\sigma_t^2 + (pS)^2 + \\sigma_o^2\\): temporal noise plus response non-uniformity plus offset non-uniformity."
+  tags: [camera, fixed-pattern]
+- q: "The three noise regimes of an uncorrected pixel and their slopes on log–log axes."
+  a: "Read noise (slope 0), shot noise (slope 1/2), fixed pattern (slope 1). Boundaries at \\(S=\\sigma_r^2/K\\) and \\(S=K/p^2\\)."
+  tags: [camera]
+- q: "Best single-frame signal-to-noise ratio of a pixel, and the result that makes it a limit."
+  a: "\\(\\sqrt{N_{\\text{full well}}}\\) electrons; the Cramér–Rao bound for a Poisson mean."
+  tags: [camera, cramer-rao]
+- q: "Standard uncertainty of a variance estimated from n approximately normal values, and its consequence for fitting a photon-transfer curve."
+  a: "\\(v\\sqrt{2/(n-1)}\\). Proportional to the variance itself, so the fit must be weighted by \\(1/u^2\\)."
+  tags: [estimation]
+- q: "Name three things that bend or bias a photon-transfer curve."
+  a: "Non-linearity and saturation (curve falls below the line; K underestimated); a source that changes between the two frames if the mean square rather than the variance of the difference is used; non-raw data (resampling, compression, prior corrections)."
+  tags: [camera]
+- q: "Allan variance for white noise plus a linear drift, and the optimal averaging length."
+  a: "\\(\\sigma^2/m + \\tfrac12 (rm)^2\\); minimum at \\(m^*=(\\sigma^2/r^2)^{1/3}\\). Averaging longer makes the result worse."
+  tags: [drift]
+- q: "What does a photon-transfer curve calibrate, and what does it not?"
+  a: "Electrons per DN (gain), read noise, full well. Not radiance per DN: nothing upstream of the electrons enters."
+  tags: [camera]
+- q: "Integrative. For each noise term of a camera pixel, say which row of an uncertainty budget it belongs in (independent, structured, common) and what reduces it."
+  a: "Shot and read noise: independent between frames and pixels; reduced by averaging frames or pixels, up to the drift limit. Response and offset non-uniformity: structured (differs by pixel, identical in every frame); removed only by flat-field and dark correction, whose own uncertainty takes their place. Offset or dark-current error, and drift of the source over a flight: common across frames; reduced only by better characterisation. Gain K is not a noise term: it converts DN to electrons and does not enter the radiance."
+  tags: [integrative]

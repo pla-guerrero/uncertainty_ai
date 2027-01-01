@@ -16,7 +16,7 @@ arithmetic in the notes can be followed by hand; they are not a calibration of a
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -90,3 +90,50 @@ class Camera:
 def radiometric_coefficient(dn_mean: float, dark: float, L_ref: float) -> float:
     """Coefficient c such that L = c * (DN - dark), from one reference radiance."""
     return L_ref / (dn_mean - dark)
+
+
+@dataclass
+class Sensor:
+    """Pixel-array sensor with fixed-pattern noise, dark current and a mild non-linearity (Week 1.5).
+
+    Signal chain for pixel i, exposure t, radiance L:
+
+        S_i      = response * L * t * g_i + dark_rate * t          mean signal above offset, in DN
+        e_i      ~ Poisson(S_i / gain)                             photo- and dark electrons
+        lin_i    = gain * e_i                                      ideal linear output
+        out_i    = lin_i * (1 - nonlinearity * lin_i / full_well)  compression towards full well
+        DN_i     = round(o_i + out_i + read noise)                 offset, read noise, digitisation
+
+    g_i (PRNU) and o_i (offset with DSNU) are fixed per pixel: the same in every frame.
+    """
+
+    shape: tuple = (64, 80)
+    response: float = 1.5e5      # DN per (radiance unit * second)
+    gain: float = 0.5            # K, DN per electron
+    read_noise: float = 4.0      # DN
+    offset: float = 100.0        # DN
+    dark_rate: float = 200.0     # DN per second
+    prnu: float = 0.01           # relative standard deviation of pixel response
+    dsnu: float = 2.0            # standard deviation of pixel offset, DN
+    nonlinearity: float = 0.02   # fractional compression at full well
+    full_well: float = 65535.0
+    pattern_seed: int = 0
+    _g: np.ndarray = field(init=False, repr=False)
+    _o: np.ndarray = field(init=False, repr=False)
+
+    def __post_init__(self):
+        rng = np.random.default_rng(self.pattern_seed)
+        self._g = 1.0 + self.prnu * rng.standard_normal(self.shape)
+        self._o = self.offset + self.dsnu * rng.standard_normal(self.shape)
+
+    def mean_signal(self, L, t_exp: float) -> np.ndarray:
+        """Mean signal above offset per pixel, before the non-linearity, in DN."""
+        return self.response * np.asarray(L, dtype=float) * t_exp * self._g + self.dark_rate * t_exp
+
+    def expose(self, L, t_exp: float, rng: np.random.Generator, n_frames: int = 1) -> np.ndarray:
+        """Return frames of shape (n_frames, ny, nx) in integer DN (stored as float)."""
+        S = np.broadcast_to(self.mean_signal(L, t_exp), self.shape)
+        lin = self.gain * rng.poisson(S / self.gain, size=(n_frames, *self.shape))
+        out = lin * (1.0 - self.nonlinearity * lin / self.full_well)
+        dn = self._o + out + self.read_noise * rng.standard_normal((n_frames, *self.shape))
+        return np.clip(np.round(dn), 0, self.full_well)

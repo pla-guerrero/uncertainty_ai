@@ -6,7 +6,7 @@ from uqcourse import data
 from uqcourse.metrics import (clopper_pearson, coverage_consistent, crps_ensemble, crps_gaussian,
                               empirical_coverage, interval_score)
 from uqcourse.propagate import covariance, lpu, monte_carlo, numerical_jacobian, shortest_interval
-from uqcourse.simulator import Camera, Scene, fld, fld_sensitivities
+from uqcourse.simulator import Camera, Scene, Sensor, fld, fld_sensitivities
 
 
 def corr(rho_L, rho_E):
@@ -98,3 +98,27 @@ def test_standin_round_trip(tmp_path):
     assert frames["in"].shape[0] == 2
     ortho = data.load_orthomosaic(manifest=manifest)
     assert set(ortho) == {"in", "out"}
+
+
+def test_sensor_fixed_pattern_and_photon_transfer():
+    sensor = Sensor(nonlinearity=0.0)
+    rng = np.random.default_rng(3)
+    a, b = sensor.expose(100.0, 0.002, rng, 2)
+    d0, d1 = sensor.expose(0.0, 0.002, rng, 2)
+    signal = (a + b).mean() / 2 - (d0 + d1).mean() / 2
+    temporal = (a - b).var() / 2
+    # temporal variance = K * signal + read^2 + 1/12 + dark shot noise
+    assert temporal == pytest.approx(0.5 * signal + 16 + 1 / 12 + 0.5 * 0.4, rel=0.05)
+    # one frame's spatial variance also contains the fixed pattern, so it is larger
+    assert a.var() > 1.5 * temporal
+
+
+def test_exposure_series_in_standin(tmp_path):
+    root = data.write_standin(tmp_path)
+    series = data.load_exposure_series(data.load_manifest(root))
+    assert len(series) == 22 and {s["camera"] for s in series} == {"in", "out"}
+    one = [s for s in series if s["camera"] == "in"]
+    assert [s["exposure_s"] for s in one] == sorted(s["exposure_s"] for s in one)
+    assert one[0]["frames"].shape[0] == 4 and one[0]["dark"].shape[0] == 4
+    net = [s["frames"].mean() - s["dark"].mean() for s in one]
+    assert all(b > a for a, b in zip(net, net[1:]))
