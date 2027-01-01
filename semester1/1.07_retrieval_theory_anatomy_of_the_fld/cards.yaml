@@ -1,0 +1,33 @@
+- q: "FLD in band-depth form and its sensitivity to the depth."
+  a: "\\(F=(L_{in}-d\\,L_{out})/(1-d)\\), \\(\\partial F/\\partial d=(F-L_{out})/(1-d)\\). Default scene: \\(-254.6\\); 1 % of d is 68 % of F."
+  tags: [fld]
+- q: "How accurately must the band depth be known for 10 % of F, and what does the requirement scale with?"
+  a: "0.147 % for the default scene. The gain is \\(rE_{in}/(\\pi(1-d))\\): proportional to the reflected radiance, so brighter targets need a better depth."
+  tags: [fld]
+- q: "Name six things the band depth of an instrument depends on."
+  a: "Filter centre and width, out-of-band leakage, sun zenith angle, surface pressure, path from target to sensor, share of direct and diffuse light."
+  tags: [fld, atmosphere]
+- q: "Bias of the standard FLD when reflectance and fluorescence differ between the bands."
+  a: "\\(\\hat F=F_{in}\\frac{1-d\\alpha_F}{1-d}+(1-\\alpha_r)\\frac{r_{in}E_{in}}{\\pi(1-d)}\\). Fluorescence shape: a scale error. Reflectance difference: additive with gain about 100."
+  tags: [fld]
+- q: "Which three different errors have the same gain of about 100 in the FLD, and why?"
+  a: "A relative error of the band depth, a relative difference of the two calibration coefficients, a relative difference of reflectance between the bands. Each makes the in-band radiance differ from d times the continuum radiance by something other than fluorescence."
+  tags: [fld, correlation]
+- q: "Shift of an interference filter with the angle of incidence."
+  a: "\\(\\lambda(\\theta)=\\lambda_0\\sqrt{1-\\sin^2\\theta/n_{eff}^2}\\approx\\lambda_0(1-\\theta^2/2n_{eff}^2)\\): to the blue. At 760.7 nm and index 2: 29 pm at 1 degree, 116 pm at 2 degrees."
+  tags: [instrument]
+- q: "Consequence of the filter shift for the processing."
+  a: "The band depth is a property of the pixel. Either telecentric optics, or a per-pixel depth map and retrieval per pixel and per frame, before mosaicking."
+  tags: [instrument, fld]
+- q: "Bias from out-of-band leakage, without and with a grey reference."
+  a: "\\(\\ell\\kappa\\,rE_{out}/\\pi\\) with known irradiance; \\(\\ell(\\kappa-1)\\,rE_{out}/\\pi\\) with a grey reference through the same filters: zero only if target and reference have the same broadband spectrum."
+  tags: [instrument, fld]
+- q: "What does a non-fluorescent reference seen through the same instrument buy?"
+  a: "\\(S_{in}-\\rho S_{out}\\) contains no reflected light for any gains and filter shapes: the cancellation needs no calibration. A differential calibration error drops from gain about 104 to about 1."
+  tags: [fld, correlation]
+- q: "What must hold for the reference, and what does it not protect against?"
+  a: "Same pixels, same illumination and path, non-fluorescent, spectrally flat. Not protected: the target's reflectance slope and fluorescence shape, leakage with a spectrally different target, non-linearity between signal levels."
+  tags: [fld]
+- q: "INTEGRATIVE. A two-camera SIF system is being designed. From this week and the last two, state the four decisions that matter most for the uncertainty of F, with the reason for each."
+  a: "(1) Put a non-fluorescent reference in the scene and retrieve with its signal ratio: turns the differential calibration error (gain 104) into a scale error. (2) Make the band depth per pixel: telecentric optics or a fitted per-pixel map, since the filter shifts with angle. (3) Place the in-band filter where the depth is stationary in wavelength and keep it narrow: tolerance and amplification both improve. (4) Retrieve per frame before mosaicking and correct the fixed pattern: averaging does not remove per-pixel biases."
+  tags: [integrative, fld]

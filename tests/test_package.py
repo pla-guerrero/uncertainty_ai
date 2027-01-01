@@ -122,3 +122,24 @@ def test_exposure_series_in_standin(tmp_path):
     assert one[0]["frames"].shape[0] == 4 and one[0]["dark"].shape[0] == 4
     net = [s["frames"].mean() - s["dark"].mean() for s in one]
     assert all(b > a for a, b in zip(net, net[1:]))
+
+
+def test_synthetic_band_is_calibrated_to_the_default_scene():
+    from uqcourse import spectra
+    wl = spectra.grid()
+    E = spectra.irradiance(wl)
+    assert spectra.band_depth(wl, E) == pytest.approx(0.40, abs=0.0005)
+    assert spectra.band_mean(wl, E, spectra.gaussian_response(wl, spectra.OUT_CENTRE)) == pytest.approx(1200, rel=0.002)
+    assert spectra.shifted_centre(760.7, 0.0) == 760.7 and spectra.shifted_centre(760.7, 2.0) < 760.7
+    assert spectra.transmittance_path(wl, 0.0).min() == 1.0
+
+
+def test_wide_field_flight_in_standin(tmp_path):
+    root = data.write_standin(tmp_path)
+    manifest = data.load_manifest(root)
+    ref = data.load_reference_frames(manifest=manifest)
+    assert ref["flight"] == "flight_fov" and ref["frames"]["in"].shape == (10, 64, 80)
+    frames = data.load_flight_frames("flight_fov", manifest=manifest)
+    assert frames["in"].shape == (6, 64, 80) and frames["out"].max() < 65535
+    d_map = np.load(root / "flight_fov" / "truth_band_depth.npy")
+    assert d_map[32, 40] == pytest.approx(0.40, abs=0.002) and d_map.min() < 0.38
