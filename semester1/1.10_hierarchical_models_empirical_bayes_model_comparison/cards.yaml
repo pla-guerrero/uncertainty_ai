@@ -1,0 +1,33 @@
+- q: "Partial-pooling estimate of a group mean and its variance."
+  a: "\\(\\hat\\theta_j=(1-B_j)y_j+B_j\\mu\\), variance \\((1-B_j)s_j^2\\), with \\(B_j=s_j^2/(s_j^2+\\tau^2)\\). Noisy groups are shrunk most."
+  tags: [hierarchical]
+- q: "Limits of the shrinkage factor."
+  a: "\\(\\tau\\to0\\): B = 1, complete pooling. \\(\\tau\\to\\infty\\): B = 0, no pooling. The data choose through \\(\\tau\\)."
+  tags: [hierarchical]
+- q: "What does a hierarchical model give that neither pooling extreme can?"
+  a: "The predictive distribution of a new group: \\(N(\\mu,\\tau^2)\\) plus hyperparameter uncertainty. It is what a budget needs for the next flight or session."
+  tags: [hierarchical, budget]
+- q: "Empirical Bayes: what it does and where it fails."
+  a: "Maximises the marginal likelihood over the hyperparameters and plugs them in. With few groups \\(\\hat\\tau\\) is often exactly 0, which understates the spread of new groups. Fine for group means, not for predictives."
+  tags: [hierarchical, empirical-bayes]
+- q: "Stein's lemma."
+  a: "For \\(X\\sim N(\\theta,1)\\): \\(E[(X-\\theta)g(X)]=E[g'(X)]\\). Integration by parts with \\(\\phi'=-(x-\\theta)\\phi\\)."
+  tags: [shrinkage]
+- q: "James–Stein estimator and its risk."
+  a: "\\((1-(p-2)/\\|X\\|^2)X\\); risk \\(p-(p-2)^2E[1/\\|X\\|^2]<p\\) for \\(p\\ge3\\). At the origin the risk is 2."
+  tags: [shrinkage]
+- q: "The catch in James–Stein."
+  a: "The guarantee is for the total squared error. Single coordinates far from the shrinkage point get worse. The gain is large only when the true values lie near that point."
+  tags: [shrinkage]
+- q: "The evidence as a sum of predictions."
+  a: "\\(\\log p(y)=\\sum_i\\log p(y_i|y_{1:i-1})\\): sequential prediction starting from the prior, hence sensitive to vague priors. Leave-one-out predicts each point from all the others."
+  tags: [model-comparison]
+- q: "Why do evidence weights collapse onto one model?"
+  a: "They are posterior probabilities assuming one candidate is true; log evidences differ by amounts growing with n. The winner is the KL-closest model, however wrong."
+  tags: [model-comparison]
+- q: "Stacking."
+  a: "Weights on the simplex maximising \\(\\sum_i\\log\\sum_k w_k p_k(y_i|y_{-i})\\). No assumption that a candidate is true; keeps models that are good in different places."
+  tags: [model-comparison]
+- q: "INTEGRATIVE. Eight calibration sessions are available. Describe how to obtain the differential calibration term of the budget of F for a future flight, and the two mistakes to avoid."
+  a: "Model session values as draws from a population with mean and spread tau; each session's value has its own known noise. Put a weakly informative prior on tau, keep its posterior, and take the predictive sd of a new session; multiply by the differential gain (about 104, or about 1 with a reference in the scene). Mistakes: using the standard error of the mean of the sessions (that is the uncertainty of mu, not of a new session), and plugging in tau-hat, which is zero in a quarter of such data sets."
+  tags: [integrative, hierarchical, budget]
