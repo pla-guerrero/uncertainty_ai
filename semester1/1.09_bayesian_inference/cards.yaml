@@ -1,0 +1,33 @@
+- q: "Bayes' rule, with the name and role of each term."
+  a: "\\(p(\\theta|y)=p(y|\\theta)p(\\theta)/p(y)\\): posterior = likelihood (the measurement model) times prior (a Type B distribution) over evidence (probability the model gave the data)."
+  tags: [bayes]
+- q: "What is the posterior predictive and why is it wider than the noise?"
+  a: "\\(p(y_*|y)=\\int p(y_*|\\theta)p(\\theta|y)d\\theta\\). It adds the remaining parameter uncertainty to the noise."
+  tags: [bayes]
+- q: "Normal–normal update."
+  a: "Precisions add: \\(1/s_N^2=1/s_0^2+1/s^2\\); the mean is the precision-weighted average of prior mean and observation."
+  tags: [bayes, conjugacy]
+- q: "What does conjugacy mean in exponential-family form?"
+  a: "Prior \\(\\propto\\exp(\\eta^\\top\\chi-\\nu A(\\eta))\\) updates to \\(\\chi+\\sum T(y_i)\\), \\(\\nu+n\\): the prior acts as \\(\\nu\\) earlier observations."
+  tags: [bayes, conjugacy]
+- q: "Posterior of Bayesian linear regression."
+  a: "\\(V_N=(V_0^{-1}+X^\\top\\Sigma^{-1}X)^{-1}\\), \\(m_N=V_N(V_0^{-1}m_0+X^\\top\\Sigma^{-1}y)\\). Predictive variance \\(\\sigma_*^2+x_*^\\top V_N x_*\\)."
+  tags: [bayes, regression]
+- q: "Correlation of offset and gain in a calibration line, and why it matters."
+  a: "\\(-\\bar x/\\sqrt{\\overline{x^2}}\\) with a flat prior: about -0.95 for levels 60–150. Inside the calibrated range their errors cancel; dropping the covariance overstates the radiance uncertainty several-fold."
+  tags: [regression, correlation]
+- q: "Two repeated-sampling meanings of a 95 % credible interval."
+  a: "Averaged over the prior: covers 95 % exactly at any n. For a fixed truth: no guarantee; under-covers if the truth is far from the prior mean, until the data dominate."
+  tags: [bayes, coverage]
+- q: "Bernstein–von Mises: statement and conditions."
+  a: "Posterior approaches \\(N(\\hat\\theta_{ML}, I_n^{-1})\\); credible intervals get correct frequentist coverage. Needs a correct, regular, finite-dimensional model and a prior positive at the truth."
+  tags: [bayes, asymptotics]
+- q: "What does the posterior do when the model is wrong?"
+  a: "It concentrates on the KL-closest (pseudo-true) parameter with the model's own width. Wrong noise: intervals too narrow at every n. Wrong mean: bias stays, width shrinks, coverage of the target goes to zero."
+  tags: [bayes, misspecification]
+- q: "The Occam factor, and the caution that goes with it."
+  a: "Evidence ≈ best-fit likelihood × (posterior width / prior width) per determined parameter. It depends on the prior width: vague priors always favour the simpler model, so they must not be used for model comparison."
+  tags: [bayes, model-comparison]
+- q: "INTEGRATIVE. You calibrate a camera with four levels and report a gain. List what a user needs from you besides 'gain ± uncertainty', and what your posterior cannot tell them."
+  a: "They need the offset and the covariance of offset and gain (or the line in centred form); the noise model and the prior; the range of levels, since the predictive widens outside it. The posterior cannot tell them whether the line is the right model (curvature shrinks the interval around a biased value), nor about errors of the reference common to all levels, nor about a noisy reference (attenuation)."
+  tags: [integrative, bayes, regression]
