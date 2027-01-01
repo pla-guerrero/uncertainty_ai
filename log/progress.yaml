@@ -1,0 +1,5 @@
+# Date each week was finished. `make due` uses these to schedule re-derivations at +1, +4, +12 weeks.
+# Example:
+#   finished:
+#     "1.1": 2027-01-24
+finished: {}

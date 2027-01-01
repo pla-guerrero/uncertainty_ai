@@ -1,0 +1,16 @@
+# Core, needed from Week 0
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.8
+pyyaml>=6.0
+tifffile>=2024.1
+xarray>=2024.1
+pytest>=8.0
+jupyterlab>=4.0
+nbformat>=5.9
+nbclient>=0.10
+ipykernel>=6.0
+# Metrology toolkit (Week 1.1 onward)
+punpy>=1.0
+obsarray>=1.0
+# Later weeks add their own requirements in requirements-<semester>.txt

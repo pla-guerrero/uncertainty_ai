@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit tests of the shared package
+        run: python -m pytest -q tests
+      - name: Generated files are up to date
+        run: |
+          python tools/build.py
+          python tools/make_lab.py --all
+          git diff --exit-code -- SYLLABUS.md README.md '*/README.md' '*.ipynb'
+      - name: Execute solution notebooks and run their checkpoints
+        run: python tools/run_solutions.py
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude-path templates SYLLABUS.md README.md
+          fail: false

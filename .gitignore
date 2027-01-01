@@ -1,0 +1,14 @@
+# private data never enters the repository
+data/
+*.tif
+*.tiff
+
+# lab outputs
+results.json
+deck/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store

@@ -1,0 +1,34 @@
+# Ten atomic cards and one integrative card. Add your own from log/errors.md; keep each card to one fact.
+- q: "State the law of propagation of uncertainty for correlated inputs, in matrix form and written out."
+  a: "\\(u_c^2(y) = \\mathbf{c}^\\top \\Sigma\\, \\mathbf{c} = \\sum_i c_i^2 u_i^2 + 2\\sum_{i<j} c_i c_j r_{ij} u_i u_j\\), with \\(c_i = \\partial f/\\partial x_i\\) at the estimates."
+  tags: [propagation]
+- q: "Which two assumptions does the first-order law of propagation need? Does it need normality?"
+  a: "f is well approximated by its tangent plane over the plausible range of the inputs; the inputs have finite variances and covariances. No distributional shape is needed."
+  tags: [propagation, assumptions]
+- q: "What do Type A and Type B classify in the GUM?"
+  a: "The method by which an uncertainty component was evaluated (statistics of repeated observations, or any other means). Not whether the effect is random or systematic."
+  tags: [gum]
+- q: "Standard uncertainty of a quantity known only to lie within ±a, and why."
+  a: "\\(a/\\sqrt3\\): the variance of a rectangular distribution on [−a, a] is \\(a^2/3\\)."
+  tags: [gum, type-b]
+- q: "Two inputs with r = +1: how do their contributions to the combined uncertainty combine?"
+  a: "Linearly with their signs: \\(u_c = |c_1 u_1 + c_2 u_2|\\). They cancel if the products have opposite sign."
+  tags: [propagation, correlation]
+- q: "x1 = g·a and x2 = g·b share the factor g. What is the relative uncertainty of x1/x2?"
+  a: "\\(\\sqrt{u_a^2 + u_b^2}\\) in relative terms. The common factor cancels; the covariance term \\(-2u_g^2\\) removes it."
+  tags: [correlation]
+- q: "Second-order bias of y = f(x) for inputs with covariance Σ."
+  a: "\\(\\tfrac12 \\operatorname{tr}(H\\Sigma)\\), with H the Hessian of f. It holds for any distribution with that covariance."
+  tags: [propagation, nonlinearity]
+- q: "Law of total variance, and which term is aleatoric."
+  a: "\\(\\mathbb{V}[Y] = \\mathbb{E}[\\mathbb{V}[Y|\\theta]] + \\mathbb{V}[\\mathbb{E}[Y|\\theta]]\\). The first is aleatoric given θ, the second epistemic about θ. The split depends on what θ is."
+  tags: [aleatoric-epistemic]
+- q: "What does de Finetti's theorem say about an exchangeable binary sequence?"
+  a: "Its joint distribution is a mixture of i.i.d. Bernoulli sequences: \\(p(x_{1:n}) = \\int \\theta^s(1-\\theta)^{n-s} d\\mu(\\theta)\\). A parameter and a prior follow from the symmetry judgement."
+  tags: [foundations]
+- q: "FLD retrieval: what are \\(\\sum c_i x_i\\) over the two radiances, and over the two irradiances?"
+  a: "F and 0. F is homogeneous of degree one in the radiances and degree zero in the irradiances (Euler's theorem)."
+  tags: [case-study]
+- q: "Integrative. Four inputs each known to 0.5 %; u(F)/F is 68 % if their errors are independent and 0.5 % if each pair shares one relative error. Explain both numbers without a calculator."
+  a: "F ≈ 1.5 is the difference of two terms of size ≈ 100, so an independent 0.5 % error on one input moves F by ≈ 0.5, a third of the signal; four such terms in quadrature give ≈ 1.0, which is 68 %. A common relative error on both radiances scales F itself (degree one), giving 0.5 %; on both irradiances it does nothing (degree zero)."
+  tags: [case-study, integrative]

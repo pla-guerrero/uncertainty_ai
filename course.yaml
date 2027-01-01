@@ -1,0 +1,838 @@
+# Single source of truth for the course. tools/build.py generates SYLLABUS.md, every week's
+# README.md and the progress tracker from this file. T and P are theory and practice hours.
+title: Uncertainty Quantification in AI
+semesters:
+- key: S1
+  title: Semester 1 — Foundations and the measurement
+  folder: semester1
+  parts:
+  - name: Part A — Probability and frequentist inference
+    T: 5.5
+    P: 4.5
+    weeks:
+    - id: '1.1'
+      kind: content
+      fast: true
+      title: What uncertainty is
+      scope: Kolmogorov axioms; Cox's theorem and de Finetti's exchangeability as two justifications of probability as a logic of uncertainty. Aleatoric versus epistemic, and why the split is model-relative. Error versus uncertainty; GUM Type A / Type B; standard and expanded uncertainty; independent, structured and common error correlation.
+      derive: Law of propagation of uncertainty with correlated inputs; where the first-order term fails
+      lab: GUM budget of the FLD measurement equation by hand, then Monte Carlo (JCGM 101), then `punpy`
+      own: First real budget. Repeated calibration frames give temporal noise only (Type A); the spectrometer's own radiance uncertainty, the matching of its spectrum to the filter band, and footprint or timing mismatch are Type B and common to both cameras, and are entered as such.
+      read: JCGM 100 (GUM) ch. 3–5 and JCGM 101; Hüllermeier & Waegeman, *Aleatoric and epistemic uncertainty in machine learning* (arXiv:1910.09457); Jaynes, *Probability Theory*, ch. 1–2; Povey & Grainger, *Known and unknown unknowns* (AMT 2015).
+      watch: 3Blue1Brown on Bayes' theorem; NPL e-learning *Uncertainty Analysis for Earth Observation*.
+      codes: P1 P2 P3
+    - id: '1.2'
+      kind: content
+      fast: false
+      title: Probability toolkit and concentration
+      scope: Sigma-algebras and conditional expectation at working level; martingales; Markov, Chebyshev, Hoeffding, Bernstein; the DKW inequality; exact binomial (Clopper–Pearson) intervals.
+      derive: Hoeffding's inequality by the Chernoff method
+      lab: Coverage-test tolerances three ways (Clopper–Pearson, Hoeffding, DKW); these become the `pytest` tolerances of every later lab
+      own: ''
+      read: Vershynin, *High-Dimensional Probability*, ch. 2; Sullivan, *Introduction to Uncertainty Quantification*, ch. 2; Wasserman, *All of Statistics*, ch. 4.
+      watch: ''
+      codes: P1
+    - id: '1.3'
+      kind: content
+      fast: true
+      title: Frequentist inference and resampling
+      scope: Likelihood, Fisher information, Cramér–Rao, asymptotic normality of the MLE, the delta method; confidence versus credible versus prediction intervals; bias–variance; bootstrap and jackknife; sandwich covariance under misspecification.
+      derive: Cramér–Rao bound; the delta method as GUM's propagation law in statistical language
+      lab: Bootstrap, delta-method and Monte Carlo intervals for the retrieval; empirical coverage over 10,000 synthetic repetitions
+      own: Bootstrap intervals for the radiometric coefficients of each camera.
+      read: Wasserman, *All of Statistics*, ch. 6–9; Efron & Hastie, *Computer Age Statistical Inference*, ch. 10–11.
+      watch: ''
+      codes: P1 P3
+    - id: '1.4'
+      kind: content
+      fast: true
+      title: Testing, multiple testing, e-values
+      scope: Neyman–Pearson; validity of p-values; family-wise error and false discovery rate; e-values and Ville's inequality; confidence sequences and anytime-valid inference. Every coverage check, calibration test and out-of-distribution detector later in the course is a test.
+      derive: Ville's inequality from optional stopping
+      lab: Benjamini–Hochberg over per-pixel anomaly tests; anytime-valid monitoring of interval coverage as data arrives
+      own: ''
+      read: Ramdas & Wang, *Hypothesis testing with e-values* (arXiv:2410.23614); Benjamini & Hochberg (JRSS-B 1995); Bates et al., *Testing for outliers with conformal p-values* (arXiv:2104.08279); Wasserman ch. 10.
+      watch: Ramdas, *Sequential Analysis* course notes.
+      codes: P1
+  - name: 'Part B — The measurement: instrument and retrieval'
+    T: 4.5
+    P: 5.5
+    weeks:
+    - id: '1.5'
+      kind: content
+      fast: true
+      title: Camera model and noise
+      scope: Photon-to-digital-number chain; shot, read, dark and quantisation noise; pixel response and dark-signal non-uniformity; non-linearity.
+      derive: Photon-transfer relation σ² = K(μ − μ_dark) + σ_read² from Poisson statistics; why differencing a frame pair removes fixed pattern
+      lab: Simulated sensor with known gain; recover gain and read noise from a photon-transfer curve
+      own: Photon-transfer curve from pairs of raw `.tif` calibration frames across signal levels or exposure times; dark level; linearity residuals; Allan deviation of a frame series to separate noise from drift of the source.
+      read: EMVA Standard 1288 (Release 4.0); Janesick, *Photon Transfer* (SPIE 2007).
+      watch: ''
+      codes: P1 P3
+    - id: '1.6'
+      kind: content
+      fast: true
+      title: Calibration chain, traceability, error correlation
+      scope: 'Spectrometer → camera transfer: the spectrometer''s own traceability, convolution of its spectrum with the filter response, footprint and timing mismatch; independent, structured and common effects; effects tables; fiducial reference measurement principles.'
+      derive: Covariance of the two band coefficients when both cameras are calibrated against the same spectrometer, and how much of it cancels in the FLD ratio
+      lab: Effects table encoded with `obsarray`; propagation with `punpy`, with and without error correlation
+      own: The effects table for the DN-against-spectrometer calibration of both cameras, fitted as an errors-in-variables problem because both sides carry uncertainty.
+      read: 'Mittaz, Merchant & Woolliams, *Applying principles of metrology to historical Earth observations from satellites* (Metrologia 2019); Merchant et al., *Uncertainty information in climate data records from Earth observation* (ESSD 2017); Goryl et al., *Fiducial reference measurements (FRMs): what are they?* (Remote Sensing 2023).'
+      watch: NPL e-learning *Uncertainty Analysis for Earth Observation*.
+      codes: P2 P3
+    - id: '1.7'
+      kind: content
+      fast: true
+      title: 'Retrieval theory: anatomy of the FLD error'
+      scope: Assumptions of standard, three-band and improved FLD; spectral fitting and singular-vector methods; interference-filter wavelength shift with angle of incidence; out-of-band leakage.
+      derive: 'F = (L_in − d·L_out)/(1 − d) with d = E_in/E_out, and ∂F/∂d = (F − L_out)/(1 − d): a one-percent error in d is of the size of the signal'
+      lab: Sensitivity of F to band depth; simulate the angle-dependent filter shift on a high-resolution O2-A spectrum
+      own: Per-pixel band-depth map from an in-flight non-fluorescent reference. A calibration under a smooth source spectrum fixes transmission amplitude, not the per-pixel band depth in sunlight.
+      read: 'Cendrero-Mateo et al., *Sun-induced chlorophyll fluorescence III: benchmarking retrieval methods* (Remote Sensing 2019); Damm et al. (RSE 2011); Alonso et al. (IEEE GRSL 2008); Mohammed et al., *Remote sensing of solar-induced chlorophyll fluorescence in vegetation: 50 years of progress* (RSE 2019).'
+      watch: ''
+      codes: P1 P3
+    - id: '1.8'
+      kind: content
+      fast: false
+      title: Atmosphere, illumination, geometry
+      scope: Oxygen absorption on the target–sensor path as a function of flight height; direct and diffuse irradiance; irradiance change between reference and target; BRDF and shadow fraction.
+      derive: Beer–Lambert correction of the band depth d(h) and its sensitivity to height and pressure
+      lab: Simulate band depth against height and pressure; propagate a height error into F
+      own: Band depth against height across flights; reference-panel time series for irradiance drift.
+      read: Sabater et al., *Compensation of oxygen transmittance effects for proximal sensing retrieval of canopy-leaving SIF* (Remote Sensing 2018); Aasen et al., *Quantitative remote sensing at ultra-high resolution with UAV spectroscopy* (Remote Sensing 2018); Bendig et al. (IEEE TGRS 2020).
+      watch: ''
+      codes: P1 P3
+  - name: ''
+    weeks:
+    - id: 1.C
+      kind: consolidation
+      title: Consolidation and gate
+      note: Catch-up, drills from the error log, 60-minute written gate and 20-minute oral on Parts A–B.
+  - name: Part C — Bayesian inference and decisions
+    T: 5.5
+    P: 4.5
+    weeks:
+    - id: '1.9'
+      kind: content
+      fast: true
+      title: Bayesian inference
+      scope: Priors, conjugacy and exponential families, Bayesian linear regression in closed form, posterior predictive, marginal likelihood and Occam's razor, Bernstein–von Mises, Bayes under misspecification.
+      derive: Posterior and predictive of Bayesian linear regression; evidence maximisation
+      lab: Bayesian linear regression from scratch; credible versus confidence intervals as data grows and as the model is deliberately misspecified
+      own: 'Bayesian calibration regression: posterior of gain and offset and their correlation.'
+      read: 'Murphy, *Probabilistic Machine Learning: An Introduction*, ch. 4 and 11; Gelman et al., *Bayesian Data Analysis* (3rd ed.), ch. 1–3; MacKay, *Information Theory, Inference, and Learning Algorithms*, ch. 28.'
+      watch: Hennig, *Probabilistic Machine Learning* (Tübingen), lectures 1–6; McElreath, *Statistical Rethinking*.
+      codes: P1 P3
+    - id: '1.10'
+      kind: content
+      fast: true
+      title: Hierarchical models, empirical Bayes, model comparison
+      scope: Partial pooling and shrinkage; James–Stein; empirical Bayes; evidence versus leave-one-out; Bayesian model averaging and stacking.
+      derive: James–Stein risk via Stein's lemma
+      lab: Hierarchical model on a grouped toy problem; stack three retrieval forward models by leave-one-out
+      own: Per-pixel gain and offset pooled across pixels and across the two cameras.
+      read: '*Bayesian Data Analysis*, ch. 5 and 7; Yao et al., *Using stacking to average Bayesian predictive distributions* (arXiv:1704.02030); Efron, *Large-Scale Inference*, ch. 1.'
+      watch: Vehtari, *Bayesian Data Analysis* course (Aalto).
+      codes: P1 P2 P3
+    - id: '1.11'
+      kind: content
+      fast: true
+      title: Information theory and proper scoring rules
+      scope: Entropy, KL divergence, mutual information; strictly proper scoring rules (log, Brier, CRPS, energy, interval score) and their entropy/divergence form; probability integral transform and the definition of calibration; the total = aleatoric + epistemic entropy decomposition and its limits.
+      derive: The log score is the only local proper score; CRPS as an integral of Brier scores
+      lab: Scoring-rule module (NLL, Brier, CRPS, interval score, PIT); show an improper score rewarding a dishonest forecaster
+      own: ''
+      read: Gneiting & Raftery, *Strictly proper scoring rules, prediction, and estimation* (JASA 2007); Gneiting, Balabdaoui & Raftery, *Probabilistic forecasts, calibration and sharpness* (JRSS-B 2007); Wimmer et al. (arXiv:2209.03302).
+      watch: ''
+      codes: P1
+    - id: '1.12'
+      kind: content
+      fast: false
+      title: Decision theory and risk
+      scope: Loss functions and Bayes risk; Bayes versus minimax; value of information; coherent risk measures and CVaR; the Markov-decision-process framing of sequential choices.
+      derive: Bayes estimators under quadratic, absolute and pinball loss; CVaR as the Rockafellar–Uryasev minimisation
+      lab: Abstention rule and CVaR-optimal exposure setting under retrieval uncertainty
+      own: ''
+      read: Berger, *Statistical Decision Theory and Bayesian Analysis*, ch. 1–2 and 4; Kochenderfer, Wheeler & Wray, *Algorithms for Decision Making*, ch. 6–7; Rockafellar & Uryasev, *Optimization of conditional value-at-risk* (J. Risk 2000).
+      watch: ''
+      codes: P1
+  - name: Part D — Computation
+    T: 5.0
+    P: 5.0
+    weeks:
+    - id: '1.13'
+      kind: content
+      fast: true
+      title: Monte Carlo, importance sampling, MCMC
+      scope: Monte Carlo error; importance sampling and effective sample size; detailed balance, Metropolis–Hastings, Gibbs; Hamiltonian Monte Carlo and NUTS; diagnostics (R-hat, effective sample size, divergences).
+      derive: Detailed balance of Metropolis–Hastings; volume preservation and reversibility of the leapfrog integrator
+      lab: HMC from scratch on a banana-shaped posterior, then the retrieval posterior in NumPyro or BlackJAX
+      own: The Week 1.10 hierarchical calibration model sampled with NUTS.
+      read: 'Betancourt, *A conceptual introduction to Hamiltonian Monte Carlo* (arXiv:1701.02434); Murphy, *PML: Advanced Topics*, ch. 11–12.'
+      watch: ''
+      codes: P1 P2 P3
+    - id: '1.14'
+      kind: content
+      fast: true
+      title: Variational inference and the Laplace approximation
+      scope: ELBO, mean-field, reparameterisation gradients, why variational inference underestimates variance, flexible families, the Laplace approximation and its link to the Fisher and Gauss–Newton matrices.
+      derive: The three forms of the ELBO; the Laplace evidence
+      lab: Mean-field VI versus Laplace versus HMC on one posterior; measure the variance error
+      own: The same hierarchical model by variational inference; compare its variances with NUTS.
+      read: 'Blei, Kucukelbir & McAuliffe, *Variational inference: a review for statisticians* (arXiv:1601.00670); Krause & Hübotter, *Probabilistic Artificial Intelligence* (arXiv:2502.05244), ch. 5.'
+      watch: ''
+      codes: P1 P2 P3
+  - name: ''
+    weeks:
+    - id: 1.P
+      kind: project
+      title: 'Project 1 (two weeks): the instrument budget'
+      note: Effects table, GUM and Monte Carlo propagation, and Bayesian calibration for both cameras, with a 6-page report written as a thesis-methods section.
+- key: S2
+  title: Semester 2 — Models, simulators, guaranteed prediction
+  folder: semester2
+  parts:
+  - name: Part E — Gaussian processes and spatial statistics
+    T: 5.0
+    P: 5.0
+    weeks:
+    - id: '2.1'
+      kind: content
+      fast: true
+      title: Gaussian processes I
+      scope: Weight-space and function-space views; kernels and reproducing-kernel Hilbert spaces; exact GP regression; marginal-likelihood learning of hyperparameters.
+      derive: GP posterior from the joint Gaussian; the link between GP regression, kriging and Kalman smoothing
+      lab: GP from scratch, then GPyTorch; GP emulator of a toy radiative-transfer function with validated predictive intervals
+      own: Parametric vignetting model plus a GP on the smooth residual. Pixel-level non-uniformity is white and is left per pixel.
+      read: Rasmussen & Williams, *Gaussian Processes for Machine Learning*, ch. 2, 4, 5; Camps-Valls et al., *A survey on Gaussian processes for Earth-observation data analysis* (IEEE GRSM 2016).
+      watch: Hennig PML lectures on GPs; Gaussian Process Summer School; Distill, *A visual exploration of Gaussian processes*.
+      codes: P1 P2 P3
+    - id: '2.2'
+      kind: content
+      fast: true
+      title: Gaussian processes II and spatial statistics
+      scope: Sparse and inducing-point GPs; heteroscedastic and multi-output GPs; variograms and kriging; block support and change of support; the Matérn–SPDE link; effective sample size under correlation.
+      derive: Variance of a plot mean under correlated errors, Var = n⁻² Σ Σ C_ij, and the floor set by a common error
+      lab: Aggregate per-pixel uncertainty to plot level, naive versus correct
+      own: Plot-level uncertainty on the orthomosaic from the residual variogram plus the common calibration term.
+      read: Wikle, Zammit-Mangion & Cressie, *Spatio-Temporal Statistics with R*; Lindgren, Rue & Lindström (JRSS-B 2011); Wadoux & Heuvelink, *Uncertainty of spatial averages and totals of natural resource maps* (MEE 2023); Hensman, Fusi & Lawrence, *Gaussian processes for big data* (arXiv:1309.6835).
+      watch: ''
+      codes: P1 P2 P3
+  - name: Part F — Models and simulators
+    T: 4.5
+    P: 5.5
+    weeks:
+    - id: '2.3'
+      kind: content
+      fast: false
+      title: Forward UQ and global sensitivity analysis (sprint)
+      scope: Monte Carlo and quasi-Monte Carlo convergence; polynomial chaos; surrogate-based propagation; Sobol indices and total effects; Shapley effects for dependent inputs.
+      derive: ANOVA (Hoeffding–Sobol) decomposition and the first-order and total indices
+      lab: Sobol analysis of the retrieval with SALib, directly and through the GP emulator; rank the budget terms
+      own: Sobol analysis with input distributions estimated from the calibration data instead of assumed.
+      read: 'Smith, *Uncertainty Quantification: Theory, Implementation, and Applications* (2nd ed., SIAM 2024), chapters on global sensitivity analysis, uncertainty propagation and spectral surrogates; Saltelli et al., *Global Sensitivity Analysis: The Primer*; Owen, *Sobol'' indices and Shapley value* (SIAM/ASA JUQ 2014); Verrelst et al. (Remote Sensing 2016).'
+      watch: ''
+      codes: P2 P3
+    - id: '2.4'
+      kind: content
+      fast: true
+      title: Bayesian inverse problems and optimal estimation
+      scope: Ill-posedness; regularisation as a prior; MAP versus posterior; linear-Gaussian optimal estimation (gain, averaging kernel, degrees of freedom for signal); the function-space view.
+      derive: Rodgers' retrieval error decomposition into smoothing, measurement and model-parameter error
+      lab: Optimal-estimation retrieval with full posterior covariance; compare with HMC on the non-linear version
+      own: Two bands and two unknowns are exactly determined, so the informative terms are the model-parameter error (band depth, spectral shift, path transmittance) and a spatial prior across pixels.
+      read: 'Rodgers, *Inverse Methods for Atmospheric Sounding*, ch. 2–5; Stuart, *Inverse problems: a Bayesian perspective* (Acta Numerica 2010).'
+      watch: ''
+      codes: P1 P3
+    - id: '2.5'
+      kind: content
+      fast: false
+      title: Filtering, smoothing, sequential Monte Carlo (sprint on Kalman)
+      scope: Kalman filter and RTS smoother; extended and unscented filters; ensemble Kalman filter; particle filters and weight degeneracy.
+      derive: The Kalman filter as recursive Bayesian linear regression
+      lab: Kalman and particle filter from scratch, then `dynamax`
+      own: Track drifting illumination and dark level through a flight.
+      read: Särkkä & Svensson, *Bayesian Filtering and Smoothing* (2nd ed.); Chopin & Papaspiliopoulos, *An Introduction to Sequential Monte Carlo*; Evensen, Vossepoel & van Leeuwen, *Data Assimilation Fundamentals*.
+      watch: ''
+      codes: P1 P2 P3
+    - id: '2.6'
+      kind: content
+      fast: true
+      title: Model discrepancy and simulation-based inference
+      scope: Kennedy–O'Hagan calibration and the identifiability of discrepancy; ABC; neural posterior, likelihood and ratio estimation; amortisation; simulation-based calibration and coverage tests; the sim-to-real gap as a UQ problem.
+      derive: Uniformity of rank statistics under a correct posterior (the basis of simulation-based calibration)
+      lab: Neural posterior estimation with `sbi`; run simulation-based calibration; perturb the simulator to show misspecification silently breaking the posterior
+      own: Discrepancy between simulator and flight, anchored on the reference targets.
+      read: Kennedy & O'Hagan (JRSS-B 2001); Cranmer, Brehmer & Louppe (arXiv:1911.01429); Talts et al. (arXiv:1804.06788).
+      watch: ''
+      codes: P2 P3
+    - id: '2.7'
+      kind: content
+      fast: false
+      title: Generalised Bayes, misspecification, PAC-Bayes
+      scope: Gibbs posteriors and power likelihoods; choosing the learning rate; robustness to a wrong model; PAC-Bayes bounds as a frequentist guarantee for a posterior.
+      derive: The Gibbs posterior as the minimiser of a variational problem (Donsker–Varadhan)
+      lab: Tempered posterior on a deliberately wrong atmosphere model; coverage as a function of temperature
+      own: ''
+      read: Knoblauch, Jewson & Damoulas, *An optimization-centric view on Bayes' rule* (arXiv:1904.02063); Alquier, *User-friendly introduction to PAC-Bayes bounds* (arXiv:2110.11216); Bissiri, Holmes & Walker (arXiv:1306.6430).
+      watch: ''
+      codes: P1
+  - name: ''
+    weeks:
+    - id: 2.C
+      kind: consolidation
+      title: Consolidation and gate
+      note: Catch-up, drills, written gate and oral on Parts C–F.
+  - name: Part G — Predictive UQ with guarantees
+    T: 4.5
+    P: 5.5
+    weeks:
+    - id: '2.8'
+      kind: content
+      fast: true
+      title: Calibration I
+      scope: Calibration for classification and regression; reliability diagrams; ECE and the bias of its estimator; sharpness; temperature scaling and isotonic recalibration; spread–skill and rank histograms.
+      derive: Bias of the binned ECE estimator; temperature scaling as a one-parameter maximum-likelihood problem
+      lab: Calibrate a classifier and a regressor; show ECE moving with the binning; build the evaluation module reused for the rest of the course
+      own: ''
+      read: Guo et al. (arXiv:1706.04599); Kuleshov, Fenner & Ermon (arXiv:1807.00263); Nixon et al. (arXiv:1904.01685).
+      watch: ''
+      codes: P1 P2
+    - id: '2.9'
+      kind: content
+      fast: false
+      title: 'Calibration II: tests, multicalibration, decision calibration'
+      scope: Statistical tests of calibration; stable reliability diagrams; calibration across overlapping groups; calibration that is sufficient for a class of decisions.
+      derive: Convergence of the boosting-style multicalibration algorithm by a potential argument
+      lab: Multicalibrate a retrieval across crop, illumination and view-angle groups
+      own: ''
+      read: 'Hébert-Johnson et al., *Calibration for the (computationally-identifiable) masses* (arXiv:1711.08513); Roth, *Uncertain: Modern Topics in Uncertainty Estimation* (lecture notes); Zhao et al., *Calibrating predictions to decisions* (arXiv:2107.05719); Dimitriadis, Gneiting & Jordan (PNAS 2021).'
+      watch: ''
+      codes: P1
+    - id: '2.10'
+      kind: content
+      fast: true
+      title: Distributional regression
+      scope: Quantile regression and the pinball loss; heteroscedastic Gaussian likelihoods; mixture density networks; quantile forests and NGBoost; spatial cross-validation and the area of applicability.
+      derive: The minimiser of the pinball loss is the conditional quantile
+      lab: Five predictive-interval methods on one tabular EO regression with a spatially blocked split
+      own: ''
+      read: Koenker, *Quantile Regression*, ch. 1–2; Roberts et al. (Ecography 2017); Meyer & Pebesma (MEE 2021).
+      watch: ''
+      codes: P1 P2
+    - id: '2.11'
+      kind: content
+      fast: true
+      title: Conformal prediction I
+      scope: Exchangeability; full and split conformal; the quantile lemma; conformalised quantile regression; adaptive prediction sets.
+      derive: Split-conformal marginal coverage, including the upper bound
+      lab: Split conformal and CQR from scratch, then MAPIE or TorchCP; coverage over repeated calibration draws is a Beta distribution, not a point
+      own: ''
+      read: Angelopoulos & Bates (arXiv:2107.07511); Angelopoulos, Barber & Bates, *Theoretical Foundations of Conformal Prediction* (arXiv:2411.11824), ch. 1–3; Romano, Patterson & Candès (arXiv:1905.03222).
+      watch: Angelopoulos & Bates video tutorial; R. Tibshirani, *Advanced Topics in Statistical Learning* notes.
+      codes: P1 P2
+    - id: '2.12'
+      kind: content
+      fast: true
+      title: 'Conformal prediction II: conditional coverage, shift, online'
+      scope: Impossibility of distribution-free conditional coverage; Mondrian and group-conditional coverage; weighted conformal under covariate shift; adaptive conformal inference for streams.
+      derive: Coverage under weighted exchangeability
+      lab: Calibrate on one flight, test on another; repair with weighting; adaptive conformal on a time series
+      own: Shift between flights and crops, using injected synthetic fluorescence as labelled test data.
+      read: '*Theoretical Foundations of Conformal Prediction*, ch. 4 onward; Tibshirani et al. (arXiv:1904.06019); Barber et al. (arXiv:2202.13415); Gibbs & Candès (arXiv:2106.00170).'
+      watch: ''
+      codes: P1 P3
+    - id: '2.13'
+      kind: content
+      fast: false
+      title: 'Conformal prediction III: dependence, risk control, predictive distributions'
+      scope: Spatial and temporal dependence and blocking; conformal risk control and learn-then-test; conformal predictive distributions; prediction-powered inference for means and areas.
+      derive: The conformal risk-control guarantee for a monotone loss
+      lab: Break exchangeability with spatially autocorrelated data and repair it by blocking; conformal predictive CDF scored by CRPS; prediction-powered estimate of a field mean
+      own: ''
+      read: Angelopoulos et al., *Conformal risk control* (arXiv:2208.02814); Vovk et al., *Nonparametric predictive distributions based on conformal prediction* (PMLR 60, 2017); Mao, Martin & Reich (arXiv:2006.15640); Angelopoulos et al., *Prediction-powered inference* (arXiv:2301.09633); Olofsson et al. (RSE 2014); Singh et al. (Sci. Rep. 2024).
+      watch: ''
+      codes: P1 P2
+    - id: '2.14'
+      kind: content
+      fast: true
+      title: Validation with imperfect references
+      scope: Compatibility scores (ζ, E_n); errors-in-variables regression (Deming, York); triple collocation and its assumptions; representativeness and footprint mismatch; honest effective sample size.
+      derive: Triple-collocation error variances from the three covariances; attenuation bias of ordinary least squares
+      lab: Synthetic three-system collocation; recover each system's error variance
+      own: LED dose–response by York regression including the LED radiance uncertainty; ζ histogram on LED and zero-fluorescence targets. The LED is a reference with its own uncertainty, and the effective sample size is panels × levels × overpasses, not pixels.
+      read: Loew et al., *Validation practices for satellite-based Earth observation data across communities* (Rev. Geophys. 2017); Stoffelen (JGR 1998); Gruber et al. (JAG 2016); York et al. (Am. J. Phys. 2004).
+      watch: ''
+      codes: P1 P3
+  - name: ''
+    weeks:
+    - id: 2.P
+      kind: project
+      title: 'Project 2 (two weeks): the retrieval budget, three ways'
+      note: GUM/Monte Carlo, Bayesian and conformal intervals for the retrieval, each with a statement of what it guarantees, validated against the references.
+- key: S3
+  title: Semester 3 — Deep-learning UQ, generative and scientific ML
+  folder: semester3
+  parts:
+  - name: Part H — Uncertainty in deep learning
+    T: 3.5
+    P: 6.5
+    weeks:
+    - id: '3.1'
+      kind: content
+      fast: true
+      title: Overconfidence and aleatoric modelling
+      scope: Softmax is not a probability of correctness; miscalibration of modern networks; heteroscedastic heads; pathologies of Gaussian NLL training; the predictive decomposition of Kendall & Gal.
+      derive: Gradient of the Gaussian NLL and of β-NLL, showing why high-variance points are under-trained
+      lab: Mean–variance network on the case study; reproduce the NLL failure and fix it
+      own: Crops carry no per-pixel truth, so labelled tests come from injecting known synthetic fluorescence into real frames.
+      read: Kendall & Gal (arXiv:1703.04977); Seitzer et al. (arXiv:2203.09168); Minderer et al. (arXiv:2106.07998); Gawlikowski et al. (arXiv:2107.03342).
+      watch: ''
+      codes: P1 P2 P3
+    - id: '3.2'
+      kind: content
+      fast: true
+      title: Errors-in-variables and data-centric uncertainty
+      scope: Input noise in learned models and attenuation; propagating a measurement budget into a network; label noise; annotator disagreement; missing data.
+      derive: Attenuation in linear regression; first-order propagation of input covariance through a network Jacobian
+      lab: Feed the Semester 1 budget into a network by Jacobian propagation and by sampling; detect planted label noise
+      own: The real instrument budget as the input covariance.
+      read: McHutchon & Rasmussen, *Gaussian process training with input noise* (NeurIPS 2011); Northcutt, Jiang & Chuang, *Confident learning* (arXiv:1911.00068); Kondylatos et al. (arXiv:2504.03478).
+      watch: ''
+      codes: P1 P3
+    - id: '3.3'
+      kind: content
+      fast: true
+      title: Bayesian neural networks
+      scope: Priors in weight space; Bayes by Backprop; MC dropout as approximate inference and the objections to it; stochastic-gradient MCMC; the cold-posterior effect.
+      derive: Reparameterised ELBO gradient of Bayes by Backprop
+      lab: Bayes by Backprop, MC dropout and SGLD on 1-D regression against an HMC reference posterior
+      own: ''
+      read: Blundell et al. (arXiv:1505.05424); Gal & Ghahramani (arXiv:1506.02142); Gal, *Uncertainty in Deep Learning* (thesis 2016); Izmailov et al. (arXiv:2104.14421); Wenzel et al. (arXiv:2002.02405).
+      watch: Gal, *Uncertainty in Deep Learning* (Oxford) course page; Wilson, ICML 2020 tutorial.
+      codes: P1 P4
+    - id: '3.4'
+      kind: content
+      fast: false
+      title: 'Function-space view: NNGP, NTK, linearised Laplace'
+      scope: Infinite-width limits; the neural tangent kernel; the linearised (GLM) predictive; ensembles as approximate samples from a GP posterior.
+      derive: GLM predictive distribution from the Gauss–Newton matrix
+      lab: Linearised versus sampled Laplace on 1-D regression; NTK-GP against a deep ensemble
+      own: ''
+      read: Immer, Korzepa & Bauer, *Improving predictions of Bayesian neural nets via local linearization* (arXiv:2008.08400); Jacot, Gabriel & Hongler (arXiv:1806.07572); Lee et al. (arXiv:1711.00165); He, Lakshminarayanan & Teh (arXiv:2007.05864).
+      watch: ''
+      codes: P1 P2
+    - id: '3.5'
+      kind: content
+      fast: true
+      title: Ensembles, SWAG and Laplace in practice
+      scope: Deep ensembles as multi-modal model averaging; loss-landscape geometry; SWA-Gaussian; last-layer and Kronecker-factored Laplace; efficient ensembles.
+      derive: Ambiguity (variance) decomposition of ensemble error
+      lab: Ensemble versus SWAG versus last-layer Laplace on an EO task in TorchGeo, scored with the evaluation module
+      own: ''
+      read: Lakshminarayanan, Pritzel & Blundell (arXiv:1612.01474); Wilson & Izmailov (arXiv:2002.08791); Fort, Hu & Lakshminarayanan (arXiv:1912.02757); Maddox et al. (arXiv:1902.02476); Daxberger et al. (arXiv:2106.14806).
+      watch: ''
+      codes: P2 P4
+    - id: '3.6'
+      kind: content
+      fast: true
+      title: Single-pass methods
+      scope: Evidential deep learning and prior networks, and why their epistemic estimates are contested; distance-aware models (DUQ, SNGP, DUE); direct epistemic prediction; epistemic neural networks.
+      derive: Student-t predictive of the normal-inverse-gamma evidential model and its variance terms
+      lab: 'Evidential regression versus SNGP versus a small ensemble: cost, calibration, out-of-distribution behaviour'
+      own: ''
+      read: Sensoy, Kaplan & Kandemir (arXiv:1806.01768); Amini et al. (arXiv:1910.02600); Liu et al. (arXiv:2006.10108); van Amersfoort et al. (arXiv:2003.02037); Lahlou et al. (arXiv:2102.08501); Osband et al. (arXiv:2107.08924).
+      watch: Amini, MIT 6.S191 lecture on evidential deep learning.
+      codes: P2 P4
+    - id: '3.7'
+      kind: content
+      fast: true
+      title: Distribution shift, OOD detection, selective prediction
+      scope: Covariate, label and concept shift; out-of-distribution scores; selective prediction and risk–coverage curves; runtime monitoring.
+      derive: 'Chow''s rule: the optimal reject option under a cost of abstaining'
+      lab: Train on one region or season, test on another; compare how each method degrades; risk–coverage curves
+      own: Train on one flight or crop and test on another.
+      read: Ovadia et al. (arXiv:1906.02530); Hendrycks & Gimpel (arXiv:1610.02136); Koh et al. (arXiv:2012.07421); Geifman & El-Yaniv (arXiv:1705.08500).
+      watch: NeurIPS 2020 tutorial (Tran, Lakshminarayanan, Snoek).
+      codes: P2 P3
+    - id: '3.8'
+      kind: content
+      fast: false
+      title: 'The critique: disentanglement, credal sets, imprecise probability'
+      scope: What second-order distributions can and cannot represent; whether aleatoric and epistemic can be separated; credal sets, Dempster–Shafer and possibility theory as alternatives.
+      derive: Model bias inflates the estimated aleatoric term and deflates the epistemic one
+      lab: Credal-set width against ensemble disagreement under shift
+      own: ''
+      read: Jiménez, Jürgens & Waegeman (ICML 2026, arXiv:2505.23506); Mucsányi, Kirchhof & Oh (arXiv:2402.19460); Sale, Caprio & Hüllermeier (arXiv:2306.09586); Caprio et al., *Credal Bayesian deep learning* (arXiv:2302.09656).
+      watch: Hüllermeier, *Uncertainty in Machine Learning* tutorials.
+      codes: P1 P4
+    - id: '3.9'
+      kind: content
+      fast: true
+      title: Dense prediction, geometric vision, co-registration
+      scope: Pixel-wise regression and segmentation uncertainty; spatially correlated errors; probabilistic U-Net; covariance propagation in stereo and bundle adjustment; inter-band misregistration.
+      derive: Misregistration error δF ≈ ∇L_in · δx / (1 − d); covariance of a triangulated point from disparity noise
+      lab: Pixel-wise UQ with Lightning-UQ-Box on an EO regression task
+      own: Inter-band registration covariance from feature matches; retrieval per frame against retrieval on the stitched orthomosaic, since blending mixes view angles and therefore filter wavelengths.
+      read: 'Lehmann et al., *Lightning UQ Box: uncertainty quantification for neural networks* (JMLR 2025, arXiv:2410.03390); Kohl et al. (arXiv:1806.05034); Gou et al. (arXiv:2412.17506); Landgraf, Hinz & Ulrich (ISPRS Annals 2026); Förstner & Wrobel, *Photogrammetric Computer Vision*, ch. 2–4; James, Robson & Smith (ESPL 2017).'
+      watch: Stachniss, *Photogrammetry I & II* lectures.
+      codes: P2 P3
+  - name: ''
+    weeks:
+    - id: 3.C
+      kind: consolidation
+      title: Consolidation and gate
+      note: Catch-up, drills, written gate and oral on Parts G–H.
+  - name: Part I — Generative and scientific ML
+    T: 4.0
+    P: 6.0
+    weeks:
+    - id: '3.10'
+      kind: content
+      fast: false
+      title: Generative density models
+      scope: Change of variables and normalising flows; score matching; forward and reverse SDEs; the probability-flow ODE; flow matching.
+      derive: Denoising score matching equals score matching up to a constant
+      lab: 2-D flow-matching model trained from scratch; checked by simulation-based calibration
+      own: ''
+      read: Song et al., *Score-based generative modeling through SDEs* (arXiv:2011.13456); Lipman et al., *Flow matching for generative modeling* (arXiv:2210.02747); Holderrieth & Erives, *Introduction to flow matching and diffusion models* (arXiv:2506.02070); Papamakarios et al. (arXiv:1912.02762).
+      watch: MIT course on flow matching and diffusion models.
+      codes: P1
+    - id: '3.11'
+      kind: content
+      fast: true
+      title: Generative models as posterior samplers
+      scope: Conditional diffusion and flow models for inverse problems; likelihood guidance; sample-based ensembles; evaluating sample-based forecasts.
+      derive: Tweedie's formula and the likelihood-guidance approximation in diffusion posterior sampling
+      lab: Conditional diffusion model as a posterior sampler for the retrieval, checked against the HMC posterior
+      own: ''
+      read: Chung et al. (arXiv:2209.14687); Daras et al., *A survey on diffusion models for inverse problems* (arXiv:2410.00083); Price et al., GenCast (Nature 2024, arXiv:2312.15796).
+      watch: ''
+      codes: P2 P4
+    - id: '3.12'
+      kind: content
+      fast: true
+      title: Scientific ML, emulators, hybrid inversion
+      scope: UQ for physics-informed networks and neural operators; emulator error as a budget term; retrievals trained on simulations and the sim-to-real gap.
+      derive: Optimal estimation with the emulator covariance added to the measurement covariance
+      lab: Hybrid inversion through an emulator with its uncertainty propagated into the retrieval
+      own: ''
+      read: Psaros et al. (arXiv:2201.07766); Yang, Meng & Karniadakis (arXiv:2003.06097); Verrelst et al. (Remote Sensing 2016).
+      watch: ''
+      codes: P2
+    - id: '3.13'
+      kind: content
+      fast: true
+      title: Active learning, Bayesian optimisation, experimental design
+      scope: Acquisition functions; BALD; Bayesian optimisation; expected information gain and Bayesian experimental design.
+      derive: BALD as a mutual information, in both of its forms
+      lab: 'Active learning of the radiative-transfer emulator: random versus BALD versus variance-based acquisition'
+      own: ''
+      read: Gal, Islam & Ghahramani (arXiv:1703.02910); Houlsby et al. (arXiv:1112.5745); Rainforth et al. (arXiv:2302.14545); Garnett, *Bayesian Optimization*; Krause & Hübotter (arXiv:2502.05244), Part II.
+      watch: ''
+      codes: P1 P2
+    - id: '3.14'
+      kind: content
+      fast: false
+      title: Martingale posteriors and prior-fitted networks
+      scope: Bayesian inference from predictive distributions alone; in-context learning as approximate Bayesian prediction; tabular foundation models.
+      derive: Predictive resampling with the empirical predictive recovers the Bayesian bootstrap
+      lab: TabPFN intervals against a GP and conformal on a small tabular EO regression
+      own: ''
+      read: Fong, Holmes & Walker, *Martingale posterior distributions* (arXiv:2103.15671); Müller et al. (arXiv:2112.10510); Hollmann et al. (Nature 2025).
+      watch: ''
+      codes: P2
+  - name: ''
+    weeks:
+    - id: 3.P
+      kind: project
+      title: 'Project 3 (two weeks): a learned retrieval under shift'
+      note: A learned retrieval with the measurement budget propagated in, calibrated uncertainty, and an evaluation under flight-to-flight shift using injected signal.
+- key: S4
+  title: Semester 4 — Explainability and foundation models
+  folder: semester4
+  parts:
+  - name: Part J — Explainability
+    T: 3.5
+    P: 6.5
+    weeks:
+    - id: '4.1'
+      kind: content
+      fast: true
+      title: Interpretability foundations and Shapley values
+      scope: What an explanation is and for whom; interpretable-by-design models versus post-hoc explanation; partial dependence and ALE; permutation importance; Shapley values from the axioms; SHAP estimators and the off-manifold problem.
+      derive: Uniqueness of the Shapley value; the relation between the total Sobol index and the Shapley effect
+      lab: Explainable boosting machine versus gradient boosting plus SHAP on the Semester 2 regression, compared with its Sobol indices
+      own: ''
+      read: Molnar, *Interpretable Machine Learning*; Lundberg & Lee (arXiv:1705.07874); Ribeiro, Singh & Guestrin (arXiv:1602.04938); Rudin (arXiv:1811.10154); Doshi-Velez & Kim (arXiv:1702.08608); Lipton (arXiv:1606.03490).
+      watch: NeurIPS 2025 tutorial on explainable AI (Zhang, Lakkaraju, Adebayo); Lakkaraju's Harvard course slides (2023, no videos).
+      codes: P1 P2
+    - id: '4.2'
+      kind: content
+      fast: true
+      title: Attribution for deep networks
+      scope: Gradients, integrated gradients and their axioms, LRP, Grad-CAM; attribution for regression and dense outputs; vision transformers.
+      derive: Completeness of integrated gradients
+      lab: Captum attributions on the Semester 3 EO model
+      own: Attribution on real frames.
+      read: 'Sundararajan, Taly & Yan (arXiv:1703.01365); Samek et al. (arXiv:2003.07631); Selvaraju et al. (arXiv:1610.02391); Höhl et al., *Opening the black box: a systematic review on explainable AI in remote sensing* (IEEE GRSM, arXiv:2402.13791).'
+      watch: ''
+      codes: P2 P3
+    - id: '4.3'
+      kind: content
+      fast: true
+      title: Evaluating and breaking explanations
+      scope: Removal-based unification of attribution methods; baseline and off-manifold effects; impossibility results; adversarial manipulation; disagreement between evaluation metrics.
+      derive: Baseline dependence of integrated gradients; sketch of the impossibility theorem for complete and linear attributions
+      lab: Quantus with three baselines on a ResNet and a ViT; bootstrap the stability of the method ranking; build a model that fools SHAP
+      own: ''
+      read: Adebayo et al. (arXiv:1810.03292); Covert, Lundberg & Lee, *Explaining by removing* (arXiv:2011.14878); Bilodeau et al., *Impossibility theorems for feature attribution* (arXiv:2212.11870); Slack et al., *Fooling LIME and SHAP* (arXiv:1911.02508); Klotz, Burgert & Demir (arXiv:2507.05916); Hedström et al., *Quantus* (arXiv:2202.06861).
+      watch: CVPR 2026 tutorial on principled interpretability in vision.
+      codes: P2 P4
+    - id: '4.4'
+      kind: content
+      fast: false
+      title: Concept-based and interpretable-by-design models
+      scope: Concept activation vectors; concept bottleneck models, interventions and leakage; prototype networks.
+      derive: The TCAV directional derivative and its significance test
+      lab: Concept bottleneck with spectral indices and land-cover concepts; intervention curve and a leakage test
+      own: ''
+      read: Kim et al. (arXiv:1711.11279); Koh et al., *Concept bottleneck models* (arXiv:2007.04612); Rudin (arXiv:1811.10154).
+      watch: ''
+      codes: P1 P2
+    - id: '4.5'
+      kind: content
+      fast: false
+      title: Training-data attribution
+      scope: Influence functions; TracIn; datamodels and TRAK; the linear datamodelling score; metagradient methods.
+      derive: Influence function of an M-estimator by the implicit-function theorem, and its identity with the infinitesimal jackknife; exact leave-one-out for ridge regression
+      lab: TRAK with `dattri` on an EO classifier, scored against retrained subsets; find planted label noise
+      own: ''
+      read: Koh & Liang (arXiv:1703.04730); Park et al., *TRAK* (arXiv:2303.14186); Ilyas et al., *MAGIC* (arXiv:2504.16430).
+      watch: Cambridge L193 *Explainable AI* slides.
+      codes: P2 P4
+    - id: '4.6'
+      kind: content
+      fast: true
+      title: 'Mechanistic interpretability I: interventions'
+      scope: Features and superposition; activation patching and causal interventions; probing and linear representations; steering; causal abstraction as the formal frame.
+      derive: Interference term in the toy model of superposition
+      lab: ARENA sections on probing and patching with TransformerLens
+      own: ''
+      read: Elhage et al. (arXiv:2209.10652); Geiger et al., *Causal abstraction* (JMLR 2025, arXiv:2301.04709); Sharkey et al. (arXiv:2501.16496).
+      watch: ARENA curriculum; Bau, *Neural Mechanics* (Northeastern).
+      codes: P2 P4
+    - id: '4.7'
+      kind: content
+      fast: false
+      title: 'Mechanistic interpretability II: dictionaries under test'
+      scope: Sparse autoencoders as sparse coding; transcoders; attribution graphs; benchmarks; the 2026 evidence that random and simple baselines often match trained dictionaries.
+      derive: The L1 sparse autoencoder as MAP estimation under a Laplace prior, and the shrinkage bias that follows
+      lab: Sparse autoencoder on a small model or on EO embeddings, always with a frozen-random-decoder control
+      own: ''
+      read: Bricken et al., *Towards monosemanticity* (2023); Ameisen et al., *Circuit tracing* (2025); Mueller et al., *MIB* (arXiv:2504.13151); Karvonen et al., *SAEBench* (arXiv:2503.09532); Korznikov et al. (arXiv:2602.14111); Wu et al., *AxBench* (arXiv:2501.17148); Benson, Yang & Reichstein (arXiv:2611.11398).
+      watch: ''
+      codes: P2 P4
+    - id: '4.8'
+      kind: content
+      fast: false
+      title: Causal and counterfactual explanation
+      scope: Structural causal models; counterfactual explanation and recourse; identifiability in causal representation learning; why attribution is not causation.
+      derive: Non-identifiability of non-linear ICA (the Darmois construction)
+      lab: Counterfactuals on the Semester 2 regression, with and without a causal graph
+      own: ''
+      read: 'Wachter, Mittelstadt & Russell (arXiv:1711.00399); Karimi, Schölkopf & Valera (arXiv:2002.06278); Schölkopf et al., *Toward causal representation learning* (arXiv:2102.11107); Pearl, Glymour & Jewell, *Causal Inference in Statistics: A Primer*.'
+      watch: ''
+      codes: P1 P2
+    - id: '4.9'
+      kind: content
+      fast: true
+      title: Uncertainty × explainability
+      scope: Uncertainty of explanations (sampling variance, Bayesian and conformal treatments) and explanations of uncertainty (which inputs drive predictive variance); disagreement between uncertainty-attribution metrics.
+      derive: Variance of the KernelSHAP estimator; uncertainty attribution as a covariance of first-order attributions
+      lab: 'Uncertainty attribution on the case study: which inputs drive the predicted variance, checked against the Sobol analysis'
+      own: Uncertainty attribution on real frames.
+      read: Slack et al. (arXiv:2008.05030); Antorán et al. (arXiv:2006.06848); Watson et al. (arXiv:2306.05724); Bley et al. (arXiv:2401.17441); Löfström et al. (arXiv:2603.26838); Schiller et al. (arXiv:2603.24524); Iversen et al. (arXiv:2312.07252).
+      watch: ''
+      codes: P1 P3
+  - name: ''
+    weeks:
+    - id: 4.C
+      kind: consolidation
+      title: Consolidation and gate
+      note: Catch-up, drills, written gate and oral on Parts I–J.
+  - name: Part K — Foundation models, evaluation, standards
+    T: 3.5
+    P: 6.5
+    weeks:
+    - id: '4.10'
+      kind: content
+      fast: true
+      title: 'LLM uncertainty I: confidence estimation and its evaluation'
+      scope: Token-level, sampling-based, verbalised and probe-based confidence; semantic entropy; sensitivity of results to the correctness metric; overconfidence of reasoning models.
+      derive: Semantic entropy as the entropy of a pushforward, hence bounded by predictive entropy; bias of its Monte Carlo estimator
+      lab: LM-Polygraph on a small open model; re-score under two correctness metrics and a length baseline, with bootstrap intervals
+      own: ''
+      read: Kuhn, Gal & Farquhar (arXiv:2302.09664); Farquhar et al. (Nature 2024); Shorinwa et al. (ACM CSUR 2025, arXiv:2412.05563); Janiak et al. (arXiv:2508.08285); Mei et al. (arXiv:2506.18183).
+      watch: ACL 2025 tutorial on uncertainty quantification for LLMs.
+      codes: P2 P4
+    - id: '4.11'
+      kind: content
+      fast: false
+      title: 'LLM uncertainty II: guarantees, abstention, agents'
+      scope: Conformal factuality; risk control for generation; selective generation; uncertainty over multi-step agent trajectories; faithfulness of stated reasoning.
+      derive: The conformal-factuality guarantee from the nested-set argument of Week 2.13
+      lab: Claim-level conformal filter with a small entailment verifier; show the coverage loss under a shifted calibration set
+      own: ''
+      read: Mohri & Hashimoto, *Language models with conformal factuality guarantees* (arXiv:2402.10978); Quach et al. (arXiv:2306.10193); Kirchhof et al. (arXiv:2505.22655); Oh et al. (arXiv:2602.05073); Zhang et al. (arXiv:2601.15690).
+      watch: ''
+      codes: P1 P2
+    - id: '4.12'
+      kind: content
+      fast: true
+      title: Reliable geospatial and vision foundation models
+      scope: Calibration of pretrained encoders under geographic shift; out-of-distribution detection in embedding space; representation uncertainty; abstention.
+      derive: Last-layer Laplace on frozen embeddings as Bayesian linear regression
+      lab: Frozen geospatial-foundation-model embeddings with last-layer Laplace and conformal; reliability diagrams by region
+      own: ''
+      read: Lehmann et al. (arXiv:2608.16614); Kondylatos et al. (arXiv:2503.07082); Gonzalez-Calabuig et al., *SHRUG-FM* (arXiv:2511.10370); Papamarkou et al. (arXiv:2402.00809).
+      watch: ''
+      codes: P2 P4
+    - id: '4.13'
+      kind: content
+      fast: false
+      title: Evaluation uncertainty
+      scope: Clustered standard errors; paired comparisons; power; multiple comparisons across benchmarks; variance from seeds and data splits.
+      derive: Variance of a paired difference under clustering
+      lab: Put error bars on every comparison table produced in Semesters 3 and 4
+      own: ''
+      read: Miller, *Adding error bars to evals* (arXiv:2411.00640); Bouthillier et al., *Accounting for variance in machine learning benchmarks* (arXiv:2103.03098).
+      watch: ''
+      codes: P1
+    - id: '4.14'
+      kind: content
+      fast: true
+      title: Decisions, communication, standards, regulation
+      scope: 'From uncertainty to decisions and abstention; human-centred evaluation; uncertainty reporting for EO products; the EU AI Act''s transparency and accuracy obligations and their current timeline; ISO/IEC technical specifications on explainability and uncertainty. Read the legal and standards texts first-hand: dates moved in 2026.'
+      derive: Optimal abstention threshold under an explicit cost model
+      lab: Uncertainty datasheet for the capstone product, encoded with `obsarray` and mapped to the AI Act articles on transparency and accuracy
+      own: Datasheet for a real product.
+      read: Mittaz, Merchant & Woolliams (Metrologia 2019); EU AI Act, Art. 13 and 15 (EUR-Lex); ISO/IEC TS 6254:2025; He et al. (ACM CSUR, arXiv:2302.13425); Tuia et al. (arXiv:2305.08413).
+      watch: ''
+      codes: P3
+      T: 4.0
+      P: 6.0
+  - name: ''
+    weeks:
+    - id: 4.P
+      kind: project
+      title: Capstone (two weeks)
+      note: 'End-to-end UQ of a learned EO pipeline on your own flights: measurement uncertainty in, model uncertainty added, validated intervals out, an explanation of what drives the uncertainty, and the datasheet. Scoped as a paper or thesis chapter.'
+- key: B5
+  title: Block 5 (elective) — Robotics under uncertainty
+  folder: block5
+  parts:
+  - name: Part L — Estimate, map, plan, act
+    T: 4.0
+    P: 6.0
+    weeks:
+    - id: '5.1'
+      kind: content
+      fast: false
+      title: Estimation on manifolds
+      scope: Extended, unscented and particle filters; rotations and poses as Lie groups; error-state filters; consistency tests (NEES, NIS).
+      derive: First-order covariance of two compounded SE(3) poses through the adjoint
+      lab: Error-state EKF for simulated IMU and GNSS on a UAV with a NEES check; particle filter on a bimodal case
+      own: ''
+      read: Barfoot, *State Estimation for Robotics* (2nd ed.); Solà, Deray & Atchuthan (arXiv:1812.01537); Thrun, Burgard & Fox, *Probabilistic Robotics*.
+      watch: Stachniss, *Mobile Sensing and Robotics* lectures.
+      codes: P1
+    - id: '5.2'
+      kind: content
+      fast: false
+      title: Factor graphs, SLAM, bundle-adjustment covariance
+      scope: Sparse non-linear least squares; incremental smoothing; gauge freedom; ground control versus direct georeferencing.
+      derive: Marginal covariance by the Schur complement
+      lab: GTSAM block adjustment of a simulated flight; marginals against Monte Carlo
+      own: Bundle-adjustment marginals for a real image block.
+      read: Dellaert & Kaess, *Factor Graphs for Robot Perception*; Triggs et al., *Bundle adjustment — a modern synthesis*; Carlone et al. (eds.), *SLAM Handbook*.
+      watch: ''
+      codes: P2 P3
+    - id: '5.3'
+      kind: content
+      fast: false
+      title: Uncertainty-aware perception and mapping
+      scope: Learned depth uncertainty; probabilistic object detection; occupancy and semantic maps; uncertainty in neural scene representations.
+      derive: The log-odds occupancy update and the independence assumption behind it
+      lab: Gaussian-splatting scene with ensemble or Fisher-information uncertainty; sparsification curves on held-out views
+      own: ''
+      read: Feng et al. (arXiv:2011.10671); Goli et al., *Bayes' Rays* (arXiv:2309.03185); Jiang, Lei & Daniilidis, *FisherRF* (arXiv:2311.17874); Sinha et al. (arXiv:2212.14020).
+      watch: ''
+      codes: P2 P4
+    - id: '5.4'
+      kind: content
+      fast: false
+      title: Active perception and informative path planning
+      scope: 'Information-gathering objectives; submodularity; adaptive versus offline design. With a stationary GP and a variance objective, adapting gains nothing: it needs altitude-dependent noise, hyperparameter learning or a value-dependent objective.'
+      derive: GP posterior variance does not depend on the observed values; the (1 − 1/e) bound for greedy submodular maximisation
+      lab: UAV planner with altitude-dependent noise and a level-set (stress-area) objective, against a lawnmower pattern at equal flight time
+      own: ''
+      read: Popović et al. (arXiv:1809.03870); Krause, Singh & Guestrin (JMLR 2008); a recent survey of informative path planning (arXiv:2404.06940).
+      watch: ''
+      codes: P1
+    - id: '5.5'
+      kind: content
+      fast: false
+      title: POMDPs and belief-space planning
+      scope: Belief as state; value functions over beliefs; online tree search; when sensing is worth its cost.
+      derive: The Bayesian belief update; piecewise-linear convexity of the finite-horizon value function
+      lab: A light–dark navigation problem and a descend-to-sense-better problem, QMDP against online tree search
+      own: ''
+      read: Kochenderfer, Wheeler & Wray, *Algorithms for Decision Making*, ch. 19–22; Kaelbling, Littman & Cassandra (Artificial Intelligence 1998); Sunberg & Kochenderfer (arXiv:1709.06196).
+      watch: Stanford AA228.
+      codes: P1 P2
+    - id: '5.6'
+      kind: content
+      fast: false
+      title: Stochastic MPC and safety
+      scope: Sampling-based MPC (MPPI); chance constraints; control barrier functions; learned residual dynamics with uncertainty; conformal safety margins, where the exchangeable unit is the whole trajectory.
+      derive: MPPI weights from the free-energy / KL duality; Gaussian and Cantelli constraint tightening
+      lab: MPPI quadrotor in MuJoCo with a barrier-function filter; empirical against nominal violation rate
+      own: ''
+      read: Williams et al., *Information theoretic MPC* (arXiv:1707.02342); Ames et al. (arXiv:1903.11199); Brunke et al. (arXiv:2108.06266); Lindemann et al. (arXiv:2210.10254, arXiv:2409.00536).
+      watch: Tedrake, *Underactuated Robotics*.
+      codes: P1 P2
+    - id: '5.7'
+      kind: content
+      fast: false
+      title: Reinforcement learning under uncertainty
+      scope: Ensemble dynamics models; distributional RL; optimism for exploration and pessimism for offline data.
+      derive: The distributional Bellman operator is a contraction in Wasserstein distance
+      lab: PETS on a small MuJoCo task with a calibration check of the dynamics ensemble; conservative versus model-based offline RL
+      own: ''
+      read: Chua et al. (arXiv:1805.12114); Janner et al. (arXiv:1906.08253); Kumar et al. (arXiv:2006.04779); Yu et al. (arXiv:2005.13239); Bellemare, Dabney & Munos (arXiv:1707.06887); Levine et al. (arXiv:2005.01643).
+      watch: Levine, CS 185/285 (Berkeley deep RL).
+      codes: P2 P4
+    - id: '5.8'
+      kind: content
+      fast: false
+      title: Imitation, generalist policies, sim-to-real
+      scope: Compounding error in imitation; diffusion and flow policies as multimodal action distributions; calibration and failure detection for vision-language-action models; sim-to-real as inference over simulator parameters.
+      derive: Quadratic-in-horizon compounding error of behaviour cloning, and how DAgger removes it
+      lab: Pretrained diffusion policy on a pushing task with a conformal failure detector under perturbation; simulator-parameter posterior with `sbi`
+      own: ''
+      read: Chi et al. (arXiv:2303.04137); Ren et al. (arXiv:2307.01928); Zollo & Zemel (arXiv:2507.17383); Römer et al., *Uncertainty quantification for flow-based generalist robot policies* (arXiv:2606.18043); Ramos, Possas & Fox (arXiv:1906.01728); Senanayake (arXiv:2405.03164).
+      watch: ''
+      codes: P2 P4
+  - name: ''
+    weeks:
+    - id: 5.C
+      kind: consolidation
+      title: Consolidation and gate
+      note: Catch-up, drills, written gate and oral on Parts K–L.
+  - name: ''
+    weeks:
+    - id: 5.P
+      kind: project
+      title: 'Robotics capstone (two weeks): uncertainty-aware adaptive mapping'
+      note: A simulated UAV plans its flight to delimit a stressed area under a flight-time budget, with altitude-dependent measurement noise, and delivers the map with validated intervals.
