@@ -1,0 +1,33 @@
+- q: "Entropy, KL divergence and mutual information, in one line each."
+  a: "\\(H(q)=-\\sum q\\log q\\): expected surprise. \\(KL(q\\|p)=\\sum q\\log(q/p)\\ge0\\): extra surprise from using p. \\(I(X;Y)=H(Y)-H(Y|X)\\): uncertainty about Y removed by X."
+  tags: [information]
+- q: "Is the KL divergence symmetric? Give the example."
+  a: "No. From N(0,1) to a forecast half as wide: 0.807; to one twice as wide: 0.318. Swapping the arguments swaps the numbers."
+  tags: [information]
+- q: "Definition of a proper scoring rule."
+  a: "\\(S(q,q)\\le S(p,q)\\) for all p, q: reporting what you believe is optimal in expectation. Strictly proper if equality only at p = q."
+  tags: [scoring]
+- q: "Entropy and divergence of a proper score."
+  a: "\\(H_S(q)=S(q,q)\\), \\(d_S(p,q)=S(p,q)-S(q,q)\\ge0\\). Log score: Shannon entropy and KL. CRPS: \\(\\tfrac12E|Y-Y'|\\) and \\(\\int(F-G)^2\\)."
+  tags: [scoring]
+- q: "Which local scores are proper?"
+  a: "Only affine functions of \\(-\\log p(y)\\) (three or more outcomes). The linear score \\(-p(y)\\) is local and improper: it rewards putting all mass on the mode."
+  tags: [scoring]
+- q: "CRPS: definition and kernel form."
+  a: "\\(\\int(F(t)-1\\{y\\le t\\})^2dt=E|X-y|-\\tfrac12E|X-X'|\\): an integral of Brier scores over thresholds; absolute error for a point forecast."
+  tags: [scoring]
+- q: "How do the log score and the CRPS differ in what they punish?"
+  a: "Log score: overconfidence hardest, unbounded for a confident miss. CRPS: underconfidence somewhat harder, bounded, in the outcome's units. Both proper; they rank imperfect forecasts differently."
+  tags: [scoring]
+- q: "PIT and what its histogram diagnoses."
+  a: "\\(F(Y)\\sim U(0,1)\\) if the forecast is right. U-shape: overconfident. Hump: underconfident. Slope: biased."
+  tags: [calibration]
+- q: "Why is calibration not enough?"
+  a: "The marginal (climatological) forecast is calibrated and uninformative. Maximise sharpness subject to calibration; the log-score gap between two calibrated forecasters is the mutual information one uses."
+  tags: [calibration, scoring]
+- q: "Entropy decomposition of an ensemble and its blind spot."
+  a: "\\(H(\\bar p)=E\\,H(p_\\theta)+I(Y;\\theta)\\). The second term is disagreement among members: zero when they agree, right or wrong."
+  tags: [ensembles, information]
+- q: "INTEGRATIVE. You are handed per-pixel predictive distributions of F and a validation site with known truth. Say what you compute, in what order, and what each step can and cannot show."
+  a: "(1) PIT histogram and coverage with interval width: calibration and the kind of failure; cannot show informativeness. (2) A proper score, CRPS and log score, against a baseline such as the site's marginal distribution: calibration and sharpness together; the gap to the baseline is the information used. (3) Paired score differences with their uncertainty, in blocks if pixels are correlated. (4) Check what the validation shares with the product: errors common to both (calibration, band depth) are invisible. Never coverage alone, never mean likelihood."
+  tags: [integrative, scoring, calibration]
