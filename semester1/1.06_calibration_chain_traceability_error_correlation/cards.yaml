@@ -1,0 +1,33 @@
+- q: "What makes a measurement result traceable?"
+  a: "An unbroken, documented chain of calibrations to a stated reference, each link with a stated uncertainty. It is a property of the result and its budget, not of an instrument."
+  tags: [metrology]
+- q: "The four defining requirements of a fiducial reference measurement."
+  a: "Documented SI traceability; an uncertainty budget for all instruments and steps; independence from the product being validated; published procedures."
+  tags: [metrology]
+- q: "Three forms of error correlation along a dimension, and what an effects table records."
+  a: "Independent, structured, common. The table records for each effect its size, sensitivity, correlation form along each dimension (bands, pixels, frames, flights) and distribution."
+  tags: [metrology, correlation]
+- q: "Covariance of two quantities that share underlying independent effects."
+  a: "\\(u(x_1,x_2)=\\sum_j a_{1j}a_{2j}u^2(z_j)\\). Only effects entering both contribute."
+  tags: [correlation]
+- q: "Common-mode and differential-mode decomposition of the FLD error."
+  a: "\\(\\delta F = F\\,\\varepsilon_c + \\tfrac{A+B}{2}\\,\\varepsilon_d\\), with \\(\\varepsilon_c\\) the mean and \\(\\varepsilon_d\\) the difference of the two relative radiance errors."
+  tags: [fld, correlation]
+- q: "Default scene: gains of the common and the differential mode."
+  a: "1.5 and 103.6. Relative to F the differential mode is amplified about 69 times: 0.1 % differential error is 7 % of F."
+  tags: [fld]
+- q: "Why is the correlation coefficient a poor summary of a two-band calibration?"
+  a: "\\(u_d^2 = 2u^2(1-r)\\) and \\(u_d\\) is amplified about 100 times. With 2 % per band, r = 1 gives 2 % of F and r = 0.994 gives 15 %. Report \\(u_d\\)."
+  tags: [fld, correlation]
+- q: "Attenuation of the least-squares slope when the regressor is noisy."
+  a: "\\(\\hat\\beta \\to \\beta\\,\\sigma_\\xi^2/(\\sigma_\\xi^2+\\sigma_\\delta^2)\\): biased towards zero; more points do not remove it."
+  tags: [regression]
+- q: "Three remedies for a noisy regressor in calibration and the price of each."
+  a: "Deming regression (needs the ratio of error variances); fit through the origin (assumes the offset exact); ratio of means (assumes offset exact and response linear)."
+  tags: [regression]
+- q: "Which calibration error can no estimator detect from the calibration data?"
+  a: "A scale error of the reference common to all levels. It leaves the fit perfect and passes unchanged into the coefficient; it must come from the traceability chain."
+  tags: [metrology, regression]
+- q: "INTEGRATIVE. The certificate says 2 %. Explain in four steps why that number is nearly irrelevant for fluorescence and what is relevant instead."
+  a: "(1) List effects and mark which are shared by the two bands: sharing produces covariance. (2) Split the radiance errors into common and differential modes. (3) Common mode passes with gain F, differential with gain (A+B)/2, about 69 times more. (4) So the 2 % scale gives 2 % of F, while a 0.15 % band-specific error gives 15 %: the requirement is on the differential uncertainty, below 0.145 % for 10 % of F, and it must hold in flight conditions, not only under the lamp."
+  tags: [integrative, fld]
