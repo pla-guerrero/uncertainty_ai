@@ -1,0 +1,33 @@
+- q: "Aleatoric and epistemic output of an ensemble whose members share the data, in terms of bias and variance (settled variance heads)."
+  a: "Aleatoric \\(\\sigma^2+b^2+v_\\gamma+v_D\\); epistemic \\(v_\\gamma\\). Bias enters the first with coefficient one and the second with coefficient zero."
+  tags: [bias, ensembles]
+- q: "Least squares with a class that misses the truth: expectation of the residual variance RSS/(N-p)?"
+  a: "\\(\\sigma^2+\\lVert(I-H)m\\rVert^2/(N-p)\\), because \\(I-H\\) is a projection with trace \\(N-p\\)."
+  tags: [bias, regression]
+- q: "Why does a smaller nested model class report less variance of its fitted mean (fixed design, same noise)?"
+  a: "\\(\\varphi^\\top(\\Phi^\\top\\Phi)^{-1}\\varphi=\\max_w (w^\\top\\varphi)^2/\\lVert\\Phi w\\rVert^2\\), and a maximum over a subspace is not larger. The misfit does not enter."
+  tags: [bias, capacity]
+- q: "Which epistemic estimates are inflated by misfit, and why does that not help for large N?"
+  a: "The posterior with the residual variance plugged in and the pairs bootstrap. Both are of order \\(1/N\\); the squared bias is not."
+  tags: [bias, bootstrap]
+- q: "How do you estimate label noise without the model's misfit entering?"
+  a: "From the variance within repeated measurements at the same input (pure error). It covers only noise that is redrawn between repeats, not fixed patterns."
+  tags: [noise, measurement]
+- q: "What can one label per input say about a second-order distribution Q?"
+  a: "Only its mean: the expected loss is \\(\\sum_k\\bar\\theta_k L(Q,k)\\). No such loss is strictly proper for Q."
+  tags: [second-order, scoring]
+- q: "Why are the two entropy terms often rank-correlated?"
+  a: "For two classes \\(I\\approx\\tfrac12 p(1-p)\\tau^2\\) and H increases with \\(p(1-p)\\). If that factor varies more over inputs than the logit spread \\(\\tau^2\\), it orders both."
+  tags: [entropy, disentanglement]
+- q: "Lower and upper expectation over a credal set given by finitely many extreme points."
+  a: "The smallest and largest of the expectations at the extreme points, since a mixture's expectation is a weighted average."
+  tags: [credal]
+- q: "Belief, plausibility, and what Zadeh's example shows."
+  a: "Bel(A) sums masses of subsets of A, Pl(A) masses of sets that meet A. With conflict 0.9999, Dempster's normalisation makes the one hypothesis neither source excluded certain. Report the conflict; Bayes with the same zeros agrees."
+  tags: [dempster-shafer]
+- q: "95 % half-width when a bias is only known to satisfy \\(|\\beta|\\le\\beta_{max}\\) and noise has standard deviation s."
+  a: "About \\(\\beta_{max}+1.645s\\) for \\(\\beta_{max}\\gg s\\), if the bias does not depend on the noise; \\(\\beta_{max}+1.96s\\) if it may. Bounds add linearly, standard uncertainties in quadrature."
+  tags: [credal, metrology]
+- q: "INTEGRATIVE. A network that retrieves F reports 90 % aleatoric and 10 % epistemic uncertainty. What may you conclude, and what would you measure before buying a better camera?"
+  a: "Only that the members agree and that residuals are large. The aleatoric output contains noise, squared bias shared by the members, and fixed-pattern errors. Measure the noise from repeated frames of a static target or the photon-transfer curve; compare with a richer model and with members of different classes; check the total with a proper score. Errors common to all labels (band depth, calibration) are in neither term and need the effects table, by standard uncertainty or by bound."
+  tags: [integrative, bias, metrology]

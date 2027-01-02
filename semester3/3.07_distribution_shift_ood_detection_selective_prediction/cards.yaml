@@ -1,0 +1,33 @@
+- q: "Covariate, label and concept shift: which factor of the joint changes?"
+  a: "Covariate: \\(p(x)\\), with \\(p(y|x)\\) fixed. Label: \\(p(y)\\), with \\(p(x|y)\\) fixed. Concept: \\(p(y|x)\\), in the pure case with \\(p(x)\\) fixed."
+  tags: [shift]
+- q: "Chow's rule for classification, and why it is optimal."
+  a: "Answer the most probable class iff \\(1-\\max_k\\eta_k(x)\\le c\\), else abstain. The expected cost is an integral over x whose integrand depends only on the action at x, so minimise pointwise."
+  tags: [abstention, decision]
+- q: "Reject option for regression with squared error, for a given predictor f."
+  a: "Abstain iff \\(\\sigma^2(x)+(f(x)-m(x))^2>c\\). Only for \\(f=m\\) is this \\(\\sigma^2(x)>c\\)."
+  tags: [abstention, regression]
+- q: "Meaning of \\(d\\mathcal E/d\\mathcal R=-t\\) for error share and reject share."
+  a: "The threshold is the exchange rate: the marginal case withheld at threshold t removes t errors. At price c, stop at \\(t=c\\)."
+  tags: [abstention]
+- q: "Which ranking gives the lowest risk–coverage curve, and what does the curve not test?"
+  a: "Ranking by the conditional risk \\(r(x)=E[\\ell|x]\\). The curve is unchanged by any increasing transformation of the score, so it does not test calibration."
+  tags: [selective-prediction]
+- q: "Why can no method detect a pure concept shift from unlabelled inputs?"
+  a: "With \\(\\tilde P_X=P_X\\) everything the test sees has the same distribution with and without the shift: power equals level, and every score has AUROC 1/2."
+  tags: [shift, ood]
+- q: "What does a label tilt \\(e^{\\lambda y}\\) do to a normal \\(Y|x\\)?"
+  a: "Mean moves by \\(\\lambda\\sigma^2(x)\\), variance unchanged. Precise labels make a label shift nearly a covariate shift."
+  tags: [shift]
+- q: "Upper bound on the AUROC of any OOD score, and the optimal score."
+  a: "\\(\\tfrac12+\\delta-\\tfrac12\\delta^2\\) with \\(\\delta=d_{TV}(P_X,\\tilde P_X)\\). Optimal: the likelihood ratio \\(\\tilde p/p\\); for a normal shift of \\(\\Delta\\) sd it reaches \\(\\Phi(\\Delta/\\sqrt2)\\)."
+  tags: [ood]
+- q: "Anytime-valid shift monitor from ranks: construction and assumption."
+  a: "Rank each arriving score among all earlier ones, \\(p_t=(\\#\\{S_i>S_t\\}+U_t)/t\\); these are i.i.d. uniform under exchangeability. Bet \\(\\prod\\kappa p_t^{\\kappa-1}\\), alarm at \\(1/\\alpha\\) (Ville). Correlated neighbours or a training-set reference break it."
+  tags: [monitoring, e-values]
+- q: "What does the maximum softmax probability measure, and where does it fail?"
+  a: "Distance to a decision boundary, not to the data. An input far out on one side of all boundaries gets confidence near 1, and whether it does varies from one trained network to the next."
+  tags: [ood, classification]
+- q: "INTEGRATIVE. A learned fluorescence retrieval trained on flight 1 is applied to flight 2. Lay out what you check with unlabelled images, what you check with injected signal, what needs a reference, and how you decide which pixels to leave empty."
+  a: "Unlabelled: a rank martingale or corrected tests on input scores with held-out reference and decorrelated samples; an alarm says p(x) changed, silence says nothing about p(y|x). Injection into the full radiance: shows whether the learned retrieval and its stated uncertainty transfer, but not why, nor the error for the natural fluorescence. Reference panel: the band depth, hence the concept shift, and a correction of the input. Empty pixels: outside a gate on the distance, and where the calibrated conditional risk, including the error of the mean, exceeds the price c."
+  tags: [integrative, shift, abstention]
