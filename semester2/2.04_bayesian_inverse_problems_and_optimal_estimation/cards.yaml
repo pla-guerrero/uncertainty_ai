@@ -1,0 +1,33 @@
+- q: "Hadamard's three conditions for a well-posed problem, and how a linear problem fails each."
+  a: "A solution exists, is unique, and depends continuously on the data. For \\(y=Kx\\): data outside the range of \\(K\\); a null space; small singular values that multiply noise by \\(1/\\Lambda_i\\)."
+  tags: [inverse-problems]
+- q: "What is Tikhonov regularisation in Bayesian terms?"
+  a: "The MAP for Gaussian noise and a Gaussian prior: the penalty \\((x-x_a)^\\top S_a^{-1}(x-x_a)\\) is \\(-2\\log\\) prior, and \\(\\alpha=\\sigma^2/\\sigma_a^2\\) is a noise-to-prior variance ratio."
+  tags: [inverse-problems, bayes]
+- q: "The optimal-estimation solution, and its dictionary to Week 1.9."
+  a: "\\(\\hat S=(K^\\top S_\\epsilon^{-1}K+S_a^{-1})^{-1}\\), \\(\\hat x=x_a+G(y-Kx_a)\\). It is Bayesian linear regression with \\(X\\to K\\), \\(V_0\\to S_a\\), \\(\\Sigma\\to S_\\epsilon\\), \\(V_N\\to\\hat S\\)."
+  tags: [optimal-estimation, regression]
+- q: "The two forms of the gain, and when each is used."
+  a: "\\(G=\\hat SK^\\top S_\\epsilon^{-1}\\) (an \\(n\\times n\\) inverse, needs \\(S_a^{-1}\\)) and \\(G=S_aK^\\top(KS_aK^\\top+S_\\epsilon)^{-1}\\) (an \\(m\\times m\\) inverse; works for singular \\(S_a\\) and for function-valued states; the Kalman and Gaussian-process form)."
+  tags: [optimal-estimation]
+- q: "Averaging kernel: definition and how to read a row."
+  a: "\\(A=GK=\\partial\\hat x/\\partial x=I-\\hat SS_a^{-1}\\). Row \\(i\\): response of retrieved element \\(i\\) to each true element. Diagonal = fraction of a true departure from the prior that is returned; off-diagonal = cross-talk; for a map, the point-spread function."
+  tags: [optimal-estimation]
+- q: "Degrees of freedom for signal and information content, in terms of the pre-whitened Jacobian."
+  a: "With \\(\\lambda_i\\) the singular values of \\(S_\\epsilon^{-1/2}KS_a^{1/2}\\): \\(d_s=\\mathrm{tr}A=\\sum\\lambda_i^2/(1+\\lambda_i^2)\\), \\(H=\\tfrac12\\sum\\log_2(1+\\lambda_i^2)\\). Each \\(\\lambda_i\\) is prior sd over noise sd for one pattern."
+  tags: [optimal-estimation, information]
+- q: "Rodgers' error decomposition."
+  a: "\\(\\hat x-x=(A-I)(x-x_a)+G\\epsilon+GK_b(b-\\hat b)\\): smoothing, measurement and model-parameter error, with covariances \\((A-I)S_{ens}(A-I)^\\top\\), \\(GS_\\epsilon G^\\top\\), \\(GK_bS_bK_b^\\top G^\\top\\)."
+  tags: [optimal-estimation, error-analysis]
+- q: "When is \\(\\hat S\\) the covariance of the retrieval error?"
+  a: "\\(\\hat S=S_s+S_m\\) if the true states have the prior's covariance. It never contains the model-parameter error \\(S_f\\) or forward-model error, and only \\(S_m\\) falls as \\(1/\\sqrt N\\) on averaging."
+  tags: [optimal-estimation, error-analysis]
+- q: "The two-band FLD as an optimal-estimation retrieval."
+  a: "Square \\(K\\), flat prior: \\(G=K^{-1}\\) (F-row \\((1,-d)/(1-d)\\)), \\(A=I\\), \\(d_s=2\\), \\(\\hat S=K^{-1}S_\\epsilon K^{-\\top}\\) (law of propagation). No smoothing error, no residuals; the informative terms are \\(S_f\\) (depth, shift, path, slope) and any spatial prior."
+  tags: [fld, optimal-estimation]
+- q: "MAP against posterior mean, and when Gauss–Newton's covariance fails."
+  a: "MAP: mode, found by Gauss–Newton, not invariant under reparametrisation. Mean: minimises squared error. The Gaussian from the last Jacobian is valid if the model is linear across the posterior's width; it fails where the first-order sensitivity vanishes and the second-order one does not (filter at the depth minimum)."
+  tags: [optimal-estimation, nonlinear]
+- q: "INTEGRATIVE. A colleague delivers a fluorescence map from a two-band camera, smoothed with a spatial prior, with 'the retrieval covariance' per pixel. What do you ask for before using plot means from it?"
+  a: "The averaging kernel or its width (resolution; hot spots are flattened), the prior and how its correlation length was chosen; whether the per-pixel covariance is \\(\\hat S\\) only; the model parameters (band depth per pixel and time, spectral shift, flight height, reflectance slope) with \\(S_b\\) and \\(GK_b\\), since that part is common to the pixels, passes through the spatial prior unchanged and does not average (Weeks 1.7, 1.8, 2.2); and whether a non-fluorescent reference was retrieved as zero."
+  tags: [integrative, optimal-estimation, fld]

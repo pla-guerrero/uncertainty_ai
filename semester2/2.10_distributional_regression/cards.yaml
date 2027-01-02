@@ -1,0 +1,33 @@
+- q: "The pinball loss, and what its expected value is minimised by."
+  a: "\\(\\rho_\\tau(u)=u(\\tau-1\\{u<0\\})\\), \\(u=y-q\\): \\(\\tau\\) per unit of underestimate, \\(1-\\tau\\) per unit of overestimate. Minimised by the \\(\\tau\\) quantile; as a function of \\(x\\), by the conditional quantile."
+  tags: [quantile-regression, pinball]
+- q: "The identity behind 'the minimiser of the pinball loss is the quantile'."
+  a: "\\(R(b)-R(a)=\\int_a^b(G(t)-\\tau)dt\\) for the expected loss \\(R\\). The integrand is non-decreasing and changes sign at \\(q_\\tau\\): convex, minimal there. No density and no mean are needed."
+  tags: [quantile-regression, derivation]
+- q: "Why does '90 % of the training points lie between the fitted 5 % and 95 % lines' validate nothing?"
+  a: "First-order condition of the fit: with an intercept, \\(N^-\\le n\\tau\\le N^-+N^0\\) and \\(N^0=p\\). The share below each line is \\(\\tau\\) within \\(p/n\\) for any data."
+  tags: [quantile-regression, validation]
+- q: "How precisely is a tail quantile determined, and why?"
+  a: "Sample quantile: sd \\(\\sqrt{\\tau(1-\\tau)/n}/g(q_\\tau)\\). The loss has curvature \\(g(q_\\tau)\\), small in the tails. Standard normal, 95 %: \\(2.11/\\sqrt n\\) against \\(1.53/\\sqrt n\\) for a correct Gaussian model: 1.9 times the data."
+  tags: [quantile-regression, precision]
+- q: "Fitted quantiles cross. What is it, and is sorting them legitimate?"
+  a: "Each level is a separate fit; lines with different slopes intersect. Sorting per case lowers the summed pinball loss by \\((\\tau_2-\\tau_1)(q_1-q_2)\\) per exchanged pair for every outcome, so it never hurts. Frequent crossing signals too flexible a model for the data there."
+  tags: [quantile-regression, crossing]
+- q: "Interval score and CRPS in terms of the pinball loss; their expected values for an ideal Gaussian forecast."
+  a: "Interval score \\(=\\frac{2}{\\alpha}[\\rho_{\\alpha/2}(y-l)+\\rho_{1-\\alpha/2}(y-u)]\\); CRPS \\(=2\\int_0^1\\rho_\\tau(y-G^{-1}(\\tau))d\\tau\\). Ideal Gaussian: \\(E\\rho_\\tau=\\sigma\\phi(z_\\tau)\\), CRPS \\(0.564\\sigma\\), 90 % interval score \\(4.125\\sigma\\)."
+  tags: [scoring-rules, pinball]
+- q: "Gaussian negative log-likelihood in \\((\\mu,s=\\log\\sigma)\\) and its gradient."
+  a: "\\(\\ell=s+\\frac12(y-\\mu)^2e^{-2s}\\); \\(\\partial_\\mu\\ell=-(y-\\mu)/\\sigma^2\\), \\(\\partial_s\\ell=1-z^2\\). The mean's gradient is the residual weighted by \\(1/\\sigma^2\\)."
+  tags: [heteroscedastic, likelihood]
+- q: "What does the fitted variance of a heteroscedastic Gaussian model estimate when the mean is wrong?"
+  a: "\\(\\sigma^2(x)=v(x)+(\\mu(x)-m(x))^2\\): noise plus squared misfit, and \\(E z^2=1\\) for any mean. Coverage stays right; misses become one-sided; \\(\\sigma/\\sqrt n\\) is wrong for averages because the misfit is systematic."
+  tags: [heteroscedastic, misspecification]
+- q: "The known training failure of the Gaussian likelihood, and the natural-gradient remedy."
+  a: "Cases with large predicted variance pull weakly on the mean (factor \\(1/\\sigma^2\\)); variance absorbs the misfit; the fit settles on poor mean, large variance. Fisher information \\(\\mathrm{diag}(1/\\sigma^2,2)\\); natural gradient \\((-(y-\\mu),\\frac12(1-z^2))\\) has no such factor and no unit. Treated in depth in Week 3.1."
+  tags: [heteroscedastic, natural-gradient]
+- q: "What does a random test split measure, and what does a blocked one measure?"
+  a: "Random: interpolation among training neighbours; hidden smooth structure is known from them. Blocked: transfer to an unsampled unit, where coverage falls to \\(2\\Phi(z/\\sqrt{1+\\lambda})-1\\), \\(\\lambda=\\sigma_b^2/\\sigma_\\varepsilon^2\\). Test cases number about as many as blocks. Block size: beyond the range of residual autocorrelation."
+  tags: [spatial-cv, validation]
+- q: "INTEGRATIVE. A colleague trains a network on one flight to predict fluorescence with a standard deviation per pixel, holds out random pixels, finds 90 % coverage and a width well below the camera noise, and wants to apply it to next month's flights. What has been shown, what has not, and what do you ask for?"
+  a: "Shown: on pixels whose neighbours were trained on, the intervals cover on average. Not shown: conditional coverage (by noise, angle, side of the miss); that the mean is right (\\(\\sigma\\) absorbs misfit, \\(Ez^2=1\\) regardless); transfer. A width below the camera noise means the flight itself acts as a prior (partial pooling, Week 1.10), valid only for exchangeable pixels. Ask for: hold-out by flight or field with the number of held-out units stated; residual autocorrelation; a proper score against the physical retrieval (Week 1.11); the area of applicability for covariate shift, knowing it cannot see a changed relation; and the error of the reference used as truth."
+  tags: [integrative, spatial-cv, heteroscedastic, quantile-regression]

@@ -1,5 +1,5 @@
-# private data never enters the repository
-data/
+# private data never enters the repository (a data folder at the top level; the package uqcourse/data is code)
+/data/
 *.tif
 *.tiff
 
