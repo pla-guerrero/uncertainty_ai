@@ -1,0 +1,33 @@
+- q: "Change of variables for \\(x=T(u)\\), and what stretching does."
+  a: "\\(\\log p_x(x)=\\log p_u(u)-\\log|\\det J_T(u)|\\) with \\(u=T^{-1}(x)\\). Mass is conserved, so where the map stretches the density falls."
+  tags: [flows, density]
+- q: "How does the log density change along a trajectory of \\(\\dot x=v(x,t)\\), and why a trace?"
+  a: "\\(d\\log p_t(x_t)/dt=-\\nabla\\cdot v\\). The Jacobian obeys \\(\\dot J=AJ\\), and Jacobi's formula turns the derivative of \\(\\log\\det J\\) into \\(\\mathrm{tr}A\\)."
+  tags: [flows, ode]
+- q: "Denoising score matching: target, and relation to explicit score matching."
+  a: "Regress \\(s_\\phi(\\tilde x)\\) on \\(-\\varepsilon/\\sigma\\). The loss equals the explicit one plus \\(\\tfrac12 E\\,\\mathrm{tr\\,Cov}[\\varepsilon/\\sigma|\\tilde x]\\), which does not depend on the network."
+  tags: [score, derivation]
+- q: "Which single step makes denoising score matching and flow matching work?"
+  a: "The clean target is the conditional mean of the noisy target given the input, so the cross term vanishes after conditioning. A noisy, conditionally unbiased target has the same minimiser."
+  tags: [score, flow-matching]
+- q: "Fokker–Planck equation of \\(dx=f\\,d\\tau+g\\,dw\\)."
+  a: "\\(\\partial_\\tau p=-\\nabla\\cdot(fp)+\\tfrac12 g^2\\nabla^2p\\)."
+  tags: [sde]
+- q: "Probability-flow ODE, and the one identity that proves it."
+  a: "\\(dx/d\\tau=f-\\tfrac12 g^2\\nabla\\log p_\\tau\\). Identity: \\(\\nabla p=p\\nabla\\log p\\), which turns the diffusion term into a transport term. Same marginals, not the same paths."
+  tags: [sde, ode]
+- q: "Reverse SDE, and the family it belongs to."
+  a: "Drift \\(f-\\tfrac{1+\\lambda^2}{2}g^2 s\\), noise \\(\\lambda g\\), run backwards. \\(\\lambda=1\\): reverse SDE; \\(\\lambda=0\\): ODE. Same marginals for every \\(\\lambda\\) if the score is exact."
+  tags: [sde]
+- q: "Flow-matching loss for the straight path, and its floor for 1-D normal data."
+  a: "\\(E\\|v_\\phi(tz+(1-t)\\varepsilon,t)-(z-\\varepsilon)\\|^2\\). Floor \\(\\pi s_z/2\\). Only loss differences, not ratios, compare models."
+  tags: [flow-matching]
+- q: "Velocity from score on the straight path \\(x_t=tz+(1-t)\\varepsilon\\)."
+  a: "\\(u_t(x)=x/t+\\frac{1-t}{t}\\nabla\\log p_t(x)\\): score and velocity models learn the same function."
+  tags: [flow-matching, score]
+- q: "Why does a flow from a normal base put mass between separated modes, and how much at least?"
+  a: "A continuous map cannot tear the base. \\(q(\\mathrm{gap})\\ge\\Phi(\\Phi^{-1}(q_A)+w/L)-q_A\\) with gap width \\(w\\) and Lipschitz constant \\(L\\)."
+  tags: [flows, failure]
+- q: "INTEGRATIVE. A conditional flow gives you posterior samples of \\((F,r)\\) with two clusters and 4 % of the samples between them. SBC with 1000 replicates passed. What do you do before reporting?"
+  a: "Do not read the 4 % as physics: a smooth flow leaks between modes by construction, and SBC with 1000 replicates cannot see a per-cent share of stray draws and averages over observations. At this observation compute \\(\\log q\\) from the ODE and the log joint if the likelihood can be evaluated, reweight, and report the effective sample size. That repairs excess mass only, so also check that q covers simulated true values. Better, model the class (sunlit or shaded) explicitly. Then report both classes with weights, and say that all of this checks the inversion of the simulator, not the simulator."
+  tags: [integrative, flows, sbc, importance-sampling]

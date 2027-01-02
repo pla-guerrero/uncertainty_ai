@@ -52,7 +52,7 @@ After a failed paper, a week on which you scored below half takes its group's pl
 
 ## 3. The oral gate
 
-Twenty minutes with the oral-examiner prompt and the numbers of this section (five questions, which replaces the six to eight of the prompt). Question 25 is always asked. The other four come from the pool below, each from a **different week that your written paper did not examine**. It asks one follow-up on each, and marks against `solutions/rubric.md`. Speak or type without notes; commit the transcript as `oral_<date>.md`. Two weeks then remain that neither part has touched: write their numbers into `log/README.md` and do one problem from each, closed-book, before the week ends.
+Twenty minutes with the oral-examiner prompt and the numbers of this section (five questions, which replaces the six to eight of the prompt). Question 25 is always asked. The other four come from the pool below, each from a **different week that your written paper did not examine**. One exception: if you lost more than a quarter of the points on one of the four weeks that are in every paper (1.9, 2.2, 2.4, 2.6), the pool question of that week replaces one of the four. The examiner asks one follow-up on each answer, and marks against `solutions/rubric.md`. Speak or type without notes; commit the transcript as `oral_<date>.md`. At least two weeks then remain that neither part has touched: write their numbers into `log/README.md` and do one problem from each, closed-book, before the week ends.
 
 **Pool.** The week is given in brackets.
 

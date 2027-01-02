@@ -59,7 +59,7 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 ## Progress
 
 <!-- progress:start -->
-42 of 75 entries have full materials; the rest are outlines.
+48 of 75 entries have full materials; the rest are outlines.
 
 | Week | Topic | Materials |
 |---|---|---|
@@ -108,12 +108,12 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 | 3.7 ◆ | [Distribution shift, OOD detection, selective prediction](semester3/3.07_distribution_shift_ood_detection_selective_prediction/) | ready |
 | 3.8 | [The critique: disentanglement, credal sets, imprecise probability](semester3/3.08_the_critique_disentanglement_credal_sets_imprecise/) | ready |
 | 3.9 ◆ | [Dense prediction, geometric vision, co-registration](semester3/3.09_dense_prediction_geometric_vision_co_registration/) | ready |
-| 3.C | [Consolidation and gate](semester3/3.09c_consolidation_gate/) | outline |
-| 3.10 | [Generative density models](semester3/3.10_generative_density_models/) | outline |
-| 3.11 ◆ | [Generative models as posterior samplers](semester3/3.11_generative_models_as_posterior_samplers/) | outline |
-| 3.12 ◆ | [Scientific ML, emulators, hybrid inversion](semester3/3.12_scientific_ml_emulators_hybrid_inversion/) | outline |
-| 3.13 ◆ | [Active learning, Bayesian optimisation, experimental design](semester3/3.13_active_learning_bayesian_optimisation_experimental_design/) | outline |
-| 3.14 | [Martingale posteriors and prior-fitted networks](semester3/3.14_martingale_posteriors_and_prior_fitted_networks/) | outline |
+| 3.C | [Consolidation and gate](semester3/3.09c_consolidation_gate/) | ready |
+| 3.10 | [Generative density models](semester3/3.10_generative_density_models/) | ready |
+| 3.11 ◆ | [Generative models as posterior samplers](semester3/3.11_generative_models_as_posterior_samplers/) | ready |
+| 3.12 ◆ | [Scientific ML, emulators, hybrid inversion](semester3/3.12_scientific_ml_emulators_hybrid_inversion/) | ready |
+| 3.13 ◆ | [Active learning, Bayesian optimisation, experimental design](semester3/3.13_active_learning_bayesian_optimisation_experimental_design/) | ready |
+| 3.14 | [Martingale posteriors and prior-fitted networks](semester3/3.14_martingale_posteriors_and_prior_fitted_networks/) | ready |
 | 3.P | [Project 3 (two weeks): a learned retrieval under shift](semester3/3.15_project/) | outline |
 | | **Semester 4 — Explainability and foundation models** | |
 | 4.1 ◆ | [Interpretability foundations and Shapley values](semester4/4.01_interpretability_foundations_and_shapley_values/) | outline |

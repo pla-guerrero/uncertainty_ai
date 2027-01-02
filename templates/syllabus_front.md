@@ -88,7 +88,7 @@ The first draft relied on good intentions: try closed-book, then read the soluti
 
 **Before the week**
 - **Week 0.** Run the whole case-study pipeline end to end with libraries, take a 30-item concept inventory, and log your hours. Weeks 0–2 are a pilot: the hour estimates for every later week are rescaled from what these actually took.
-- **Diagnostic per part.** Ten questions, 45 minutes. At 80% or more you take that part's known weeks in sprint mode: bare problems and the lab, no worked examples.
+- **Diagnostic per part.** Ten questions, 20 minutes. At 80% or more you take that part's known weeks in sprint mode: bare problems and the lab, no worked examples.
 
 **During the week**
 - **Problem zero.** Thirty minutes on the week's central problem before reading the notes. The point is to find out what you are missing, not to solve it.
