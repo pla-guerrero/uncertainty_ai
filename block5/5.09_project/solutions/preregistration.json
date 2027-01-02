@@ -1,0 +1,36 @@
+{
+  "choices": {
+    "T": 240.0,
+    "h": 0.8,
+    "c_fp": 1.0,
+    "c_fn": 3.0,
+    "alpha": 0.1,
+    "n_main": 300,
+    "n_side": 100,
+    "n_cal": 99,
+    "n_truth": 19,
+    "min_coverage": 0.85,
+    "primary": "decision cost per plot, adaptive planner minus tuned lawnmower, paired by field",
+    "test": "two-sided paired t test over fields, level 0.05",
+    "rule": "fly the planner if the primary difference is below zero with p < 0.05 and its area interval covers at least min_coverage; otherwise fly the lawnmower",
+    "worlds": {
+      "patches 15 m": {
+        "ell": 15.0
+      },
+      "path noise x3": {
+        "path": 0.30000000000000004
+      },
+      "offset x3": {
+        "u_offset": 0.6000000000000001
+      },
+      "displaced 6 m": {
+        "u_pos": 6.0
+      }
+    },
+    "pause": 3.0,
+    "h_other": 0.0,
+    "price": 0.03,
+    "seed": 59
+  },
+  "sha256": "65c679f946fb57112351530d132858a735b09268c3fff25a78d0eeb17ecafffb"
+}

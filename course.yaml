@@ -773,7 +773,7 @@ semesters:
       kind: content
       fast: false
       title: Active perception and informative path planning
-      scope: 'Information-gathering objectives; submodularity; adaptive versus offline design. With a stationary GP and a variance objective, adapting gains nothing: it needs altitude-dependent noise, hyperparameter learning or a value-dependent objective.'
+      scope: 'Information-gathering objectives; submodularity; adaptive versus offline design. With a stationary GP and a variance objective, adapting gains nothing, even with a known altitude-dependent noise: it needs noise that depends on the value, hyperparameter learning or a value-dependent objective.'
       derive: GP posterior variance does not depend on the observed values; the (1 − 1/e) bound for greedy submodular maximisation
       lab: UAV planner with altitude-dependent noise and a level-set (stress-area) objective, against a lawnmower pattern at equal flight time
       own: ''

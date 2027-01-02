@@ -4,11 +4,11 @@
 
 Block 5 (elective) — Robotics under uncertainty · Part L — Estimate, map, plan, act
 
-**Materials:** outline only — notes, problems, lab and solutions are not written yet
+**Materials:** ready
 
 ## Scope
 
-Information-gathering objectives; submodularity; adaptive versus offline design. With a stationary GP and a variance objective, adapting gains nothing: it needs altitude-dependent noise, hyperparameter learning or a value-dependent objective.
+Information-gathering objectives; submodularity; adaptive versus offline design. With a stationary GP and a variance objective, adapting gains nothing, even with a known altitude-dependent noise: it needs noise that depends on the value, hyperparameter learning or a value-dependent objective.
 
 ## What you will be able to do
 
@@ -43,6 +43,22 @@ Reading and video are on top of these hours.
 ## Minimum viable week (5 h)
 
 The derivation closed-book, the from-scratch part of the lab up to its first checkpoint, and the cards. Nothing else.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `problem_zero.md` | the week's central problem, attempted before the notes (30 min cap) |
+| `notes.md` | self-contained notes with every step of the derivations justified |
+| `problems.md` | worked-example fading, then cumulative problems |
+| `hints.md` | three levels of hints per problem |
+| `predictions.md` | numerical predictions committed before the lab |
+| `lab.ipynb` | the lab, generated from `lab_master.py` |
+| `tests/` | `pytest` checkpoints that mark the numbers your lab produced |
+| `explain.md` | your 300-word explanation |
+| `cards.yaml` | spaced-retrieval cards |
+| `attempt.md` | your written attempt; commit it before opening the solutions |
+| `solutions/` | worked solutions and the solved notebook, behind `make reveal` |
 
 ## Read (outside the 10 h)
 

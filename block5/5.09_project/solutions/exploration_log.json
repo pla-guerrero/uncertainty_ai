@@ -1,0 +1,6 @@
+{
+  "note": "Runs made while the program was written, before the seal. Copied by hand from the author's console; they cannot be re-run from this folder. Planner minus lawnmower, decision cost per plot; se: standard error over fields.",
+  "exploration": {"fields": 40, "mean": 0.01527778, "se": 0.00816469},
+  "check without tilt": {"fields": 150, "mean": 0.00263889, "se": 0.00407221},
+  "check without any displacement": {"fields": 150, "mean": -0.00055556, "se": 0.00396855}
+}

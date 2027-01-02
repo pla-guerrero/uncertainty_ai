@@ -4,8 +4,6 @@
 
 Block 5 (elective) — Robotics under uncertainty
 
-**Materials:** outline only — the detailed brief, rubric and exam specification are not written yet
-
 ## Brief
 
 A simulated UAV plans its flight to delimit a stressed area under a flight-time budget, with altitude-dependent measurement noise, and delivers the map with validated intervals.
@@ -18,5 +16,11 @@ Two weeks, about 20 hours, almost all practice. Scope it so the report can go in
 - the report
 - a 15-minute talk
 - one human review: ask a supervisor or colleague to read the report
+
+## Materials
+
+- [`brief.md`](brief.md): how the week runs, the exam specification, the oral pool, what to do below the mark
+- [`solutions/rubric.md`](solutions/rubric.md): rubrics for the written and the oral part
+- [`report_template.md`](report_template.md): template for the report
 
 [Syllabus](../../SYLLABUS.md)

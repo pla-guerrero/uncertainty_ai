@@ -8,6 +8,7 @@ Usage:  python tools/run_solutions.py [<week folder> ...]
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -16,6 +17,7 @@ import nbformat
 from nbclient import NotebookClient
 
 ROOT = Path(__file__).resolve().parents[1]
+os.environ["PYTHONPATH"] = os.pathsep.join(filter(None, [str(ROOT), os.environ.get("PYTHONPATH")]))  # notebooks run from their own folders
 
 
 def execute(nb_path: Path, cwd: Path) -> None:

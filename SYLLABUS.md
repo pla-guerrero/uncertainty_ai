@@ -563,7 +563,7 @@ The first draft relied on good intentions: try closed-book, then read the soluti
 - *Read.* Feng et al. (arXiv:2011.10671); Goli et al., *Bayes' Rays* (arXiv:2309.03185); Jiang, Lei & Daniilidis, *FisherRF* (arXiv:2311.17874); Sinha et al. (arXiv:2212.14020).
 
 **5.4 — Active perception and informative path planning** ([folder](block5/5.04_active_perception_and_informative_path_planning/))
-- *Scope.* Information-gathering objectives; submodularity; adaptive versus offline design. With a stationary GP and a variance objective, adapting gains nothing: it needs altitude-dependent noise, hyperparameter learning or a value-dependent objective.
+- *Scope.* Information-gathering objectives; submodularity; adaptive versus offline design. With a stationary GP and a variance objective, adapting gains nothing, even with a known altitude-dependent noise: it needs noise that depends on the value, hyperparameter learning or a value-dependent objective.
 - *Read.* Popović et al. (arXiv:1809.03870); Krause, Singh & Guestrin (JMLR 2008); a recent survey of informative path planning (arXiv:2404.06940).
 
 **5.5 — POMDPs and belief-space planning** ([folder](block5/5.05_pomdps_and_belief_space_planning/))

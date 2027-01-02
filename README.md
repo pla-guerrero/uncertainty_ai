@@ -11,6 +11,7 @@ A self-study graduate programme on uncertainty quantification and explainability
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt           # enough up to Week 1.12
+pip install -e .                          # makes the shared package `uqcourse` importable from every notebook
 pip install -r requirements-semester1.txt # from Week 1.13 (numpyro, arviz)
 pip install -r requirements-semester2.txt # from Semester 2 (scikit-learn, torch, gpytorch, SALib, mapie, sbi)
 pip install -r requirements-semester4.txt # from Semester 4 (shap, interpret-core, captum, quantus)
@@ -61,7 +62,7 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 ## Progress
 
 <!-- progress:start -->
-52 of 75 entries have full materials; the rest are outlines.
+75 of 75 entries have full materials; the rest are outlines.
 
 | Week | Topic | Materials |
 |---|---|---|
@@ -121,28 +122,28 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 | 4.1 ◆ | [Interpretability foundations and Shapley values](semester4/4.01_interpretability_foundations_and_shapley_values/) | ready |
 | 4.2 ◆ | [Attribution for deep networks](semester4/4.02_attribution_for_deep_networks/) | ready |
 | 4.3 ◆ | [Evaluating and breaking explanations](semester4/4.03_evaluating_and_breaking_explanations/) | ready |
-| 4.4 | [Concept-based and interpretable-by-design models](semester4/4.04_concept_based_and_interpretable_by_design/) | outline |
-| 4.5 | [Training-data attribution](semester4/4.05_training_data_attribution/) | outline |
-| 4.6 ◆ | [Mechanistic interpretability I: interventions](semester4/4.06_mechanistic_interpretability_i_interventions/) | outline |
-| 4.7 | [Mechanistic interpretability II: dictionaries under test](semester4/4.07_mechanistic_interpretability_ii_dictionaries_under_test/) | outline |
-| 4.8 | [Causal and counterfactual explanation](semester4/4.08_causal_and_counterfactual_explanation/) | outline |
-| 4.9 ◆ | [Uncertainty × explainability](semester4/4.09_uncertainty_explainability/) | outline |
-| 4.C | [Consolidation and gate](semester4/4.09c_consolidation_gate/) | outline |
-| 4.10 ◆ | [LLM uncertainty I: confidence estimation and its evaluation](semester4/4.10_llm_uncertainty_i_confidence_estimation_and/) | outline |
-| 4.11 | [LLM uncertainty II: guarantees, abstention, agents](semester4/4.11_llm_uncertainty_ii_guarantees_abstention_agents/) | outline |
-| 4.12 ◆ | [Reliable geospatial and vision foundation models](semester4/4.12_reliable_geospatial_and_vision_foundation_models/) | outline |
-| 4.13 | [Evaluation uncertainty](semester4/4.13_evaluation_uncertainty/) | outline |
-| 4.14 ◆ | [Decisions, communication, standards, regulation](semester4/4.14_decisions_communication_standards_regulation/) | outline |
-| 4.P | [Capstone (two weeks)](semester4/4.15_project/) | outline |
+| 4.4 | [Concept-based and interpretable-by-design models](semester4/4.04_concept_based_and_interpretable_by_design/) | ready |
+| 4.5 | [Training-data attribution](semester4/4.05_training_data_attribution/) | ready |
+| 4.6 ◆ | [Mechanistic interpretability I: interventions](semester4/4.06_mechanistic_interpretability_i_interventions/) | ready |
+| 4.7 | [Mechanistic interpretability II: dictionaries under test](semester4/4.07_mechanistic_interpretability_ii_dictionaries_under_test/) | ready |
+| 4.8 | [Causal and counterfactual explanation](semester4/4.08_causal_and_counterfactual_explanation/) | ready |
+| 4.9 ◆ | [Uncertainty × explainability](semester4/4.09_uncertainty_explainability/) | ready |
+| 4.C | [Consolidation and gate](semester4/4.09c_consolidation_gate/) | ready |
+| 4.10 ◆ | [LLM uncertainty I: confidence estimation and its evaluation](semester4/4.10_llm_uncertainty_i_confidence_estimation_and/) | ready |
+| 4.11 | [LLM uncertainty II: guarantees, abstention, agents](semester4/4.11_llm_uncertainty_ii_guarantees_abstention_agents/) | ready |
+| 4.12 ◆ | [Reliable geospatial and vision foundation models](semester4/4.12_reliable_geospatial_and_vision_foundation_models/) | ready |
+| 4.13 | [Evaluation uncertainty](semester4/4.13_evaluation_uncertainty/) | ready |
+| 4.14 ◆ | [Decisions, communication, standards, regulation](semester4/4.14_decisions_communication_standards_regulation/) | ready |
+| 4.P | [Capstone (two weeks)](semester4/4.15_project/) | ready |
 | | **Block 5 (elective) — Robotics under uncertainty** | |
-| 5.1 | [Estimation on manifolds](block5/5.01_estimation_on_manifolds/) | outline |
-| 5.2 | [Factor graphs, SLAM, bundle-adjustment covariance](block5/5.02_factor_graphs_slam_bundle_adjustment_covariance/) | outline |
-| 5.3 | [Uncertainty-aware perception and mapping](block5/5.03_uncertainty_aware_perception_and_mapping/) | outline |
-| 5.4 | [Active perception and informative path planning](block5/5.04_active_perception_and_informative_path_planning/) | outline |
-| 5.5 | [POMDPs and belief-space planning](block5/5.05_pomdps_and_belief_space_planning/) | outline |
-| 5.6 | [Stochastic MPC and safety](block5/5.06_stochastic_mpc_and_safety/) | outline |
-| 5.7 | [Reinforcement learning under uncertainty](block5/5.07_reinforcement_learning_under_uncertainty/) | outline |
-| 5.8 | [Imitation, generalist policies, sim-to-real](block5/5.08_imitation_generalist_policies_sim_to_real/) | outline |
-| 5.C | [Consolidation and gate](block5/5.08c_consolidation_gate/) | outline |
-| 5.P | [Robotics capstone (two weeks): uncertainty-aware adaptive mapping](block5/5.09_project/) | outline |
+| 5.1 | [Estimation on manifolds](block5/5.01_estimation_on_manifolds/) | ready |
+| 5.2 | [Factor graphs, SLAM, bundle-adjustment covariance](block5/5.02_factor_graphs_slam_bundle_adjustment_covariance/) | ready |
+| 5.3 | [Uncertainty-aware perception and mapping](block5/5.03_uncertainty_aware_perception_and_mapping/) | ready |
+| 5.4 | [Active perception and informative path planning](block5/5.04_active_perception_and_informative_path_planning/) | ready |
+| 5.5 | [POMDPs and belief-space planning](block5/5.05_pomdps_and_belief_space_planning/) | ready |
+| 5.6 | [Stochastic MPC and safety](block5/5.06_stochastic_mpc_and_safety/) | ready |
+| 5.7 | [Reinforcement learning under uncertainty](block5/5.07_reinforcement_learning_under_uncertainty/) | ready |
+| 5.8 | [Imitation, generalist policies, sim-to-real](block5/5.08_imitation_generalist_policies_sim_to_real/) | ready |
+| 5.C | [Consolidation and gate](block5/5.08c_consolidation_gate/) | ready |
+| 5.P | [Robotics capstone (two weeks): uncertainty-aware adaptive mapping](block5/5.09_project/) | ready |
 <!-- progress:end -->
