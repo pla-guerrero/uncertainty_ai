@@ -1,0 +1,33 @@
+- q: "The three rungs, and what each needs."
+  a: "Association \\(P(y|w)\\): data. Intervention \\(P(y|do(w))\\): data and graph, or an experiment. Counterfactual \\(P(Y_{w'}|w,y)\\) for one unit: also the structural functions."
+  tags: [causality]
+- q: "Truncated factorisation: statement and the assumption behind it."
+  a: "\\(P(v|do(w))=\\prod_{V_i\\ne W}P(v_i|pa_i)\\) for v consistent with w. Modularity: the intervention replaces the mechanism of W and no other."
+  tags: [causality]
+- q: "Back-door adjustment: formula and criterion."
+  a: "\\(P(y|do(w))=\\sum_z P(y|w,z)P(z)\\). Z contains no descendant of W and blocks every path that enters W through an arrow; positivity. Conditioning differs from it only in the weights, \\(P(z|w)\\)."
+  tags: [causality, adjustment]
+- q: "Abduction, action, prediction."
+  a: "Find the unit's noises from what was observed; replace the equation of the variable acted on; recompute with the same noises. In linear additive models the effect is \\(a(I-B)^{-1}e_i\\) for every unit; the level depends on the noises."
+  tags: [causality, counterfactual]
+- q: "Darmois construction: definition and the one-line proof of independence."
+  a: "\\(z_i=F_i(x_i|x_1..x_{i-1})\\). Given \\(x_1..x_{i-1}\\), \\(z_i\\) is uniform whatever their values (probability integral transform), so it is independent of them and of \\(z_1..z_{i-1}\\)."
+  tags: [ica, identifiability]
+- q: "What does the Darmois construction imply for non-linear ICA, and what restores identifiability?"
+  a: "Independent outputs exist for any mixture with a positive density and are generally mixtures of the sources: independence does not identify causes. Remedies: restricted class (linear, non-Gaussian), auxiliary variables or environments, interventions, sparsity, each with its own theorem."
+  tags: [ica, identifiability]
+- q: "Nearest counterfactual of a linear predictor under MAD-weighted l1 distance."
+  a: "Changes only the feature with the largest \\(|w_j|m_j\\), by \\(g/w_j\\); distance \\(g/\\max_j|w_j|m_j\\). The same feature for every case."
+  tags: [counterfactual, explanation]
+- q: "Nearest counterfactual against recourse."
+  a: "The first asks which other input the model would accept; it needs f only. Recourse asks what to do; an action on \\(x_i\\) moves its descendants, so the rise is \\(a\\,w^\\top(I-B)^{-1}e_i\\), not \\(a\\,w_i\\). A higher prediction need not mean a better outcome."
+  tags: [counterfactual, recourse]
+- q: "Why can no attribution computed from f and P(x) be causal in general?"
+  a: "A bivariate normal P(x) fits \\(X_1\\to X_2\\) and \\(X_2\\to X_1\\). With \\(f=x_2\\) the effect of \\(do(x_1)\\) is \\(\\rho x_1\\) in one and 0 in the other; f and P are the same."
+  tags: [attribution, causality]
+- q: "When does adjusting for a mediator go wrong, apart from removing its own path?"
+  a: "If mediator and outcome share a hidden cause, conditioning on the mediator (or its child) opens \\(W\\to S\\leftarrow U\\to Y\\)."
+  tags: [adjustment, collider]
+- q: "INTEGRATIVE. Stress lowers reflectance and yield, and the band depth is wrong by \\(\\delta\\). What does the contrast on retrieved F contain, and how are its parts separated?"
+  a: "\\(\\hat F=F+k(\\delta)r\\), \\(k\\approx-254.6\\,\\delta\\): physiological effect plus \\(k\\Delta r\\) (+0.077 for 1 % and \\(\\Delta r=-0.03\\), half of -0.15). Adjusting for soil gives the sum; for soil and r the physiology, if structure acts on F only through r, shares no hidden cause with yield, and \\(\\delta\\) is unrelated to stress. A non-fluorescent reference removes the error at its source and needs less about the plant."
+  tags: [integrative, fld, causality]

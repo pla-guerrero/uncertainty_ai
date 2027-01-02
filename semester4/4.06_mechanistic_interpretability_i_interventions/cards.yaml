@@ -1,0 +1,33 @@
+- q: "Interference term of the linear toy model of superposition (independent features, variance v, best bias)."
+  a: "\\(L=v\\sum_i I_i[(1-|w_i|^2)^2+\\sum_{j\\neq i}(w_i\\cdot w_j)^2]\\): own-feature error plus squared overlaps."
+  tags: [superposition, derivation]
+- q: "Why does a linear autoencoder with distinct importances never use superposition, however sparse the features?"
+  a: "\\(L=v\\|\\Lambda-\\Lambda G\\|_F^2\\) with rank(ΛG) ≤ m; Eckart–Young keeps the m most important features on orthonormal directions. Sparsity only enters the common factor v."
+  tags: [superposition]
+- q: "What does the ReLU change, at first order in the activation probability p?"
+  a: "Only positive overlaps cost: \\(L\\approx\\frac p3\\sum_j[I_j(1-|w_j|^2)^2+\\sum_{i\\neq j}I_i(w_i\\cdot w_j)_+^2]\\). Negative interference is cut to zero while the other feature is silent."
+  tags: [superposition, derivation]
+- q: "Two features in one dimension: best geometry and when it pays."
+  a: "Antipodal, W = ±(1,−1): loss \\(p^2(1+I)/6\\) against \\(I(p/3-p^2/4)\\) for dropping feature 2. Shares if \\(p<4I/(2+5I)\\) (0.571 for I = 1)."
+  tags: [superposition]
+- q: "How many features fit in m dimensions without positive overlap?"
+  a: "At most 2m (antipodal pairs). Further ones cost something, e.g. the pentagon for 5 in 2 dimensions."
+  tags: [superposition]
+- q: "Two networks that prove 'probing shows presence, not use'."
+  a: "r = (z, z); one returns r1, the other r2. Same inputs, activations, outputs and probes; intervening on r1 changes only the first."
+  tags: [probing, causality]
+- q: "Control task and selectivity: what do they test, and when are they useless?"
+  a: "Random label per input type; selectivity = task minus control accuracy. It tests memorising by the probe, not use by the network. Useless if there are few types: up to d+1 affinely independent type vectors can be given any labels by a linear probe."
+  tags: [probing]
+- q: "Noising and denoising: definitions and the identity linking them for two components A, B that carry everything."
+  a: "Noising: clean run, A from corrupted (necessity). Denoising: corrupted run, A from clean (sufficiency). \\(TE=\\tau_A^{den}+\\tau_B^{noise}\\); their difference is the interaction, their mean the Shapley value."
+  tags: [patching]
+- q: "Variance of a patching effect averaged over K trained networks with n prompts each."
+  a: "\\(\\sigma_b^2/K+\\sigma_w^2/(Kn)\\). More prompts do not reduce the first term; use the spread of the K network means with K−1 degrees of freedom."
+  tags: [patching, uncertainty]
+- q: "Causal abstraction by interchange interventions, in one sentence, and the floor of its score."
+  a: "For all base and source inputs, writing the aligned component's source value into the base run gives the output that the high-level model gives when the variable takes its source value. Pairs with no predicted change are satisfied by doing nothing: report the changing pairs separately."
+  tags: [causal-abstraction]
+- q: "INTEGRATIVE. A paper claims that a land-cover network 'computes the shade fraction in layer 5 and uses it'. List the evidence you would require."
+  a: "A probe with a control on many types and an untrained baseline (presence, simply encoded); an interchange of the encoded direction between inputs that differ in shade only, with a predicted output change and pairs with none; a random-direction control of equal length; values that the network can meet, not zeros; noising and denoising because of redundancy; layer and direction chosen on data other than those for the effect; an interval over several trained networks, not only over tiles; a check whether a zero total effect hides cancelling paths."
+  tags: [integrative, causality, uncertainty]

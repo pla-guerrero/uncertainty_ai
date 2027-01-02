@@ -1,0 +1,33 @@
+- q: "The L1 sparse autoencoder as a MAP estimate: assumptions and \\(\\lambda\\)."
+  a: "Gaussian noise of variance \\(\\sigma^2\\), independent Laplace (or exponential) codes of scale \\(b\\), flat prior on the dictionary. Joint mode: minimise \\(\\tfrac12\\|x-Dz\\|^2+\\lambda\\|z\\|_1\\) with \\(\\lambda=\\sigma^2/b\\)."
+  tags: [sae, bayes]
+- q: "Minimiser of \\(\\tfrac12(a-z)^2+\\lambda|z|\\)."
+  a: "Soft threshold \\(\\mathrm{sign}(a)(|a|-\\lambda)_+\\); for \\(z\\ge0\\): \\((a-\\lambda)_+\\)."
+  tags: [sae, derivation]
+- q: "Shrinkage of the active codes for a general dictionary."
+  a: "\\(\\hat z_S=\\hat z_S^{LS}-\\lambda G_S^{-1}s\\), \\(G_S=D_S^\\top D_S\\). More data does not reduce it; a least-squares refit on \\(S\\) removes it."
+  tags: [sae, bias]
+- q: "Why must the decoder atoms of an L1 SAE be normalised?"
+  a: "\\((cD,z/c)\\) reconstructs equally and has a penalty \\(c\\) times smaller: no minimum exists. Unit atoms, or the penalty \\(\\lambda\\sum_j\\|d_j\\||z_j|\\), remove this."
+  tags: [sae]
+- q: "What does TopK change compared with L1, and what does it cost?"
+  a: "It selects without shrinking. The number of active latents is the same for every sample: misses when more features are on, false alarms when fewer are."
+  tags: [sae, topk]
+- q: "An L1 code is exactly zero. What is the posterior probability that the code is zero?"
+  a: "Zero: the Laplace prior has a density and no atom. The zero belongs to the mode. A probability of 'off' needs a spike-and-slab prior."
+  tags: [sae, bayes]
+- q: "Coherence condition for a unique sparsest code, and its conditions."
+  a: "\\(\\|z\\|_0<\\tfrac12(1+1/\\mu)\\), with a known dictionary of unit atoms and no noise. Sufficient, not necessary; the Welch bound keeps it to a few atoms in practice."
+  tags: [identifiability]
+- q: "When is an unknown dictionary identified from noise-free sparse data, and up to what?"
+  a: "Any \\(2k\\) atoms independent, and enough varied codes on every support of size \\(k\\) (Hillar & Sommer). Up to permutation and scaling. It does not promise that training finds it."
+  tags: [identifiability]
+- q: "Why does a random dictionary beat PCA at equal \\(L_0\\) on isotropic data?"
+  a: "It picks the best of \\(m\\) atoms anew for each sample; PCA uses fixed directions. For \\(n=32,m=64\\), one atom: 0.168 against 0.031. The choice costs up to \\(\\log_2m\\) bits that \\(L_0\\) does not count."
+  tags: [controls]
+- q: "The four controls for a trained dictionary."
+  a: "Frozen random decoder with a trained encoder, soft-frozen decoder, PCA, raw neurons; at matched sparsity, on held-out data, over seeds and networks."
+  tags: [controls]
+- q: "INTEGRATIVE. A paper reports an SAE on EO embeddings with 99 % explained variance and a latent that is high on shaded pixels, and concludes that the network represents shade. List what is missing."
+  a: "The same scores for a frozen random decoder, PCA and the best neuron (in the lab all find shade about equally well); selection of the latent on other data than the score, and the number of candidates; the effect of the reconstruction on the task, because variance can hide what is read (one atom explains 99.98 % of two FLD bands and loses F); repetition over seeds and networks with paired intervals; an intervention, since 'represents' is meant causally; and a check that shade occurs without its usual companions, or it is not identified."
+  tags: [integrative, controls, sae]

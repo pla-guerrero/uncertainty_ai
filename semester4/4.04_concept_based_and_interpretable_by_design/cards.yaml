@@ -1,0 +1,33 @@
+- q: "TCAV: define the concept activation vector, the directional derivative and the score."
+  a: "\\(v\\): unit normal of a linear classifier between concept and random activations. \\(S(x)=\\nabla h(a(x))^\\top v\\), by the chain rule on \\(h(a+\\epsilon v)\\). Score: fraction of class examples with \\(S>0\\)."
+  tags: [tcav]
+- q: "Why does the TCAV score saturate at 0 or 1?"
+  a: "For a linear head \\(S=w^\\top v\\) is the same for every input, so any direction not orthogonal to \\(w\\) scores 0 or 1, meaningless ones included. The score discards the size of S."
+  tags: [tcav]
+- q: "Filter and pattern: which direction for interpretation, and why?"
+  a: "Filter \\(\\Sigma^{-1}\\Delta\\) separates and uses distractors; its sensitivity can have the wrong sign and depends on units. Pattern \\(\\Delta\\) is how the activations move when the concept is present; \\(\\nabla h^\\top\\Delta\\) is unit-independent. Interpret with the pattern."
+  tags: [tcav, geometry]
+- q: "Distribution of the t statistic of R TCAV runs that share a concept set, under a true null."
+  a: "\\(\\sqrt\\kappa\\,t_{R-1}\\) with \\(\\kappa=1+R\\rho/(1-\\rho)\\): the shared term A stays in the mean and cancels in s. The false-positive rate tends to 1 as R grows."
+  tags: [tcav, testing]
+- q: "A valid test for a concept score."
+  a: "Same statistic, same procedure, for B random sets in the role of the concept; \\(p=(1+\\#\\{s_b\\ge s_C\\})/(B+1)\\), valid under exchangeability. Use a statistic that does not saturate (mean derivative along the displacement)."
+  tags: [testing]
+- q: "What does a significant concept test not establish?"
+  a: "That the named property (rather than another shared one) is responsible; the size or true sign of the effect; that the network needs the concept; validity for other layers, networks or inputs."
+  tags: [tcav, testing]
+- q: "Independent, sequential and joint concept bottleneck: what is the head trained on?"
+  a: "Independent: true concepts. Sequential: predicted concepts of a fixed concept network. Joint: predicted concepts while the concept network is trained on label loss + λ concept loss."
+  tags: [cbm]
+- q: "Define concept leakage and give the closed form for the linear joint bottleneck."
+  a: "\\(y\\not\\perp\\hat c\\mid c\\). For \\(y=\\beta c+\\gamma z\\): \\(\\tan2\\theta=G^2\\sin2\\varphi/(G^2\\cos2\\varphi+\\lambda)\\), about \\(\\beta\\gamma/\\lambda\\) for large λ: never zero at finite λ."
+  tags: [cbm, leakage]
+- q: "How can a concept network leak that never saw the label?"
+  a: "\\(\\hat c=E[c|x]\\) is made of whatever in x is correlated with c. If y is a linear function of x (normal case), \\(R^2(y,\\hat c)=\\rho^2/R_c^2\\): the worse the concept, the more it says about y. If \\(y\\perp x\\mid c\\), nothing leaks."
+  tags: [cbm, leakage]
+- q: "One concept is corrected by an expert. How should the others move?"
+  a: "\\(\\hat c_O+P_{OS}P_{SS}^{-1}(c_S-\\hat c_S)\\) with P the covariance of the concept errors, not of the concepts. Setting one and leaving the rest can be worse than doing nothing when errors cancel in the head."
+  tags: [cbm, intervention]
+- q: "INTEGRATIVE. A colleague presents a concept bottleneck for plant stress with concept accuracies of 0.95 and a label accuracy above every simpler model. List the checks you would ask for before trusting its concepts, and how the FLD fares on them."
+  a: "Training scheme and λ; conditional leakage test with a control world or irrelevant concepts; intervention curve, with and without propagation by the error covariance; comparison with a head fitted on true concepts (the ceiling); concept errors by flight and site. The FLD: concepts defined and separately measurable, head fixed by physics, corrections propagate by recomputation. But its channel F also carries reflectance slope (0.001 in r gives 0.255), and correcting one of two radiances with common errors raises u(F) from 0.16 to 0.51."
+  tags: [integrative, cbm, fld]
