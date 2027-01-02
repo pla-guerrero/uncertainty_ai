@@ -1,0 +1,33 @@
+- q: "Error of a plain Monte Carlo estimate, and of a small probability."
+  a: "\\(\\mathbb V[\\hat\\mu]=\\sigma_h^2/N\\), whatever the dimension. For a probability \\(P\\) the relative error is \\(\\sqrt{(1-P)/(PN)}\\): 56 % for \\(P=3.2\\times10^{-4}\\) with \\(N=10^4\\)."
+  tags: [monte-carlo]
+- q: "Importance sampling identity, and the best proposal."
+  a: "\\(\\mathbb E_\\pi[h]=\\mathbb E_q[wh]\\), \\(w=\\pi/q\\). Variance is minimal for \\(q\\propto|h|\\pi\\): a proposal is good for an integrand, not in general."
+  tags: [importance-sampling]
+- q: "Effective sample size of importance weights: formula, and what it assumes."
+  a: "\\(N_{\\rm eff}=(\\sum w)^2/\\sum w^2\\). Variance of a self-normalised estimate is \\(\\sigma_h^2/N_{\\rm eff}\\) if the integrand is unrelated to the weights and \\(\\mathbb E_q[w^2]\\) is finite."
+  tags: [importance-sampling, diagnostics]
+- q: "Two ways importance sampling fails."
+  a: "Proposal tails lighter than the target's: infinite-variance weights, \\(N_{\\rm eff}\\) looks fine, estimate wrong. Dimension: Gaussian case \\(N_{\\rm eff}/N=(\\sqrt{2s^2-1}/s^2)^D\\); 20 % too wide in 100 dimensions keeps 0.7 %."
+  tags: [importance-sampling]
+- q: "Metropolis–Hastings acceptance and why it works."
+  a: "\\(\\alpha=\\min(1,\\pi(x')q(x|x')/\\pi(x)q(x'|x))\\). Then \\(\\pi(x)K(x,x')=\\min(\\pi(x)q(x'|x),\\pi(x')q(x|x'))\\) is symmetric: detailed balance, hence \\(\\pi\\) stationary. Only ratios of \\(\\pi\\) enter."
+  tags: [mcmc, derivation]
+- q: "Gibbs sampling as a special case."
+  a: "Proposing one coordinate from its full conditional gives acceptance 1. For a bivariate normal with correlation \\(r\\) the chain is AR(1) with \\(\\rho=r^2\\): \\(N_{\\rm eff}/N=(1-r^2)/(1+r^2)\\)."
+  tags: [mcmc, gibbs]
+- q: "Effective sample size of a chain, and the Monte Carlo standard error."
+  a: "\\(N_{\\rm eff}=N/\\tau_{\\rm int}\\), \\(\\tau_{\\rm int}=1+2\\sum_t\\rho_t\\); AR(1): \\((1+\\rho)/(1-\\rho)\\). Standard error of a posterior mean: sd\\(/\\sqrt{N_{\\rm eff}}\\)."
+  tags: [mcmc, diagnostics]
+- q: "Split R-hat: definition, threshold, blind spot."
+  a: "\\(\\hat R=\\sqrt{((n-1)W/n+B/n)/W}\\) on half-chains. Require below 1.01. It compares chains with one another, so it cannot see a region that all chains miss."
+  tags: [mcmc, diagnostics]
+- q: "Two properties of the leapfrog step and what each is for."
+  a: "Volume-preserving (composition of shears, determinant 1): no Jacobian in the acceptance ratio. Reversible under momentum flip (\\(\\Phi^{-1}=R\\Phi R\\)): the proposal is an involution, so \\(\\min(1,e^{-\\Delta H})\\) gives detailed balance."
+  tags: [hmc, derivation]
+- q: "Leapfrog stability, and what a divergence means."
+  a: "Stable iff \\(\\varepsilon\\omega<2\\) for curvature \\(\\omega^2\\). A divergence is an exploding energy error where the local curvature is too large for the step: that region is under-sampled. Fix the step or the parametrisation."
+  tags: [hmc, diagnostics]
+- q: "INTEGRATIVE. A colleague fits a hierarchical calibration model with NUTS and reports session estimates, a between-session spread and 'R-hat 1.02, 87 divergences, looks fine'. What do you ask for before the numbers go into the budget of F, and why?"
+  a: "The effective sample size and the Monte Carlo error of each quoted number; R-hat below 1.01; and zero divergences, or proof that they are harmless: in a funnel they mean the small values of the spread were not sampled, so shrinkage and the predictive width for the next session are biased. Ask which parametrisation was used and whether it suits the data (non-centred when sessions are noisy relative to the spread, centred when precise, marginal when the group effects can be integrated out), for the prior on the spread and its influence with few sessions, and for a check against something exact (a grid over the spread). The number the budget needs is the predictive standard deviation for the next session times the differential gain of about 104."
+  tags: [integrative, mcmc, hierarchical]
