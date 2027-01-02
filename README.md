@@ -60,7 +60,7 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 ## Progress
 
 <!-- progress:start -->
-48 of 75 entries have full materials; the rest are outlines.
+52 of 75 entries have full materials; the rest are outlines.
 
 | Week | Topic | Materials |
 |---|---|---|
@@ -115,11 +115,11 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 | 3.12 ◆ | [Scientific ML, emulators, hybrid inversion](semester3/3.12_scientific_ml_emulators_hybrid_inversion/) | ready |
 | 3.13 ◆ | [Active learning, Bayesian optimisation, experimental design](semester3/3.13_active_learning_bayesian_optimisation_experimental_design/) | ready |
 | 3.14 | [Martingale posteriors and prior-fitted networks](semester3/3.14_martingale_posteriors_and_prior_fitted_networks/) | ready |
-| 3.P | [Project 3 (two weeks): a learned retrieval under shift](semester3/3.15_project/) | outline |
+| 3.P | [Project 3 (two weeks): a learned retrieval under shift](semester3/3.15_project/) | ready |
 | | **Semester 4 — Explainability and foundation models** | |
-| 4.1 ◆ | [Interpretability foundations and Shapley values](semester4/4.01_interpretability_foundations_and_shapley_values/) | outline |
-| 4.2 ◆ | [Attribution for deep networks](semester4/4.02_attribution_for_deep_networks/) | outline |
-| 4.3 ◆ | [Evaluating and breaking explanations](semester4/4.03_evaluating_and_breaking_explanations/) | outline |
+| 4.1 ◆ | [Interpretability foundations and Shapley values](semester4/4.01_interpretability_foundations_and_shapley_values/) | ready |
+| 4.2 ◆ | [Attribution for deep networks](semester4/4.02_attribution_for_deep_networks/) | ready |
+| 4.3 ◆ | [Evaluating and breaking explanations](semester4/4.03_evaluating_and_breaking_explanations/) | ready |
 | 4.4 | [Concept-based and interpretable-by-design models](semester4/4.04_concept_based_and_interpretable_by_design/) | outline |
 | 4.5 | [Training-data attribution](semester4/4.05_training_data_attribution/) | outline |
 | 4.6 ◆ | [Mechanistic interpretability I: interventions](semester4/4.06_mechanistic_interpretability_i_interventions/) | outline |
