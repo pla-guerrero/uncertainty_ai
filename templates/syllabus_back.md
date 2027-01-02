@@ -141,7 +141,7 @@ uncertainty_ai/
 │       ├── tests/             pytest checkpoints
 │       ├── explain.md, attempt.md, cards.yaml
 │       └── solutions/         problems_solutions.md, lab_solution.ipynb, rubric.md
-├── semester2/ … semester4/, block5/
+├── semester2/ … semester4/, block5/, block6/
 └── .github/workflows/         unit tests, solution notebooks, link check
 ```
 

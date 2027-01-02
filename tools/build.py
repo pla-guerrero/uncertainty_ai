@@ -123,7 +123,7 @@ def overview(course: dict):
 
 def build_syllabus(course: dict, folders: dict) -> None:
     table, per, g = overview(course)
-    core = [t for k, t in per.items() if k != "B5"]
+    core = [t for k, t in per.items() if not k.startswith("B")]  # blocks are electives
     subs = {
         "{{OVERVIEW}}": table,
         "{{ALL_WEEKS}}": str(g["weeks"]),

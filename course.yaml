@@ -836,3 +836,59 @@ semesters:
       kind: project
       title: 'Robotics capstone (two weeks): uncertainty-aware adaptive mapping'
       note: A simulated UAV plans its flight to delimit a stressed area under a flight-time budget, with altitude-dependent measurement noise, and delivers the map with validated intervals.
+- key: B6
+  title: Block 6 (elective) — PyTorch for uncertainty work
+  folder: block6
+  parts:
+  - name: Part M — PyTorch and Lightning
+    T: 4.0
+    P: 6.0
+    weeks:
+    - id: '6.1'
+      kind: content
+      fast: false
+      title: PyTorch from the tensor up
+      scope: Tensors, dtypes, broadcasting, views and in-place operations; automatic differentiation on a dynamic graph, in reverse and in forward mode; `nn.Module`, parameters, buffers and state dicts; optimisers, schedulers and decoupled weight decay; `Dataset` and `DataLoader`; the training loop written by hand, with checkpoints and exact resumption; `torch.func` (`grad`, `jacrev`, `jvp`, `vmap`, `functional_call`); reproducibility and what floating point does to it; devices, mixed precision, profiling and `torch.compile`. Take it before Week 2.1, where the course first uses PyTorch; with training experience, start from the diagnostic and run the week in sprint mode.
+      derive: Reverse-mode differentiation as a sequence of vector–Jacobian products; its cost against the forward pass, and when forward mode wins
+      lab: A small reverse-mode engine from scratch, checked against `torch.autograd`; the GUM budget of the FLD retrieval by `torch.func`; a hand-written training loop for a mean–variance network with checkpointing, exact resumption and a determinism test
+      own: A `Dataset` and `DataLoader` over your calibration and flight frames, with patch sampling that keeps flights apart in the split.
+      read: 'Paszke et al., *PyTorch: an imperative style, high-performance deep learning library* (arXiv:1912.01703); Baydin, Pearlmutter, Radul & Siskind, *Automatic differentiation in machine learning: a survey* (arXiv:1502.05767); Griewank & Walther, *Evaluating Derivatives* (2nd ed.), the chapters on forward and reverse mode; Loshchilov & Hutter, *Decoupled weight decay regularization* (arXiv:1711.05101); PyTorch documentation, the notes *Autograd mechanics*, *Broadcasting semantics* and *Reproducibility*.'
+      watch: 'Karpathy, *The spelled-out intro to neural networks and backpropagation: building micrograd*.'
+      codes: P1 P2 P3
+    - id: '6.2'
+      kind: content
+      fast: false
+      title: Lightning and experiment engineering
+      scope: '`LightningModule`, `LightningDataModule` and `Trainer`: what the trainer does for you and what it hides; logging with TorchMetrics, and why a metric accumulates states instead of averaging batches; callbacks, checkpoints, early stopping; configuration files and `LightningCLI`; seeds, several runs and ensembles as first-class experiments; gradient accumulation and clipping, precision; several GPUs and SLURM clusters; Fabric as the thin alternative; tests for research code.'
+      derive: 'The mean of per-batch values is not the metric: the bias for unequal batches and for metrics that are not means of per-sample terms, and the states a streaming metric must accumulate for RMSE, interval coverage and ECE'
+      lab: Port a hand-written loop to Lightning and show weight-for-weight equality; a custom TorchMetrics metric for interval coverage and CRPS that is invariant to batching; a calibration-monitor callback; a multi-seed launcher with configuration files; checkpoint and resume; a SLURM job-array template
+      own: ''
+      read: 'Lightning documentation: *LightningModule*, *Trainer*, *LightningCLI* and *Fabric*; TorchMetrics documentation, *Implementing a metric*; Detlefsen et al., *TorchMetrics — measuring reproducibility in PyTorch* (JOSS 2022); Karpathy, *A recipe for training neural networks* (2019); Bouthillier et al., *Accounting for variance in machine learning benchmarks* (arXiv:2103.03098).'
+      watch: ''
+      codes: P1 P2
+  - name: Part N — Uncertainty quantification with PyTorch
+    T: 4.0
+    P: 6.0
+    weeks:
+    - id: '6.3'
+      kind: content
+      fast: false
+      title: Probabilistic modelling in PyTorch
+      scope: 'The methods of Semesters 2 and 3 as working PyTorch code, each first in a few lines and then through its library. `torch.distributions`: `log_prob`, `rsample`, constraints, transforms and KL divergences; likelihood heads (Gaussian, Student-t, mixture, quantile) and their numerical traps; MC dropout; deep ensembles trained in one pass with `torch.func.stack_module_state` and `vmap`; stochastic weight averaging and SWAG with `torch.optim.swa_utils`; mean-field variational layers; Laplace approximations with `laplace-torch`; Gaussian processes and deep kernels with GPyTorch. Take it after Week 3.6.'
+      derive: 'Score-function against pathwise gradients of an expectation: both unbiased, and their variances compared for a Gaussian'
+      lab: 'One regression task, eight predictive distributions: each method in plain PyTorch, then with `torch.distributions`, `torch.func`, `swa_utils`, `laplace-torch` and GPyTorch, scored with the evaluation module; the two gradient estimators measured'
+      own: ''
+      read: Mohamed, Rosca, Figurnov & Mnih, *Monte Carlo gradient estimation in machine learning* (arXiv:1906.10652); Daxberger et al., *Laplace redux — effortless Bayesian deep learning* (arXiv:2106.14806); Gardner et al., *GPyTorch* (arXiv:1809.11165); Maddox et al., *A simple baseline for Bayesian uncertainty in deep learning* (arXiv:1902.02476); Lakshminarayanan, Pritzel & Blundell, *Simple and scalable predictive uncertainty estimation using deep ensembles* (arXiv:1612.01474); PyTorch documentation, `torch.distributions` and `torch.func`.
+      watch: ''
+      codes: P1 P2
+    - id: '6.4'
+      kind: content
+      fast: false
+      title: UQ libraries and your own harness
+      scope: 'TorchUncertainty end to end: routines, ensemble layers (BatchEnsemble, packed ensembles, MIMO), post-processing (temperature scaling, conformal), metrics. Lightning-UQ-Box and TorchCP by pointer. How to read a library before trusting it: defaults, binning, what is reported as epistemic, what is averaged over what. Your own method as a `LightningModule`, a metric and a callback, so that it is tested once and reused; a benchmark with the right unit of replication; the model card that goes with it. Take it after Week 3.9.'
+      derive: BatchEnsemble as one vectorised forward pass with rank-one members, its parameter count, and a packed ensemble as independent narrower networks written with grouped layers
+      lab: A learned retrieval under shift through TorchUncertainty routines (distribution head, deep ensemble, MC dropout, BatchEnsemble, packed ensemble), with post-hoc calibration and conformal intervals, checked against from-scratch values; then the same as your own Lightning harness with tests
+      own: Patch-level retrieval from your flight frames through the harness, with coverage and interval score by flight.
+      read: 'Lafage, Laurent, Gabetni & Franchi, *Torch-Uncertainty: a deep learning framework for uncertainty quantification* (arXiv:2511.10282); Lehmann et al., *Lightning UQ Box* (arXiv:2410.03390); Huang et al., *TorchCP: a Python library for conformal prediction* (arXiv:2402.12683); Wen, Tran & Ba, *BatchEnsemble* (arXiv:2002.06715); Laurent et al., *Packed-Ensembles for efficient uncertainty estimation* (arXiv:2210.09184); Nado et al., *Uncertainty Baselines* (arXiv:2106.04015).'
+      watch: ''
+      codes: P2 P3

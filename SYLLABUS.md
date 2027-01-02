@@ -1,14 +1,14 @@
 # Uncertainty Quantification in AI
 
-A self-study graduate programme: from probability foundations to the state of the art in uncertainty quantification (UQ) and explainability for AI, with UAV remote sensing as the running application and an elective robotics block.
+A self-study graduate programme: from probability foundations to the state of the art in uncertainty quantification (UQ) and explainability for AI, with UAV remote sensing as the running application and two elective blocks: robotics, and PyTorch for uncertainty work.
 
-> **Status: plan approved, build in progress.** The full 79-week programme (four semesters plus the robotics block) is being built. Every week has an outline; the [README](README.md) tracks which weeks have full materials. References: the 95 arXiv identifiers and the repository paths of the second draft were checked and corrected; identifiers added later were opened by the reviewer who proposed them or are still unverified, and CI runs a link check.
+> **Status: all entries are written** (four semesters, the robotics block and the PyTorch elective). Every lab runs on synthetic stand-in data; nothing has been run on real flights yet. The [README](README.md) lists the entries. References: the 95 arXiv identifiers and the repository paths of the second draft were checked and corrected; identifiers added later were opened by the reviewer who proposed them or are still unverified, and CI runs a link check.
 
 ---
 
 ## 1. Programme at a glance
 
-The course grew from 30 to 79 weeks. It is now four semesters plus an elective block, each semester being 14 content weeks, one consolidation week and a two-week project.
+The course grew from 30 to 83 weeks. It is now four semesters plus two elective blocks, each semester being 14 content weeks, one consolidation week and a two-week project.
 
 | | Focus | Ends with |
 |---|---|---|
@@ -17,6 +17,7 @@ The course grew from 30 to 79 weeks. It is now four semesters plus an elective b
 | **Semester 3** | Deep-learning UQ, generative models, scientific ML | Project 3: a learned retrieval under shift |
 | **Semester 4** | Explainability, mechanistic interpretability, LLMs and foundation models, standards | Capstone |
 | **Block 5 (elective)** | Robotics under uncertainty: estimate, map, plan, act | Robotics capstone |
+| **Block 6 (elective)** | PyTorch and Lightning as tools (6.1–6.2, before Week 2.1), then the methods of Semesters 2–3 through the PyTorch libraries (6.3 after Week 3.6, 6.4 after Week 3.9) | A tested harness of your own |
 
 **Three ways through it** (this repository follows the third)
 
@@ -24,7 +25,7 @@ The course grew from 30 to 79 weeks. It is now four semesters plus an elective b
 |---|---|---|
 | Fast path | Only the weeks marked ◆, plus consolidation and projects | 50 (38 content weeks) |
 | Full programme | Semesters 1–4 | 68 (56 content weeks) |
-| Full programme plus robotics | Semesters 1–4 and Block 5 | 79 (64 content weeks) |
+| Full programme plus both electives | Semesters 1–4, Block 5 (robotics, 11 weeks) and Block 6 (PyTorch, 4 weeks) | 83 (68 content weeks) |
 
 With a one- to two-week break between semesters, the full programme takes about a year and a half, and about two years with the robotics block. A diagnostic at the start of each part lets you run a week you already know in sprint mode (5 h), which shortens this.
 
@@ -81,7 +82,8 @@ Reading a paper and writing notes on it is outside the 10 h, like all other read
 | Semester 3 — Deep-learning UQ, generative and scientific ML | 14 | 1 | 2 | 17 | 53.5 | 106.5 | 10 | 33 : 67 |
 | Semester 4 — Explainability and foundation models | 14 | 1 | 2 | 17 | 51.5 | 108.5 | 10 | 32 : 68 |
 | Block 5 (elective) — Robotics under uncertainty | 8 | 1 | 2 | 11 | 34 | 66 | 10 | 34 : 66 |
-| **All** | **64** | **5** | **10** | **79** | **279** | **461** | **50** | **38 : 62** |
+| Block 6 (elective) — PyTorch for uncertainty work | 4 | 0 | 0 | 4 | 16 | 24 | 0 | 40 : 60 |
+| **All** | **68** | **5** | **10** | **83** | **295** | **485** | **50** | **38 : 62** |
 
 The split moves on purpose: derivation-heavy at the start (about 55 : 45 in the foundations), lab-heavy at the frontier (about 35 : 65), where reproducing and stress-testing published methods is the real skill. Every content week still keeps one derivation by hand. Project weeks are almost all practice; consolidation weeks are review and assessment and are counted separately.
 
@@ -588,6 +590,45 @@ The first draft relied on good intentions: try closed-book, then read the soluti
 
 ---
 
+## Block 6 (elective) — PyTorch for uncertainty work
+
+| Wk | Topic | Theory: derive by hand | Practice: build in the lab | Practice types | T h | P h |
+|---|---|---|---|---|---|---|
+| | **Part M — PyTorch and Lightning** | | | | | |
+| 6.1 | PyTorch from the tensor up | Reverse-mode differentiation as a sequence of vector–Jacobian products; its cost against the forward pass, and when forward mode wins | A small reverse-mode engine from scratch, checked against `torch.autograd`; the GUM budget of the FLD retrieval by `torch.func`; a hand-written training loop for a mean–variance network with checkpointing, exact resumption and a determinism test **+ own data** | P1 P2 P3 | 4 | 6 |
+| 6.2 | Lightning and experiment engineering | The mean of per-batch values is not the metric: the bias for unequal batches and for metrics that are not means of per-sample terms, and the states a streaming metric must accumulate for RMSE, interval coverage and ECE | Port a hand-written loop to Lightning and show weight-for-weight equality; a custom TorchMetrics metric for interval coverage and CRPS that is invariant to batching; a calibration-monitor callback; a multi-seed launcher with configuration files; checkpoint and resume; a SLURM job-array template | P1 P2 | 4 | 6 |
+| | **Part N — Uncertainty quantification with PyTorch** | | | | | |
+| 6.3 | Probabilistic modelling in PyTorch | Score-function against pathwise gradients of an expectation: both unbiased, and their variances compared for a Gaussian | One regression task, eight predictive distributions: each method in plain PyTorch, then with `torch.distributions`, `torch.func`, `swa_utils`, `laplace-torch` and GPyTorch, scored with the evaluation module; the two gradient estimators measured | P1 P2 | 4 | 6 |
+| 6.4 | UQ libraries and your own harness | BatchEnsemble as one vectorised forward pass with rank-one members, its parameter count, and a packed ensemble as independent narrower networks written with grouped layers | A learned retrieval under shift through TorchUncertainty routines (distribution head, deep ensemble, MC dropout, BatchEnsemble, packed ensemble), with post-hoc calibration and conformal intervals, checked against from-scratch values; then the same as your own Lightning harness with tests **+ own data** | P2 P3 | 4 | 6 |
+
+### Week by week
+
+#### Part M — PyTorch and Lightning
+
+**6.1 — PyTorch from the tensor up** ([folder](block6/6.01_pytorch_from_the_tensor_up/))
+- *Scope.* Tensors, dtypes, broadcasting, views and in-place operations; automatic differentiation on a dynamic graph, in reverse and in forward mode; `nn.Module`, parameters, buffers and state dicts; optimisers, schedulers and decoupled weight decay; `Dataset` and `DataLoader`; the training loop written by hand, with checkpoints and exact resumption; `torch.func` (`grad`, `jacrev`, `jvp`, `vmap`, `functional_call`); reproducibility and what floating point does to it; devices, mixed precision, profiling and `torch.compile`. Take it before Week 2.1, where the course first uses PyTorch; with training experience, start from the diagnostic and run the week in sprint mode.
+- *Own data.* A `Dataset` and `DataLoader` over your calibration and flight frames, with patch sampling that keeps flights apart in the split.
+- *Read.* Paszke et al., *PyTorch: an imperative style, high-performance deep learning library* (arXiv:1912.01703); Baydin, Pearlmutter, Radul & Siskind, *Automatic differentiation in machine learning: a survey* (arXiv:1502.05767); Griewank & Walther, *Evaluating Derivatives* (2nd ed.), the chapters on forward and reverse mode; Loshchilov & Hutter, *Decoupled weight decay regularization* (arXiv:1711.05101); PyTorch documentation, the notes *Autograd mechanics*, *Broadcasting semantics* and *Reproducibility*.
+- *Watch.* Karpathy, *The spelled-out intro to neural networks and backpropagation: building micrograd*.
+
+**6.2 — Lightning and experiment engineering** ([folder](block6/6.02_lightning_and_experiment_engineering/))
+- *Scope.* `LightningModule`, `LightningDataModule` and `Trainer`: what the trainer does for you and what it hides; logging with TorchMetrics, and why a metric accumulates states instead of averaging batches; callbacks, checkpoints, early stopping; configuration files and `LightningCLI`; seeds, several runs and ensembles as first-class experiments; gradient accumulation and clipping, precision; several GPUs and SLURM clusters; Fabric as the thin alternative; tests for research code.
+- *Read.* Lightning documentation: *LightningModule*, *Trainer*, *LightningCLI* and *Fabric*; TorchMetrics documentation, *Implementing a metric*; Detlefsen et al., *TorchMetrics — measuring reproducibility in PyTorch* (JOSS 2022); Karpathy, *A recipe for training neural networks* (2019); Bouthillier et al., *Accounting for variance in machine learning benchmarks* (arXiv:2103.03098).
+
+#### Part N — Uncertainty quantification with PyTorch
+
+**6.3 — Probabilistic modelling in PyTorch** ([folder](block6/6.03_probabilistic_modelling_in_pytorch/))
+- *Scope.* The methods of Semesters 2 and 3 as working PyTorch code, each first in a few lines and then through its library. `torch.distributions`: `log_prob`, `rsample`, constraints, transforms and KL divergences; likelihood heads (Gaussian, Student-t, mixture, quantile) and their numerical traps; MC dropout; deep ensembles trained in one pass with `torch.func.stack_module_state` and `vmap`; stochastic weight averaging and SWAG with `torch.optim.swa_utils`; mean-field variational layers; Laplace approximations with `laplace-torch`; Gaussian processes and deep kernels with GPyTorch. Take it after Week 3.6.
+- *Read.* Mohamed, Rosca, Figurnov & Mnih, *Monte Carlo gradient estimation in machine learning* (arXiv:1906.10652); Daxberger et al., *Laplace redux — effortless Bayesian deep learning* (arXiv:2106.14806); Gardner et al., *GPyTorch* (arXiv:1809.11165); Maddox et al., *A simple baseline for Bayesian uncertainty in deep learning* (arXiv:1902.02476); Lakshminarayanan, Pritzel & Blundell, *Simple and scalable predictive uncertainty estimation using deep ensembles* (arXiv:1612.01474); PyTorch documentation, `torch.distributions` and `torch.func`.
+
+**6.4 — UQ libraries and your own harness** ([folder](block6/6.04_uq_libraries_and_your_own_harness/))
+- *Scope.* TorchUncertainty end to end: routines, ensemble layers (BatchEnsemble, packed ensembles, MIMO), post-processing (temperature scaling, conformal), metrics. Lightning-UQ-Box and TorchCP by pointer. How to read a library before trusting it: defaults, binning, what is reported as epistemic, what is averaged over what. Your own method as a `LightningModule`, a metric and a callback, so that it is tested once and reused; a benchmark with the right unit of replication; the model card that goes with it. Take it after Week 3.9.
+- *Own data.* Patch-level retrieval from your flight frames through the harness, with coverage and interval score by flight.
+- *Read.* Lafage, Laurent, Gabetni & Franchi, *Torch-Uncertainty: a deep learning framework for uncertainty quantification* (arXiv:2511.10282); Lehmann et al., *Lightning UQ Box* (arXiv:2410.03390); Huang et al., *TorchCP: a Python library for conformal prediction* (arXiv:2402.12683); Wen, Tran & Ba, *BatchEnsemble* (arXiv:2002.06715); Laurent et al., *Packed-Ensembles for efficient uncertainty estimation* (arXiv:2210.09184); Nado et al., *Uncertainty Baselines* (arXiv:2106.04015).
+
+
+---
+
 ## Own-data track
 
 Every lab has a synthetic part with known truth. Weeks marked **+ own data** add a part on your data; the week-by-week entries say what it does.
@@ -731,7 +772,7 @@ uncertainty_ai/
 │       ├── tests/             pytest checkpoints
 │       ├── explain.md, attempt.md, cards.yaml
 │       └── solutions/         problems_solutions.md, lab_solution.ipynb, rubric.md
-├── semester2/ … semester4/, block5/
+├── semester2/ … semester4/, block5/, block6/
 └── .github/workflows/         unit tests, solution notebooks, link check
 ```
 

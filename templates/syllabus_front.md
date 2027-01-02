@@ -1,14 +1,14 @@
 # Uncertainty Quantification in AI
 
-A self-study graduate programme: from probability foundations to the state of the art in uncertainty quantification (UQ) and explainability for AI, with UAV remote sensing as the running application and an elective robotics block.
+A self-study graduate programme: from probability foundations to the state of the art in uncertainty quantification (UQ) and explainability for AI, with UAV remote sensing as the running application and two elective blocks: robotics, and PyTorch for uncertainty work.
 
-> **Status: plan approved, build in progress.** The full 79-week programme (four semesters plus the robotics block) is being built. Every week has an outline; the [README](README.md) tracks which weeks have full materials. References: the 95 arXiv identifiers and the repository paths of the second draft were checked and corrected; identifiers added later were opened by the reviewer who proposed them or are still unverified, and CI runs a link check.
+> **Status: all entries are written** (four semesters, the robotics block and the PyTorch elective). Every lab runs on synthetic stand-in data; nothing has been run on real flights yet. The [README](README.md) lists the entries. References: the 95 arXiv identifiers and the repository paths of the second draft were checked and corrected; identifiers added later were opened by the reviewer who proposed them or are still unverified, and CI runs a link check.
 
 ---
 
 ## 1. Programme at a glance
 
-The course grew from 30 to {{ALL_WEEKS}} weeks. It is now four semesters plus an elective block, each semester being 14 content weeks, one consolidation week and a two-week project.
+The course grew from 30 to {{ALL_WEEKS}} weeks. It is now four semesters plus two elective blocks, each semester being 14 content weeks, one consolidation week and a two-week project.
 
 | | Focus | Ends with |
 |---|---|---|
@@ -17,6 +17,7 @@ The course grew from 30 to {{ALL_WEEKS}} weeks. It is now four semesters plus an
 | **Semester 3** | Deep-learning UQ, generative models, scientific ML | Project 3: a learned retrieval under shift |
 | **Semester 4** | Explainability, mechanistic interpretability, LLMs and foundation models, standards | Capstone |
 | **Block 5 (elective)** | Robotics under uncertainty: estimate, map, plan, act | Robotics capstone |
+| **Block 6 (elective)** | PyTorch and Lightning as tools (6.1–6.2, before Week 2.1), then the methods of Semesters 2–3 through the PyTorch libraries (6.3 after Week 3.6, 6.4 after Week 3.9) | A tested harness of your own |
 
 **Three ways through it** (this repository follows the third)
 
@@ -24,7 +25,7 @@ The course grew from 30 to {{ALL_WEEKS}} weeks. It is now four semesters plus an
 |---|---|---|
 | Fast path | Only the weeks marked ◆, plus consolidation and projects | {{FAST_WEEKS}} ({{FAST_CONTENT}} content weeks) |
 | Full programme | Semesters 1–4 | {{REQ_WEEKS}} ({{REQ_CONTENT}} content weeks) |
-| Full programme plus robotics | Semesters 1–4 and Block 5 | {{ALL_WEEKS}} ({{CONTENT}} content weeks) |
+| Full programme plus both electives | Semesters 1–4, Block 5 (robotics, 11 weeks) and Block 6 (PyTorch, 4 weeks) | {{ALL_WEEKS}} ({{CONTENT}} content weeks) |
 
 With a one- to two-week break between semesters, the full programme takes about a year and a half, and about two years with the robotics block. A diagnostic at the start of each part lets you run a week you already know in sprint mode (5 h), which shortens this.
 

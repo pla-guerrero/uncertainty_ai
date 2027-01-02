@@ -1,6 +1,6 @@
 # uncertainty_ai
 
-A self-study graduate programme on uncertainty quantification and explainability in AI: 79 weeks in four semesters plus a robotics block, with UAV remote sensing of sun-induced fluorescence as the running case study.
+A self-study graduate programme on uncertainty quantification and explainability in AI: four semesters plus two elective blocks (robotics; PyTorch and Lightning for uncertainty work), with UAV remote sensing of sun-induced fluorescence as the running case study.
 
 - **[SYLLABUS.md](SYLLABUS.md)** — the full plan: every week's derivation, lab, reading, and theory/practice hours.
 - **[week0_orientation/](week0_orientation/)** — start here.
@@ -15,6 +15,7 @@ pip install -e .                          # makes the shared package `uqcourse` 
 pip install -r requirements-semester1.txt # from Week 1.13 (numpyro, arviz)
 pip install -r requirements-semester2.txt # from Semester 2 (scikit-learn, torch, gpytorch, SALib, mapie, sbi)
 pip install -r requirements-semester4.txt # from Semester 4 (shap, interpret-core, captum, quantus, statsmodels)
+pip install -r requirements-block6.txt    # Block 6 (lightning, torchmetrics, laplace-torch, torch-uncertainty)
 pip install -r requirements-block5.txt    # from Week 5.2 (gtsam, mujoco; optional, the lab says what is skipped without it)
 make test                      # unit tests of the shared package
 export UQCOURSE_DATA=/path/to/your/data    # optional; see uqcourse/data/README.md
@@ -62,7 +63,7 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 ## Progress
 
 <!-- progress:start -->
-75 of 75 entries have full materials; the rest are outlines.
+75 of 79 entries have full materials; the rest are outlines.
 
 | Week | Topic | Materials |
 |---|---|---|
@@ -146,4 +147,9 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 | 5.8 | [Imitation, generalist policies, sim-to-real](block5/5.08_imitation_generalist_policies_sim_to_real/) | ready |
 | 5.C | [Consolidation and gate](block5/5.08c_consolidation_gate/) | ready |
 | 5.P | [Robotics capstone (two weeks): uncertainty-aware adaptive mapping](block5/5.09_project/) | ready |
+| | **Block 6 (elective) — PyTorch for uncertainty work** | |
+| 6.1 | [PyTorch from the tensor up](block6/6.01_pytorch_from_the_tensor_up/) | outline |
+| 6.2 | [Lightning and experiment engineering](block6/6.02_lightning_and_experiment_engineering/) | outline |
+| 6.3 | [Probabilistic modelling in PyTorch](block6/6.03_probabilistic_modelling_in_pytorch/) | outline |
+| 6.4 | [UQ libraries and your own harness](block6/6.04_uq_libraries_and_your_own_harness/) | outline |
 <!-- progress:end -->

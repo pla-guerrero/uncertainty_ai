@@ -1,0 +1,11 @@
+# Block 6 (PyTorch elective), on top of requirements-semester2.txt (torch, gpytorch)
+lightning>=2.5,<2.7
+torchmetrics>=1.6
+torchvision
+laplace-torch>=0.5
+torch-uncertainty>=0.13
+# imported by torch-uncertainty but not declared by it
+timm
+huggingface_hub
+safetensors
+rich
