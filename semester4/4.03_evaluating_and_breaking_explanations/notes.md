@@ -125,7 +125,7 @@ The feature $f$ relies on gets exactly the same extra credit as every feature it
 
 *Derivation.* Deleting the set $S$ gives $f(\mathbf x) - \sum_{i \in S}[f_i(x_i) - f_i(b_i)] = f(\mathbf x) - \sum_{i \in S}\phi_i$. Among sets of size $k$ this is smallest for the $k$ largest $\phi_i$. $\qquad\blacksquare$
 
-A metric with fill $\mathbf b$ is therefore not a neutral judge: it shares an assumption with the method that uses $\mathbf b$. Example: $f = x_1 - 2x_2$ at $(0.8, 0.1)$. With fill 0 the attributions are $(0.8, -0.2)$ and $x_1$ goes first; with fill 0.45 they are $(0.35, 0.70)$ and $x_2$ goes first. A network is not additive and the guarantee is lost, but in the lab the IG map whose baseline equals the fill came first in the deletion metric for all three fills and both networks (for the CNN under the zero fill by a margin that is not significant).
+A metric with fill $\mathbf b$ is therefore not a neutral judge: it shares an assumption with the method that uses $\mathbf b$. Example: $f = x_1 - 2x_2$ at $(0.8, 0.1)$. With fill 0 the attributions are $(0.8, -0.2)$ and $x_1$ goes first; with fill 0.45 they are $(0.35, 0.70)$ and $x_2$ goes first. A network is not additive and the guarantee is lost, but in the lab the IG map whose baseline equals the fill came first in the deletion metric for all three fills and both networks (for the CNN under the zero fill by a margin that is not significant). This is a tendency and no law: when the same program was run on other processors, which changes the rounding and so the trained network, the matching map lost first place in some of the cases, mostly for the CNN.
 
 **The fill changes the question for the network too.** Both networks assign the all-zero tile to the dark class. Zeroing a random ninth of the pixels takes the CNN's probability for the stripe classes to 0.02; with the mean fill it is 0.87. Under the zero fill all seven methods, a random map included, have nearly the same score.
 
@@ -147,7 +147,7 @@ Let $s_{iA}$ be the score of method $A$ on tile $i$, $D_i = s_{iA} - s_{iB}$ wit
 
 **Bootstrap** (Week 1.3): resample tiles, keeping all methods of a tile together, recompute means and ranks. Ranks are not smooth functions of the means. Where two true means tie, the bootstrap distribution of the rank does not converge to the right one (Hall & Miller). Read "the winner stays first in 64 % of resamples" as a measure of stability, not as a probability that it is the best.
 
-**Three sources, one interval.** In the lab the median standard error of a CNN score from the 120 tiles is 0.015; the standard deviation between three training seeds is 0.029. Two CNN winners were first in every bootstrap resample, and both lose that place with another seed. Resampling tiles holds the network fixed, and an effect that did not vary in the sample is invisible to the bootstrap. The choice of metric is not sampling error at all: more tiles make the disagreement sharper.
+**Three sources, one interval.** In the lab the median standard error of a CNN score from the 120 tiles is 0.015; the standard deviation between three training seeds is 0.029. Two CNN winners were first in every bootstrap resample, and both lose that place with another seed. (Your winners may differ from these even with the same seed, because rounding differs between processors.) Resampling tiles holds the network fixed, and an effect that did not vary in the sample is invisible to the bootstrap. The choice of metric is not sampling error at all: more tiles make the disagreement sharper.
 
 ## 9. A protocol
 

@@ -30,7 +30,11 @@ def run(week: Path) -> bool:
     solved = sorted((week / "solutions").glob("*_solution.ipynb")) if (week / "solutions").exists() else []
     if solved:
         for nb_path in solved:
-            execute(nb_path, week)
+            try:
+                execute(nb_path, week)
+            except Exception as error:  # report it and go on with the other weeks
+                print(f"FAILED to execute {nb_path.relative_to(ROOT)}: {str(error)[-1500:]}", flush=True)
+                return False
     else:  # a walkthrough notebook with nothing to solve, such as Week 0
         for master in sorted(week.glob("*_master.py")):
             execute(week / (master.name.removesuffix("_master.py") + ".ipynb"), week)

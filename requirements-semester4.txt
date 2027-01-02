@@ -3,3 +3,4 @@ shap>=0.51
 interpret-core>=0.7
 captum>=0.8
 quantus>=0.6
+statsmodels>=0.14  # Weeks 4.8 and 4.13

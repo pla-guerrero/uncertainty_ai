@@ -564,7 +564,7 @@ print(f"reference posterior: mu {c1['mean'][0]:.3f} +- {c1['sd'][0]:.3f}, kappa 
 # %% [markdown]
 # ## C2. Neural posterior estimation and simulation-based calibration
 #
-# As in Week 2.6: `sbi`'s `NPE` with a small neural spline flow, 20 000 simulations. The network is given four summaries, the mean distance and the mean duration at each commanded speed (`summarise`); little is lost, as the comparison with the reference shows. Write `train_npe` and the ranks. Check with 1000 replicates and 99 posterior draws each.
+# As in Week 2.6: `sbi`'s `NPE` with a small neural spline flow, 20 000 simulations. The network is given four summaries, the mean distance and the mean duration at each commanded speed (`summarise`); little is lost, as the comparison with the reference shows. Write `train_npe` and the ranks. Check with 1000 replicates and 99 posterior draws each. The result belongs to one trained network: on another processor the training ends elsewhere, and there the same recipe has failed this check for one quantity (p = 0.00001). If yours fails, do not use the posterior; train on more simulations or for longer and check again.
 
 # %%
 from sbi.inference import NPE
