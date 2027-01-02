@@ -1,0 +1,33 @@
+- q: "Predictive distribution of the normal-inverse-gamma evidential model."
+  a: "Student-t with location \\(\\gamma\\), squared scale \\(c=\\beta(1+\\upsilon)/(\\upsilon\\alpha)\\) and \\(2\\alpha\\) degrees of freedom. Integrate \\(\\mu\\) first: \\(y|\\sigma^2\\sim N(\\gamma,\\sigma^2(1+1/\\upsilon))\\)."
+  tags: [evidential, derivation]
+- q: "The two variance terms of the evidential regression model and their ratio."
+  a: "\\(E[\\sigma^2]=\\beta/(\\alpha-1)\\) ('aleatoric'), \\(V[\\mu]=\\beta/(\\upsilon(\\alpha-1))\\) ('epistemic'), for \\(\\alpha>1\\). Epistemic over aleatoric is \\(1/\\upsilon\\); epistemic share \\(1/(1+\\upsilon)\\)."
+  tags: [evidential]
+- q: "Why does the evidential likelihood not identify the epistemic term?"
+  a: "The density depends on \\((\\gamma,c,\\alpha)\\) only. Along \\(\\beta=c\\alpha\\upsilon/(1+\\upsilon)\\) it is the same function while the share \\(1/(1+\\upsilon)\\) runs through (0,1)."
+  tags: [evidential, identifiability]
+- q: "What data would identify \\(\\upsilon\\), and what would it then mean?"
+  a: "Several observations per draw of \\((\\mu,\\sigma^2)\\): correlation \\(1/(1+\\upsilon)\\). It is the ratio of within-group to between-group variance, a property of the population, not ignorance that data remove."
+  tags: [evidential, hierarchical]
+- q: "Evidential training without regulariser: which quantity does gradient flow conserve, and what follows?"
+  a: "\\(\\log\\upsilon+\\upsilon+\\log\\beta\\) (own parameters per input, flow in \\(\\log\\upsilon,\\log\\beta\\)). The final epistemic share is set by the starting values. With the regulariser \\(1/\\upsilon\\) grows like \\(\\lambda\\bar r t\\)."
+  tags: [evidential, training]
+- q: "Optimum of the regularised evidential loss for normal noise."
+  a: "Not attained: \\(\\upsilon\\to0\\), epistemic share to 1; \\(\\alpha\\) tends to a function of \\(\\lambda\\bar r\\) alone (about \\((3/8\\lambda\\bar r)^{1/3}\\) when small). N does not appear, and \\(\\lambda\\) has the inverse unit of the label."
+  tags: [evidential, training]
+- q: "Why can no loss on single observations train a faithful second-order predictor?"
+  a: "The expected loss is linear in the first-order distribution, so it depends on the second-order truth \\(P\\) only through its mean \\(\\bar p\\). \\(P\\) and the point mass at \\(\\bar p\\) have the same minimisers."
+  tags: [scoring, epistemic]
+- q: "Residual block \\(x+g(x)\\) with \\(Lip(g)\\le\\kappa<1\\): bounds after L blocks, and how they are enforced."
+  a: "\\((1-\\kappa)^L\\le\\lVert h(x)-h(x')\\rVert/\\lVert x-x'\\rVert\\le(1+\\kappa)^L\\). Spectral normalisation: product of the largest singular values of the branch at most \\(\\kappa\\). The lower bound excludes feature collapse; for \\(\\kappa\\ge1\\) there is none."
+  tags: [sngp, lipschitz]
+- q: "SNGP output layer: model and covariance."
+  a: "Random cosine features of \\(h(x)\\), weights \\(N(0,I)\\), \\(\\Sigma^{-1}=I+\\sum_i\\Lambda_i\\Phi_i\\Phi_i^\\top\\) with \\(\\Lambda=1/\\sigma^2\\) (regression) or \\(p(1-p)\\) (class). Variance \\(\\Phi^\\top\\Sigma\\Phi\\): exact for fixed features and normal noise; features treated as known."
+  tags: [sngp, laplace]
+- q: "DEUP: what is predicted, what is subtracted, and when does it fail?"
+  a: "Out-of-sample squared error \\(\\sigma_t^2+(f-m)^2\\) minus a noise estimate: the excess risk, including misspecification. If the noise estimate is the network's own variance head (\\(\\sigma_t^2+b^2\\)), the difference is zero. Blind to changes after the error model was trained."
+  tags: [deup, epistemic]
+- q: "INTEGRATIVE. A vendor offers a fluorescence retrieval network with a single-pass 'epistemic uncertainty' map. What do you ask, and what do you test before putting the map into an uncertainty budget?"
+  a: "Ask how the number arises: an output trained by a loss (evidential, no count of data, split set by regulariser, start and training time) or a distance to the training data (which space, which input scaling, which length scale). Tests: retrain on N and 4N, or on two halves, and see whether the number follows the scatter of the predictions; replicate retrievals and superpixel means, which separate common from independent parts; coverage and log score of the total on reference data (Week 1.11); inputs outside the training range for several training seeds. Whatever the result, budget band depth, calibration and path separately: they can leave the inputs looking ordinary, and no such map contains them."
+  tags: [integrative, evidential, sngp, budget]

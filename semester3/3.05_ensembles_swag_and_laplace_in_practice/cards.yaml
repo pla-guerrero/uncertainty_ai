@@ -1,0 +1,33 @@
+- q: "Ambiguity decomposition of the squared error of an ensemble, and what it needs."
+  a: "\\((\\bar f-y)^2=\\sum_m w_m(f_m-y)^2-\\sum_m w_m(f_m-\\bar f)^2\\): average error minus ambiguity. An identity for any numbers and weights summing to 1. Proof: insert \\(\\bar f\\), the cross term vanishes."
+  tags: [ensembles, derivation]
+- q: "Bias–variance–covariance form for an ensemble, and its special case for members trained on the same data."
+  a: "\\(\\bar b^2+\\bar v/M+(1-1/M)\\bar c\\). Same data, independent initialisations: \\(b^2+v_{data}+v_{init}/M\\)."
+  tags: [ensembles]
+- q: "What does the spread of a deep ensemble estimate?"
+  a: "\\(E[s^2]=v_{init}\\): the variance due to initialisation and minibatch order, given the data. Bias and the variance due to the training set are common to all members and absent from it."
+  tags: [ensembles, epistemic]
+- q: "Gain in logarithmic score of \\(N(\\bar f,\\sigma^2)\\) over the average member \\(N(f_m,\\sigma^2)\\)."
+  a: "Exactly ambiguity\\(/2\\sigma^2\\), whatever the outcome. For general densities the pool is at least as good as the average member by Jensen. Neither compares with one network at the same total cost."
+  tags: [ensembles, scores]
+- q: "Each of several forecasts is calibrated. Is their average?"
+  a: "Not if they differ: the slope of Y on the pool is \\(1+E[A]/V[\\bar P]>1\\), under-confident. For M independent forecasts of equal variance the slope is M. Over-confident members can gain calibration from pooling."
+  tags: [ensembles, calibration]
+- q: "Stationary variance of constant-step SGD along an eigenvector with curvature h and gradient-noise variance c."
+  a: "\\(V=\\eta c/(h(2-\\eta h))\\), for \\(0<\\eta h<2\\) and noise independent between steps. For least squares \\(c\\propto h\\), so the cloud is round; the posterior variance is \\(\\sigma^2/(Nh)\\)."
+  tags: [swag, sgd]
+- q: "Write a SWAG sample and its covariance."
+  a: "\\(\\theta_{SWA}+\\frac{1}{\\sqrt2}\\Sigma_{diag}^{1/2}z_1+\\frac{1}{\\sqrt{2(K-1)}}Dz_2\\); covariance \\(\\frac12\\Sigma_{diag}+\\frac{1}{2(K-1)}DD^\\top\\): variances kept, correlations halved."
+  tags: [swag]
+- q: "Last-layer Laplace for regression: posterior, predictive variance, and where the approximation is."
+  a: "Bayesian linear regression on the features: \\(V_N=(aI+\\Phi^\\top\\Phi/\\sigma^2)^{-1}\\), variance \\(\\sigma^2+\\phi_*^\\top V_N\\phi_*\\). Exact given the features; the approximation is that the features are treated as known."
+  tags: [laplace, regression]
+- q: "Why is the last-layer variance never above the full linearised variance at equal prior precision?"
+  a: "The prior kernel is a sum \\(c_1+c_2\\). A posterior variance is the minimum over linear predictors of the prior mean squared error, and \\(c_2\\) adds a non-negative term for every predictor."
+  tags: [laplace, gp]
+- q: "Kronecker-factored curvature of a layer: formula, and when it is exact."
+  a: "\\(\\sum_n h_nh_n^\\top\\otimes G_n\\approx N\\,\\overline{hh^\\top}\\otimes\\bar G\\). Exact if the output curvature \\(G_n\\) is the same for all cases, as for a last layer with constant normal noise."
+  tags: [laplace]
+- q: "INTEGRATIVE. You have computing time for 300 epochs and must deliver a retrieval map with uncertainties for a flight in another season. What do you compare, at which cost, and what can none of your in-distribution checks tell you?"
+  a: "Compare one network with last-layer Laplace, five short runs and SWAG at 300 epochs each, with proper scores and coverage on whole held-out flights, paired over training sets. Averaging improves the mean by removing initialisation variance; its spread omits data variance and bias. SWAG's width is set by the step, last-layer Laplace's width away from the data by the prior precision. Validation data from the training season cannot test either, and a scale factor fitted there does not transfer. An error common to the reference data is in no spread: give it its own line in the budget."
+  tags: [integrative, ensembles, shift, budget]

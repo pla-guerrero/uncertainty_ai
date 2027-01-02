@@ -1,0 +1,33 @@
+- q: "Error of \\(F\\) when the in-band image is displaced, \\(\\tilde L_{in}(x)=L_{in}(x+\\delta)\\)."
+  a: "\\(\\delta F=[L_{in}(x+\\delta)-L_{in}(x)]/(1-d)\\approx\\nabla L_{in}\\cdot\\delta/(1-d)\\), next term \\(\\delta^\\top H\\delta/(2(1-d))\\). In reflectance: \\(G\\,\\nabla\\ln r\\cdot\\delta\\)."
+  tags: [registration, fld]
+- q: "The same if the out-of-band image is displaced, and if both are."
+  a: "\\(-d\\nabla L_{out}\\cdot\\delta/(1-d)=-\\nabla L_{in}\\cdot\\delta/(1-d)+\\nabla F\\cdot\\delta\\) for uniform d. Both together: only \\(\\nabla F\\cdot\\delta\\), a shift of the map."
+  tags: [registration, fld]
+- q: "Variance of the misregistration error for random \\(\\delta\\) with covariance \\(\\Sigma_\\delta\\): at a pixel and over the scene."
+  a: "Pixel: \\(g^\\top\\Sigma_\\delta g/(1-d)^2\\). Scene: \\(tr(\\Gamma\\Sigma_\\delta)/(1-d)^2\\) with \\(\\Gamma=E[gg^\\top]=-\\nabla\\nabla^\\top C(0)\\), which is \\((\\sigma_L/\\ell)^2I\\) for a Gaussian covariance."
+  tags: [registration, variogram]
+- q: "Why does misregistration bias \\(F\\) for sunlit pixels selected by brightness?"
+  a: "Regression to the mean: the displaced partner is less extreme. Bias \\(-(1-\\rho(\\delta))(l-\\mu)/(1-d)\\), independent of the direction of \\(\\delta\\) for an isotropic scene, not reduced by averaging."
+  tags: [registration, selection]
+- q: "First-order misregistration error of a plot mean for a constant \\(\\delta\\)."
+  a: "A border integral, \\(\\oint L_{in}(n\\cdot\\delta)ds/((1-d)|B|)\\): the interior cancels. Falls as \\(w^{-3/2}\\) for plots placed at random; systematic if the border follows a field edge."
+  tags: [registration, aggregation]
+- q: "Standard uncertainty of a triangulated depth, and how its variance scales."
+  a: "\\(u(Z)=\\sqrt2\\,\\sigma Z^2/(fb)\\) for noise \\(\\sigma\\) on each image coordinate: variance \\(\\propto Z^4\\) at fixed baseline."
+  tags: [stereo]
+- q: "Residual parallax between two bands aligned for the plane at \\(Z_0\\), at height h."
+  a: "\\(fb\\,h/(Z_0(Z_0-h))\\approx fbh/Z_0^2\\) along the baseline. No plane transform removes it. In ground units \\(bh/Z_0\\), independent of f."
+  tags: [stereo, registration]
+- q: "How much does noise-limited registration add to the variance of \\(F\\)?"
+  a: "\\(m/N\\) of the noise variance of F (m parameters, N pixels), whatever the strength of the texture. Needs bands that differ only by transform, gain, offset and white noise."
+  tags: [registration]
+- q: "What does the covariance of a transform fitted to matches leave out?"
+  a: "The departure of a pixel from the transform (parallax, distortion, motion). Sign of it: residual variance of the matches far above the variance each match claims. Add the excess to the pixel's budget."
+  tags: [registration, misspecification]
+- q: "What does a per-pixel Gaussian loss learn about correlated errors, and what does the probabilistic U-Net add?"
+  a: "Nothing: among product distributions it is minimised by the marginals, whatever the dependence. One latent vector per map makes pixels err together: \\(Cov(y)=E_z[diag\\,\\sigma^2]+Cov_z(\\mu)\\)."
+  tags: [dense-prediction, calibration]
+- q: "INTEGRATIVE. You have a map of \\(F\\) from an orthomosaic of two bands, with an uncertainty per pixel, and want to report the mean of the sunlit canopy in one plot. List what can be wrong that the map does not show."
+  a: "The mosaic blends view angles, hence band depths: without the blended depth per ground point the bias is of the size of F. Parallax leaves a height-dependent displacement that the registration covariance omits. Selecting sunlit pixels by brightness turns displacement into a bias. The per-pixel map holds only the diagonal of the error covariance: calibration and registration are shared by the plot. Remedies: retrieve per frame, budget the structural displacement, select independently of the displaced band, state the plot uncertainty from coherent samples or from held-out plots."
+  tags: [integrative, registration, aggregation, fld]
