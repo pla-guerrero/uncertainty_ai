@@ -59,7 +59,7 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 ## Progress
 
 <!-- progress:start -->
-29 of 75 entries have full materials; the rest are outlines.
+32 of 75 entries have full materials; the rest are outlines.
 
 | Week | Topic | Materials |
 |---|---|---|
@@ -87,7 +87,7 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 | 2.3 | [Forward UQ and global sensitivity analysis (sprint)](semester2/2.03_forward_uq_and_global_sensitivity_analysis/) | ready |
 | 2.4 ◆ | [Bayesian inverse problems and optimal estimation](semester2/2.04_bayesian_inverse_problems_and_optimal_estimation/) | ready |
 | 2.5 | [Filtering, smoothing, sequential Monte Carlo (sprint on Kalman)](semester2/2.05_filtering_smoothing_sequential_monte_carlo/) | ready |
-| 2.6 ◆ | [Model discrepancy and simulation-based inference](semester2/2.06_model_discrepancy_and_simulation_based_inference/) | outline |
+| 2.6 ◆ | [Model discrepancy and simulation-based inference](semester2/2.06_model_discrepancy_and_simulation_based_inference/) | ready |
 | 2.7 | [Generalised Bayes, misspecification, PAC-Bayes](semester2/2.07_generalised_bayes_misspecification_pac_bayes/) | ready |
 | 2.C | [Consolidation and gate](semester2/2.07c_consolidation_gate/) | outline |
 | 2.8 ◆ | [Calibration I](semester2/2.08_calibration_i/) | ready |
@@ -101,8 +101,8 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 | | **Semester 3 — Deep-learning UQ, generative and scientific ML** | |
 | 3.1 ◆ | [Overconfidence and aleatoric modelling](semester3/3.01_overconfidence_and_aleatoric_modelling/) | ready |
 | 3.2 ◆ | [Errors-in-variables and data-centric uncertainty](semester3/3.02_errors_in_variables_and_data_centric/) | ready |
-| 3.3 ◆ | [Bayesian neural networks](semester3/3.03_bayesian_neural_networks/) | outline |
-| 3.4 | [Function-space view: NNGP, NTK, linearised Laplace](semester3/3.04_function_space_view_nngp_ntk_linearised/) | outline |
+| 3.3 ◆ | [Bayesian neural networks](semester3/3.03_bayesian_neural_networks/) | ready |
+| 3.4 | [Function-space view: NNGP, NTK, linearised Laplace](semester3/3.04_function_space_view_nngp_ntk_linearised/) | ready |
 | 3.5 ◆ | [Ensembles, SWAG and Laplace in practice](semester3/3.05_ensembles_swag_and_laplace_in_practice/) | outline |
 | 3.6 ◆ | [Single-pass methods](semester3/3.06_single_pass_methods/) | outline |
 | 3.7 ◆ | [Distribution shift, OOD detection, selective prediction](semester3/3.07_distribution_shift_ood_detection_selective_prediction/) | outline |
