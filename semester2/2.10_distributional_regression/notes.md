@@ -103,7 +103,7 @@ The index is a distance in predictor space. It detects predictors unlike the tra
 
 ## 8. Worked example
 
-All numbers below are from the synthetic field of the lab ($64 \times 64$ cells, a teaching model; nothing was verified on real data). Central 90 % intervals, four-fold cross-validation, every cell predicted once.
+All numbers below are from the synthetic field of the lab ($64 \times 64$ cells, a teaching model; nothing was verified on real data). Central 90 % intervals, four-fold cross-validation, every cell predicted once. The rows of the two networks can change in the second decimal on another processor; the order of the methods did not.
 
 | Method | Coverage, random | Coverage, blocked | Width, random | Interval score, random | Interval score, blocked |
 |---|---|---|---|---|---|

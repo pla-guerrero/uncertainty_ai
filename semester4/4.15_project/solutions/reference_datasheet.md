@@ -15,4 +15,4 @@
 | Main driver, campaign mean | scale (82 %, u = 0.032); do not divide patch uncertainties by √n |
 | Not tested | scale, session, path height, spectral slope of vegetation, registration of the two cameras, filter response |
 | Do not use for | flights without a reference and panels; single patches marked as refused; differences between campaigns without a common calibration |
-| Pre-registration | sha256 97dd7a6bc7edeb3e; deviations: none recorded |
+| Pre-registration | sha256 f144fd405a866b87; deviations: none recorded |

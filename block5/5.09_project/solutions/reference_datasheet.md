@@ -15,4 +15,4 @@
 | Decision cost | 0.119 ± 0.008 per plot, a treated healthy plot costing 1 and a missed stressed one 3; planner minus lawnmower -0.0073 ± 0.0055 |
 | Assumed, not measured | patch size 30 m; noise against altitude; calibration offset 0.2; displacement 1.5 m and 1° per axis; speeds and turns; both costs |
 | Do not use for | another threshold than the stated one without new validation; adding plots as if independent; fields with smaller patches than assumed; any statement about a real flight |
-| Pre-registration | sha256 65c679f946fb5711; deviations: none recorded |
+| Pre-registration | sha256 663894fcc46f4732; deviations: none recorded |

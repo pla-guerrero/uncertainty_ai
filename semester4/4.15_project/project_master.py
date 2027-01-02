@@ -316,7 +316,8 @@ for kind in ("init", "pass", "day"):
 
 # %%
 def seal(choices, path):
-    text = json.dumps(choices, sort_keys=True)
+    rounded = json.loads(json.dumps(choices), parse_float=lambda s: float(f"{float(s):.10g}"))  # the last digits differ between processors
+    text = json.dumps(rounded, sort_keys=True)
     record = dict(choices=choices, sha256=hashlib.sha256(text.encode()).hexdigest())
     if path.exists():
         assert json.loads(path.read_text())["sha256"] == record["sha256"], f"{path.name} holds other choices. Restore them, or record a deviation and seal under a new name."
