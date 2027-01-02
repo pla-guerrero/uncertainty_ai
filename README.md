@@ -59,7 +59,7 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 ## Progress
 
 <!-- progress:start -->
-37 of 75 entries have full materials; the rest are outlines.
+42 of 75 entries have full materials; the rest are outlines.
 
 | Week | Topic | Materials |
 |---|---|---|
@@ -103,11 +103,11 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 | 3.2 ◆ | [Errors-in-variables and data-centric uncertainty](semester3/3.02_errors_in_variables_and_data_centric/) | ready |
 | 3.3 ◆ | [Bayesian neural networks](semester3/3.03_bayesian_neural_networks/) | ready |
 | 3.4 | [Function-space view: NNGP, NTK, linearised Laplace](semester3/3.04_function_space_view_nngp_ntk_linearised/) | ready |
-| 3.5 ◆ | [Ensembles, SWAG and Laplace in practice](semester3/3.05_ensembles_swag_and_laplace_in_practice/) | outline |
-| 3.6 ◆ | [Single-pass methods](semester3/3.06_single_pass_methods/) | outline |
-| 3.7 ◆ | [Distribution shift, OOD detection, selective prediction](semester3/3.07_distribution_shift_ood_detection_selective_prediction/) | outline |
-| 3.8 | [The critique: disentanglement, credal sets, imprecise probability](semester3/3.08_the_critique_disentanglement_credal_sets_imprecise/) | outline |
-| 3.9 ◆ | [Dense prediction, geometric vision, co-registration](semester3/3.09_dense_prediction_geometric_vision_co_registration/) | outline |
+| 3.5 ◆ | [Ensembles, SWAG and Laplace in practice](semester3/3.05_ensembles_swag_and_laplace_in_practice/) | ready |
+| 3.6 ◆ | [Single-pass methods](semester3/3.06_single_pass_methods/) | ready |
+| 3.7 ◆ | [Distribution shift, OOD detection, selective prediction](semester3/3.07_distribution_shift_ood_detection_selective_prediction/) | ready |
+| 3.8 | [The critique: disentanglement, credal sets, imprecise probability](semester3/3.08_the_critique_disentanglement_credal_sets_imprecise/) | ready |
+| 3.9 ◆ | [Dense prediction, geometric vision, co-registration](semester3/3.09_dense_prediction_geometric_vision_co_registration/) | ready |
 | 3.C | [Consolidation and gate](semester3/3.09c_consolidation_gate/) | outline |
 | 3.10 | [Generative density models](semester3/3.10_generative_density_models/) | outline |
 | 3.11 ◆ | [Generative models as posterior samplers](semester3/3.11_generative_models_as_posterior_samplers/) | outline |
