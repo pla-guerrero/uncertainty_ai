@@ -1,0 +1,33 @@
+- q: "Hoeffding–Sobol decomposition: statement and the two assumptions."
+  a: "\\(f=\\sum_u f_u(x_u)\\) with \\(\\int f_u\\,p_i\\,dx_i=0\\) for every \\(i\\in u\\); unique; terms orthogonal, so \\(V=\\sum_{u\\ne\\emptyset}V_u\\). Built from conditional means: \\(f_i=E[Y|x_i]-f_0\\) is the main effect, \\(f_{ij}\\) what the pair does beyond its two main effects. Needs independent inputs and finite variance."
+  tags: [sensitivity, anova]
+- q: "First-order index: two equivalent forms and the question it answers."
+  a: "\\(S_i=V_i/V=V[E[Y|X_i]]/V\\). The expected fraction of the variance removed by learning \\(X_i\\) exactly: which input to measure better (factor prioritisation)."
+  tags: [sensitivity, sobol]
+- q: "Total index: two equivalent forms and the question it answers."
+  a: "\\(T_i=\\sum_{u\\ni i}V_u/V=E[V[Y|X_{\\sim i}]]/V\\). The fraction left when all other inputs are known. Freezing \\(X_i\\) costs \\(2VT_i\\) in mean square, so only \\(T_i\\approx0\\) allows dropping an input (factor fixing)."
+  tags: [sensitivity, sobol]
+- q: "What do \\(\\sum S_i\\) and \\(\\sum T_i\\) tell you?"
+  a: "\\(\\sum S_i\\le1\\le\\sum T_i\\), with equality only for an additive model. \\(1-\\sum S_i\\) is the share of interactions in the variance; \\(T_i-S_i\\) the share of input i in them."
+  tags: [sensitivity, sobol]
+- q: "The two pick-freeze estimators and their cost."
+  a: "With independent samples A, B and A with column i from B: \\(E[f(B)(f(A_B^{(i)})-f(A))]=V_i\\) (Saltelli 2010) and \\(\\tfrac12E[(f(A)-f(A_B^{(i)}))^2]=VT_i\\) (Jansen). \\(N(k+2)\\) runs for all first-order and total indices."
+  tags: [sensitivity, estimators]
+- q: "Sobol indices of a linear model with independent inputs."
+  a: "\\(S_i=T_i=c_i^2u_i^2/\\sum_jc_j^2u_j^2\\): the shares of the GUM budget. The budget is the linear special case of the variance decomposition."
+  tags: [sensitivity, budget]
+- q: "Two ways an input can have zero sensitivity coefficient and still matter."
+  a: "An even response (\\(Y=a\\theta^2\\), input centred on the stationary point): \\(S=T>0\\), plus a bias \\(ah^2/3\\). A pure scaling factor (\\(Y=gZ(1+W)\\)): \\(S_W=0\\), \\(T_W=u_W^2/(1+u_W^2)\\)."
+  tags: [sensitivity, budget, case-study]
+- q: "Sobol indices from a polynomial chaos expansion."
+  a: "In an orthonormal basis \\(V=\\sum_{\\alpha\\ne0}a_\\alpha^2\\) and \\(V_u\\) is the sum over the \\(\\alpha\\) with support u. No sampling needed; but \\(\\binom{k+p}{p}\\) coefficients, and nothing above degree p is represented."
+  tags: [sensitivity, surrogates]
+- q: "Why can quasi-Monte Carlo beat \\(N^{-1/2}\\) in ten dimensions, and how is its error estimated?"
+  a: "The error depends on the effective dimension: if the variance sits in one- and two-input terms, the even low-dimensional projections of a Sobol' sequence are what counts. Error bars come from independent scrambles, not from a bootstrap over rows."
+  tags: [monte-carlo, qmc]
+- q: "Shapley effect: definition, and its value for independent inputs."
+  a: "Average over all orders of the gain \\(c(u\\cup i)-c(u)\\) in explained variance \\(c(u)=V[E[Y|X_u]]/V\\). Sums to one for any joint distribution. Independent inputs: \\(Sh_i=\\sum_{u\\ni i}S_u/|u|\\), between \\(S_i\\) and \\(T_i\\)."
+  tags: [sensitivity, shapley]
+- q: "INTEGRATIVE. You are asked which inputs of your fluorescence retrieval deserve effort. Lay out the analysis and the traps, from the budget of Week 1.1 to correlated inputs."
+  a: "State each input's distribution and whether it was measured or assumed; write the inputs as independent causes (common and differential calibration modes, not the two radiances: sampled independently they inflate the variance 18-fold, and as correlated inputs their indices do not sum). Propagate with scrambled Sobol' points; report mean error (biases from one-sided terms such as shade and filter angle) separately from variance. Compare the linearised budget with S and T: it misses even responses (angle) and scaling factors (reflectance). Rank for measurement by S, drop only on small T, report conditional on inputs with large T − S. Through an emulator if runs are costly, with 1 − Q² stated. Ranks of assumed inputs are assumed."
+  tags: [integrative, sensitivity, case-study]

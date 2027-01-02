@@ -1,0 +1,33 @@
+- q: "Variance of the mean of N errors with covariance matrix C."
+  a: "\\(V[\\bar e]=N^{-2}\\sum_i\\sum_j C_{ij}=\\mathbf 1^\\top C\\mathbf 1/N^2\\). All \\(N^2\\) terms count: N variances and N(N-1) covariances. Needs finite covariances only."
+  tags: [spatial, aggregation]
+- q: "Plot mean with independent, structured and common error components: the three terms and the floor."
+  a: "\\(V[\\bar e]=\\sigma_n^2/N+\\sigma_s^2\\bar\\rho+\\sigma_c^2\\), with \\(\\bar\\rho\\) the mean correlation over all ordered pairs. The common term is the floor: no plot size reduces it."
+  tags: [spatial, aggregation]
+- q: "Effective sample size under correlation, and its cap."
+  a: "\\(N_{eff}=N/(1+(N-1)\\bar r)\\). For equal correlation r it tends to 1/r: r = 0.01 means at most 100 independent values, whatever N."
+  tags: [spatial, effective-sample-size]
+- q: "What is the correlation area, and what does it give?"
+  a: "\\(A_c=\\sum_h\\rho(h)\\), about \\(2\\pi a^2\\) for \\(e^{-h/a}\\) in the plane. For a plot much larger than the range, \\(\\bar\\rho\\approx A_c/N\\): the plot holds about \\(N/A_c\\) independent values of the structured component."
+  tags: [spatial, effective-sample-size]
+- q: "Semivariogram: definition, relation to the covariance, and the three parameters."
+  a: "\\(\\gamma(h)=\\tfrac12E[(Z(s+h)-Z(s))^2]=C(0)-C(h)\\) under stationarity. Nugget: limit at small lags (noise). Sill: plateau. Range: the lag scale over which it rises."
+  tags: [spatial, variogram]
+- q: "Two things the variogram and the sample variance of one map cannot show."
+  a: "Any error common to the whole map (it cancels in every difference), and hence the variance of the map's own mean: \\(E[S^2]=C(0)-\\bar C\\). They also cannot tell error from real variation of the target."
+  tags: [spatial, variogram]
+- q: "Block kriging: posterior of the mean T of a field over a block, from noisy observations y."
+  a: "\\(T|y\\sim N(\\bar k^\\top K_y^{-1}y,\\ \\bar k_{BB}-\\bar k^\\top K_y^{-1}\\bar k)\\) with \\(\\bar k\\) the covariance of each observation with T. Equivalently the mean of ALL entries of the posterior covariance of the block's pixels, not of its diagonal."
+  tags: [gp, kriging]
+- q: "Leave-one-out for a Gaussian model in closed form, and what it measures on a map."
+  a: "With \\(P=K_y^{-1}\\): mean \\(y_i-[Py]_i/P_{ii}\\), variance \\(1/P_{ii}\\). It measures interpolation from the nearest neighbours, scored against readings that share the structured and common errors."
+  tags: [gp, validation]
+- q: "Inducing points: the bound, its two terms, the cost, and when it works."
+  a: "\\(\\log p(y)\\ge\\log N(y|0,Q_{ff}+\\Sigma)-\\tfrac12tr(\\Sigma^{-1}(K_{ff}-Q_{ff}))\\), \\(Q_{ff}=K_{fu}K_{uu}^{-1}K_{uf}\\). Evidence of a rank-M model minus a charge for the variance it cannot represent. Cost \\(NM^2\\). Works for fields that are smooth at the spacing of the inducing points."
+  tags: [gp, sparse]
+- q: "Which covariance has a tridiagonal precision matrix, and what does a zero in the precision mean?"
+  a: "The exponential covariance on a line, \\(\\sigma^2\\phi^{|i-j|}\\) (an AR(1) process). A zero means conditional independence given the rest. The Matérn–SPDE link generalises this: integer \\(\\alpha=\\nu+d/2\\) gives a Markov field with sparse precision."
+  tags: [gp, sparse, spde]
+- q: "INTEGRATIVE. You deliver a map of F with a per-pixel uncertainty layer. A user wants the mean of a 400-pixel plot with its uncertainty, and the difference between two plots. What must you give them, what can they get from the map itself, and what can nobody check within the flight?"
+  a: "Give the uncertainty by component with its correlation structure: independent (per pixel), structured (variance and range, or a variogram), common (from the calibration budget), plus a statement of whether the structure is error or canopy. From the map they can estimate nugget, partial sill and range of the residual variogram, but not the common term and not a structure longer than the map. The plot mean has \\(\\sigma_n^2/N+\\sigma_s^2\\bar\\rho+\\sigma_c^2\\); in the difference of two distant plots the common term cancels and the other two double. Cross-validation within the map validates interpolation only; the common term needs an independent reference or several independently calibrated flights."
+  tags: [integrative, spatial, aggregation]

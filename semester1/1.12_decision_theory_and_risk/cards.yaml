@@ -1,0 +1,33 @@
+- q: "Loss, risk, Bayes risk: what each is a function of."
+  a: "Loss \\(\\ell(\\theta,a)\\): state and action. Risk \\(R(\\theta,\\delta)=E_{y|\\theta}\\ell(\\theta,\\delta(y))\\): state and rule. Bayes risk \\(r(\\pi,\\delta)=\\int R\\,\\pi\\,d\\theta\\): rule only."
+  tags: [decision]
+- q: "How is the rule with the smallest Bayes risk found?"
+  a: "One data set at a time: \\(\\delta^*(y)=\\arg\\min_a E[\\ell(\\theta,a)|y]\\). Exchange the order of integration; the inner integral is the posterior expected loss."
+  tags: [decision, bayes]
+- q: "Bayes estimates under quadratic, absolute, pinball and windowed 0-1 loss."
+  a: "Mean (minimal loss = posterior variance), median, \\(\\tau\\) quantile, mode."
+  tags: [decision, estimators]
+- q: "Derive the minimiser of the expected pinball loss in two lines."
+  a: "\\(L(a)=\\tau\\int_a^\\infty(1-P)dt+(1-\\tau)\\int_{-\\infty}^aP\\,dt\\), so \\(L'(a)=P(a)-\\tau\\): convex, minimal where \\(P(a)=\\tau\\)."
+  tags: [decision, estimators, derivation]
+- q: "A user's underestimates cost k times their overestimates per unit. Which quantile do you report?"
+  a: "\\(\\tau/(1-\\tau)=k\\), so \\(\\tau=k/(1+k)\\). For a user who acts below a threshold and for whom a miss costs 3 false alarms: the 0.25 quantile."
+  tags: [decision, estimators]
+- q: "The two abstention rules."
+  a: "Estimate or abstain at cost c: report the mean iff the posterior variance is at most c. Classify or abstain: answer iff \\(\\min(p,1-p)\\le c\\); never abstain if \\(c\\ge 1/2\\). Both act on the stated posterior and inherit its miscalibration."
+  tags: [decision, abstention]
+- q: "When is a Bayes rule minimax, and what is minimax's weakness?"
+  a: "When its risk is constant: \\(\\sup R(\\delta)\\ge r(\\pi,\\delta)\\ge r(\\pi,\\delta_\\pi)=\\sup R(\\delta_\\pi)\\). It is then Bayes for a least favourable prior, which may be one nobody holds, and it depends on where the set of states is cut off."
+  tags: [decision, minimax]
+- q: "EVPI and EVSI: definitions and the chain of inequalities."
+  a: "EVPI \\(=\\min_aE\\ell-E\\min_a\\ell\\); EVSI replaces the inner minimum by \\(\\min_aE[\\ell|y]\\) averaged over y. \\(0\\le\\) EVSI \\(\\le\\) EVPI. Zero when no outcome changes the action."
+  tags: [decision, information]
+- q: "CVaR as a minimisation (Rockafellar–Uryasev), and the minimiser."
+  a: "\\(\\mathrm{CVaR}_\\alpha(X)=\\min_c\\{c+E[(X-c)_+]/(1-\\alpha)\\}\\), attained at \\(c=\\mathrm{VaR}_\\alpha\\). The objective is \\(E[X]\\) plus the expected pinball loss over \\(1-\\alpha\\)."
+  tags: [risk, cvar, derivation]
+- q: "CVaR of a normal loss; why CVaR and not VaR."
+  a: "\\(\\mu+\\sigma\\phi(z_\\alpha)/(1-\\alpha)\\): \\(\\mu+1.755\\sigma\\) at 0.9. CVaR is coherent (subadditive); VaR can rise when two independent risks are pooled, and says where the tail begins, not how bad it is."
+  tags: [risk, cvar]
+- q: "INTEGRATIVE. You hand a map of F with uncertainties to a user. List the decisions you took on their behalf, what each assumed, and what would make each of them wrong without any warning."
+  a: "The point estimate (a loss: mean for quadratic, a quantile for asymmetric costs; the mode of a truncated posterior answers almost nobody's loss). The empty pixels (a price for 'no value' and a calibrated posterior: an overconfident budget reports too much, and selecting on a noisy per-pixel standard error keeps the pixels whose uncertainty was underestimated). The exposure (a distribution for the brightness, a penalty for saturation and a risk level: expected loss accepts more saturated days than CVaR). The visits to the reference (a drift model and costs; a look is worth what it can change, and over a flight it is an investment judged by a policy, not line by line). All of them are silent about a wrong loss and a miscalibrated posterior; the checks are those of Week 1.11."
+  tags: [integrative, decision, risk]
