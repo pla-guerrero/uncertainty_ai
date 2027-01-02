@@ -1,0 +1,33 @@
+- q: "State the free-energy duality behind MPPI and its minimiser."
+  a: "\\(E_q[S]+\\lambda KL(q\\|p)\\ge-\\lambda\\log E_p[e^{-S/\\lambda}]\\), with equality at \\(q^*\\propto e^{-S/\\lambda}p\\). The gap is \\(\\lambda KL(q\\|q^*)\\)."
+  tags: [mppi, duality]
+- q: "MPPI weights for samples \\(V_k=\\hat U+\\varepsilon_k\\), and the origin of the cross term."
+  a: "\\(w_k\\propto\\exp(-[S(V_k)+\\lambda\\hat U^\\top\\Sigma^{-1}\\varepsilon_k]/\\lambda)\\). The cross term is the importance ratio \\(p/q_{\\hat U}\\); without it the control effort is not priced."
+  tags: [mppi, importance-sampling]
+- q: "Which control cost do \\(\\Sigma\\) and \\(\\lambda\\) impose in MPPI?"
+  a: "\\(\\lambda KL(q_U\\|p)=\\tfrac{\\lambda}{2}U^\\top\\Sigma^{-1}U\\)."
+  tags: [mppi]
+- q: "Two margin factors for \\(P(a^\\top x\\le b)\\ge1-\\delta\\), and their values at \\(\\delta=0.05\\)."
+  a: "Normal: \\(\\Phi^{-1}(1-\\delta)=1.645\\). Any shape with the same mean and variance: \\(\\sqrt{(1-\\delta)/\\delta}=4.36\\) (Cantelli, sharp). Both need the true mean and variance."
+  tags: [chance-constraints]
+- q: "Derive Cantelli's inequality in two lines."
+  a: "\\(P(Y\\ge t)\\le E(Y+s)^2/(t+s)^2=(\\sigma^2+s^2)/(t+s)^2\\); minimise at \\(s=\\sigma^2/t\\): \\(\\sigma^2/(\\sigma^2+t^2)\\)."
+  tags: [chance-constraints, inequalities]
+- q: "Barrier condition and the one-line proof of forward invariance."
+  a: "\\(\\dot h\\ge-\\gamma h\\) at all times. Then \\(d(e^{\\gamma t}h)/dt\\ge0\\), so \\(h(t)\\ge e^{-\\gamma t}h(0)\\ge0\\)."
+  tags: [cbf]
+- q: "Closed form of the safety filter with one constraint \\(a^\\top u\\ge c\\)."
+  a: "\\(u=u_0+\\max(0,c-a^\\top u_0)\\,a/\\|a\\|^2\\), from the KKT conditions. Valid without input limits and for \\(a\\ne0\\)."
+  tags: [cbf, optimisation]
+- q: "What does a persistent model error \\(\\epsilon\\) cost a second-order barrier filter, and what does sampling cost?"
+  a: "Penetration up to \\(\\epsilon/(k_1k_2)\\). Under sampling the condition holds only at the samples: for \\(\\dot x=u\\), \\(x\\to(1-\\gamma T)x\\), which leaves the safe set if \\(\\gamma T>1\\)."
+  tags: [cbf, robustness]
+- q: "Why is the whole flight the exchangeable unit of a conformal safety margin?"
+  a: "Steps of a flight share its wind and depend on each other; flights are exchangeable. Score \\(M_i=\\max_t s_{it}\\), margin \\(M_{(k)}\\), \\(k=\\lceil(n+1)(1-\\alpha)\\rceil\\). Sample size = number of flights."
+  tags: [conformal, exchangeability]
+- q: "Why does installing a conformal margin in the controller void its guarantee, and what restores one?"
+  a: "The margin changes commands, states and hence scores: the next flight has another distribution. Freeze the controller and certify it on new flights."
+  tags: [conformal, feedback]
+- q: "INTEGRATIVE. A team reports: residual learned on 40 flights, 5 % Gaussian tightening in a barrier filter, no collision in 300 simulated flights, 'hence 95 % safe'. List what each number supports and what is missing."
+  a: "5 % is nominal, per step, for the condition and not for collision, and needs a correct mean, variance and normal tails; per flight it may be exceeded almost always. 0 of 300 supports a collision rate below about 1 % (one-sided 95 %), for this frozen controller, in this simulator, on average over its wind. Missing: whether the residual data came from the same controller (confounding of position and wind), the empirical rates with intervals by flight, sampling and input limits, state-estimation error, faults, and any evidence from real flight."
+  tags: [integrative, safety, conformal, cbf]
