@@ -1,0 +1,33 @@
+- q: "KernelSHAP: the population solution of the constrained regression."
+  a: "\\(\\phi=\\frac{\\Delta}{k}\\mathbf 1+2hP\\,E[z\\,v(z)]\\) with \\(P=I-\\mathbf 1\\mathbf 1^\\top/k\\), \\(h=\\sum_{j=1}^{k-1}1/j\\). It is exactly the Shapley value."
+  tags: [shap, regression]
+- q: "Sampling covariance of KernelSHAP, and its conditions."
+  a: "\\(\\mathrm{Cov}(\\hat\\phi)\\approx\\frac{4h^2}{M}E[r(z)^2\\,Pzz^\\top P]\\), \\(r=v-z^\\top\\phi\\). Independent coalitions from the Shapley kernel, exact \\(v\\), fixed \\(k\\), large \\(M\\)."
+  tags: [shap, uncertainty]
+- q: "For which games does KernelSHAP have no sampling error?"
+  a: "Additive ones: the residual is zero, so any design of rank \\(k-1\\) is exact. With complementary pairs also games whose interactions involve at most two inputs."
+  tags: [shap, uncertainty]
+- q: "What does the usual error bar on a SHAP value leave out?"
+  a: "The background sample (an error \\(s_b/\\sqrt{n_b}\\) that no number of coalitions removes), the model posterior, the training data, and the choice of game, baseline and coordinates."
+  tags: [shap, uncertainty]
+- q: "Share of input i in the variance \\(J\\Sigma J^\\top\\), and its sign."
+  a: "\\(s_i=J_i(\\Sigma J^\\top)_i=\\mathrm{Cov}(J_iX_i,y)\\). The shares sum to the variance. Negative exactly when \\(J_i\\) and \\(\\mathrm{Cov}(X_i,y)\\) have opposite signs."
+  tags: [attribution, gum]
+- q: "What does a variance share predict operationally?"
+  a: "\\(s_i=\\frac12\\partial V/\\partial\\ln u_i\\) at fixed correlations. With a share of -1.98 V, lowering that uncertainty by a small fraction raises the variance by 3.97 times the fraction."
+  tags: [attribution, gum]
+- q: "Variance shares and Shapley effects: which games?"
+  a: "Shares: \\(v_{on}(S)=J_S\\Sigma_{SS}J_S^\\top\\), only S uncertain. Shapley effects: \\(v_{ex}(S)=V[E[y|X_S]]\\). Equal for independent inputs and linear output; the second is never negative."
+  tags: [attribution, sobol]
+- q: "One matrix, two readings: \\(K=\\mathrm{Cov}_w(\\phi)\\)."
+  a: "Diagonal: \\(u^2(\\phi_i)\\), the uncertainty of the explanation. Row sums: shares of the epistemic variance of \\(f(x)-E_bf\\), the explanation of the uncertainty."
+  tags: [attribution, epistemic]
+- q: "How can an attribution be less certain than the prediction?"
+  a: "Negatively correlated parameter errors, from correlated training inputs: the errors of the attributions cancel in the sum. Then \\(K_{ii}>\\mathbf 1^\\top K\\mathbf 1\\)."
+  tags: [attribution, epistemic]
+- q: "What does 'drives the uncertainty' mean for measurement, epistemic and aleatoric variance?"
+  a: "Measurement: whose error causes it (measure better). Epistemic: where the model is undetermined (training data there). Aleatoric: which input values make the case noisier than a reference (average, other conditions)."
+  tags: [attribution, decomposition]
+- q: "INTEGRATIVE. You show a map of the effect that dominates u(F) in each pixel. What must the caption say?"
+  a: "The support (noise falls with area, the calibration scale does not, so the label changes with block size); the coordinates (raw independent signals, not L_in and L_out, whose shares are large and cancel); where the noise variances come from, and how stable the label is; and the effects that leave no trace in the frames, such as a change of band depth after the reference pass, with the size at which they would dominate."
+  tags: [integrative, attribution, gum]

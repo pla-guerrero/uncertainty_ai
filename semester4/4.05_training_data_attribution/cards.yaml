@@ -1,0 +1,33 @@
+- q: "Influence of training example \\(i\\) on an M-estimator, with the three conditions."
+  a: "\\(\\partial\\hat\\theta/\\partial w_i=-H^{-1}g_i\\). Losses twice continuously differentiable near \\(\\hat\\theta\\); total gradient zero at \\(\\hat\\theta\\); \\(H\\) (Hessian of the total loss) invertible. Implicit-function theorem."
+  tags: [attribution, influence]
+- q: "First-order change of \\(\\varphi(\\hat\\theta)\\) when example \\(i\\) is removed, with its sign."
+  a: "\\(+\\nabla\\varphi^\\top H^{-1}g_i\\): the weight goes from 1 to 0, a step of \\(-1\\) along \\(-H^{-1}g_i\\)."
+  tags: [attribution, influence]
+- q: "What is the infinitesimal jackknife covariance, and what is it equal to?"
+  a: "\\(\\sum_iU_iU_i^\\top\\) with \\(U_i=-H^{-1}g_i\\) (centred if there is a penalty). Without a penalty it is the sandwich \\(\\hat A^{-1}\\hat B\\hat A^{-1}/n\\)."
+  tags: [influence, sandwich]
+- q: "Exact leave-one-out for ridge regression."
+  a: "\\(\\hat\\theta-\\hat\\theta_{-i}=K^{-1}x_ie_i/(1-h_i)\\), \\(K=X^\\top X+\\Lambda\\), \\(h_i=x_i^\\top K^{-1}x_i\\). Leave-one-out residual \\(e_i/(1-h_i)\\). The influence function lacks the factor \\(1/(1-h_i)\\)."
+  tags: [regression, leave-one-out]
+- q: "Three reasons for influence functions to fail."
+  a: "The step is not small (high leverage, groups); \\(H\\) is singular or indefinite, or retraining finds another minimum; the optimum was not reached, so the gradient is not zero."
+  tags: [attribution, influence]
+- q: "Recursion for the derivative of gradient descent with respect to an example weight, and its limit."
+  a: "\\(u_{t+1}=(I-\\eta H_t)u_t-\\eta g_{i,t}\\), \\(u_0=0\\). At convergence with \\(H\\succ0\\), \\(\\eta<2/\\lambda_{max}\\): \\(-H^{-1}g_i\\)."
+  tags: [attribution, metagradient]
+- q: "What is TracIn, and which factors does it drop?"
+  a: "\\(-\\eta\\sum_t\\nabla\\varphi(\\theta_t)^\\top g_{i,t}\\): the change of \\(\\varphi\\) in each step, credited to the examples in the step. It drops the products of \\((I-\\eta H_s)\\) by which later training undoes earlier steps, so it is not a counterfactual."
+  tags: [attribution, tracin]
+- q: "TRAK in one formula, and the output function that makes it a logistic regression."
+  a: "\\(\\phi(z)^\\top(\\Phi^\\top\\Phi)^{-1}\\phi_i(1-p_i)\\) with randomly projected gradients of the margin \\(f=\\log\\frac{p}{1-p}\\), the factors averaged over networks. \\(-\\log p=\\log(1+e^{-f})\\)."
+  tags: [attribution, trak]
+- q: "Linear datamodelling score: definition and ceiling."
+  a: "Spearman correlation, over random training subsets, of retrained output and sum of the scores in the subset; mean over test examples. Ceiling about \\(\\sqrt{\\rho_r}\\), with \\(\\rho_r\\) the share of the output variance due to the subset with \\(r\\) seeds averaged."
+  tags: [attribution, evaluation]
+- q: "Self-influence in ridge regression, and the two kinds of example it finds."
+  a: "\\(h_ie_i^2\\): leverage times squared residual. Wrong labels, and rare correct examples. If the model fits everything, \\(e_i\\to0\\): use \\(e_i/(1-h_i)\\) or out-of-fold predictions."
+  tags: [attribution, label-noise]
+- q: "INTEGRATIVE. A colleague shows the ten training tiles with the highest TRAK scores for one wrong prediction and wants to delete them. What do you ask, and what would you do?"
+  a: "How many networks were averaged, and do the ten survive another seed? What is the LDS here, against its ceiling, with the error over subsets? Are they near copies or one flight, so that the group is the unit? Scores are first order: retrain without the ten (several seeds) and compare with removing ten random tiles. Rare correct tiles also score high: inspect labels and correct them. An error common to all labels would not show up at all; that needs a second reference."
+  tags: [integrative, attribution, label-noise]
