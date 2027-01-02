@@ -14,6 +14,7 @@ pip install -r requirements.txt           # enough up to Week 1.12
 pip install -r requirements-semester1.txt # from Week 1.13 (numpyro, arviz)
 pip install -r requirements-semester2.txt # from Semester 2 (scikit-learn, torch, gpytorch, SALib, mapie, sbi)
 pip install -r requirements-semester4.txt # from Semester 4 (shap, interpret-core, captum, quantus)
+pip install -r requirements-block5.txt    # from Week 5.2 (gtsam; optional, the lab says what is skipped without it)
 make test                      # unit tests of the shared package
 export UQCOURSE_DATA=/path/to/your/data    # optional; see uqcourse/data/README.md
 jupyter lab week0_orientation/pipeline.ipynb

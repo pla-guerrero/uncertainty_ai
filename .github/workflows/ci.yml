@@ -16,7 +16,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install requirements (torch from the CPU wheel index)
-        run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt $(for f in requirements-semester*.txt; do echo "-r $f"; done)
+        run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt $(for f in requirements-semester*.txt requirements-block5.txt; do echo "-r $f"; done)
       - name: Unit tests of the shared package
         run: python -m pytest -q tests
       - name: Generated files are up to date

@@ -1,0 +1,33 @@
+- q: "What does one Gauss–Newton step compute, as a probability statement?"
+  a: "The mean of the exact Gaussian posterior of the increment under the linearised model; its covariance is \\(\\Lambda^{-1}\\) with \\(\\Lambda=J^\\top\\Sigma_z^{-1}J\\). At convergence this is the Laplace approximation with the Gauss–Newton matrix."
+  tags: [bundle-adjustment, laplace]
+- q: "When is block \\((i,j)\\) of the information matrix zero, and what does that not imply?"
+  a: "When no factor contains both unknowns (conditional independence given the rest). It does not imply zero covariance: the inverse is generally dense."
+  tags: [factor-graph]
+- q: "Marginal covariance of \\(a\\) from \\(\\Lambda=\\begin{pmatrix}U&W\\\\W^\\top&V\\end{pmatrix}\\)."
+  a: "\\(\\Sigma_a=(U-WV^{-1}W^\\top)^{-1}\\), by completing the square in the other variable and integrating it out."
+  tags: [bundle-adjustment, schur]
+- q: "Fixing a variable versus marginalising it, in terms of \\(\\Lambda\\) and \\(\\Sigma\\)."
+  a: "Fixing (conditioning): delete its rows and columns from \\(\\Lambda\\); covariance \\(U^{-1}\\), never larger than the marginal. Marginalising: delete them from \\(\\Sigma\\), or take the Schur complement of \\(\\Lambda\\)."
+  tags: [schur, conditioning]
+- q: "Covariance of the ground points in a bundle adjustment, and the meaning of its two terms."
+  a: "\\(\\Sigma_q=V^{-1}+V^{-1}W^\\top\\Sigma_aWV^{-1}\\): noise of the rays with cameras known, plus the camera uncertainty, which is shared between points."
+  tags: [bundle-adjustment]
+- q: "The seven gauge freedoms of a free block, and why they exist."
+  a: "Three shifts, three rotations, one scale of points and cameras together. Image coordinates are ratios of camera coordinates and do not change, so \\(\\Lambda G=0\\) and no covariance exists without a datum."
+  tags: [gauge]
+- q: "What does the choice of a minimal datum change, and what not?"
+  a: "It changes the reported covariance of coordinates, heights and lengths: \\(\\Sigma_B=P\\Sigma P^\\top\\), \\(P=I-G(B^\\top G)^{-1}B^\\top\\). It changes neither residuals nor the variance of quantities with \\(c^\\top G=0\\), such as ratios of distances."
+  tags: [gauge, datum]
+- q: "Height uncertainty of a point from n vertical images with known poses."
+  a: "\\(u(Z)=\\frac{\\sigma}{f}Z^2/\\sqrt{\\sum|B_i-\\bar B|^2}\\); for two images \\(\\sqrt2\\,\\sigma Z^2/(fB)\\). The spread of all projection centres counts, not the base between neighbours."
+  tags: [photogrammetry]
+- q: "Vertical images, one flying height, positions from GNSS, focal length estimated: what is undetermined?"
+  a: "The common factor of \\(f\\) and all depths below the cameras: 0.1 % of \\(f\\) is 30 mm at 30 m. Relief does not help; a ground point, tilted images or different heights do."
+  tags: [photogrammetry, gauge]
+- q: "All GNSS camera positions share an error of 50 mm. What do the residuals show?"
+  a: "Nothing: a common shift is a gauge direction. The block moves by 50 mm with the same \\(\\chi^2\\). Independent ground points reveal it; in the budget it is a shared systematic effect."
+  tags: [georeferencing, systematic]
+- q: "INTEGRATIVE. Software reports 0.3 pixel residual and 8 mm height uncertainty for your block. What do you ask before using the height model for a plot mean and for registering two bands?"
+  a: "Which datum; whether cameras were marginalised or fixed; whether focal length and distortion were estimated and with what control; whether common GNSS or base-station errors are included; what independent check points say. For a plot mean the error is shared and does not average out (floor). For registration only the height relative to the cameras counts, and the relief between tie points is not in the covariance."
+  tags: [integrative, bundle-adjustment, correlation]

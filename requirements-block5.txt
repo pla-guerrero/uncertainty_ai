@@ -1,0 +1,2 @@
+# Block 5 (robotics), on top of requirements-semester2.txt
+gtsam>=4.3

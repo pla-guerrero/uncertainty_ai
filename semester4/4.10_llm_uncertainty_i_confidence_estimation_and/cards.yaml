@@ -1,0 +1,33 @@
+- q: "Semantic entropy as a pushforward: definition and the identity that bounds it."
+  a: "\\(C=\\kappa(S)\\), \\(P_c=\\sum_{\\kappa(s)=c}p(s)\\). \\(H(C)=H(S)-H(S|C)\\le H(S)\\): the difference is the entropy of the phrasing given the meaning."
+  tags: [llm, entropy]
+- q: "When does semantic entropy equal the sequence entropy?"
+  a: "If and only if \\(\\kappa\\) is one-to-one on the strings of positive probability: each meaning has a single phrasing."
+  tags: [llm, entropy]
+- q: "Exact expression for the bias of the plug-in entropy of \\(M\\) independent samples."
+  a: "\\(E\\hat H-H=-E\\,KL(\\hat p\\|P)\\le 0\\), because \\(E\\hat p=P\\)."
+  tags: [entropy, estimation]
+- q: "Leading bias of the plug-in entropy, its condition, and the rigorous bound."
+  a: "\\(-(K-1)/2M\\), valid when every \\(MP_c\\gg1\\). For any \\(M\\): bias \\(\\ge-\\log(1+(K-1)/M)\\)."
+  tags: [entropy, estimation]
+- q: "Why can semantic entropies from different numbers of samples not be compared?"
+  a: "The plug-in estimate is biased low by an amount that depends on \\(M\\) and cannot exceed \\(\\log M\\) (2.30 for ten samples)."
+  tags: [llm, entropy]
+- q: "Why is the Monte Carlo sequence entropy unbiased and the semantic entropy not?"
+  a: "The model returns \\(p(s_m)\\) for each sampled string, so \\(-\\frac1M\\sum\\log p(s_m)\\) averages the exact quantity. \\(P_c\\) sums over strings that were not sampled and has to be estimated inside a logarithm."
+  tags: [llm, estimation]
+- q: "Which errors can semantic entropy not detect, and under which assumption is the AUROC exactly 1/2 in expectation?"
+  a: "Consistent, confident errors (misconceptions of the corpus). If, given the model and everything the score uses, the labels 'false' are exchangeable among well-documented facts, every score has expected AUROC 1/2."
+  tags: [llm, limits]
+- q: "A judge mislabels answers independently of the score. Effect on AUROC?"
+  a: "\\(A'-\\frac12=(1-\\alpha-\\beta)(A-\\frac12)\\), with \\(\\alpha,\\beta\\) the contamination of the two groups. All scores shrink alike; the ranking stays."
+  tags: [evaluation, llm]
+- q: "Why can answer length beat every uncertainty score under ROUGE with a short reference?"
+  a: "The metric rejects long answers, right or wrong, so 'wrong' largely means 'long'. With \\(a=P(\\)right\\()\\), \\(q=P(\\)short\\()\\): AUROC \\(=\\frac12+(1-q)/2(1-aq)\\), against 1/2 for real errors."
+  tags: [evaluation, llm]
+- q: "What does a verbalised confidence ('certain') measure, by construction?"
+  a: "What an author of similar text would write next. Next-token training does not tie it to the model's error rate; it becomes a probability only after a check against outcomes."
+  tags: [llm, calibration]
+- q: "INTEGRATIVE. A paper reports that a new confidence score detects hallucinations with AUROC 0.85 against 0.78 for semantic entropy. List what you check before you believe the ranking."
+  a: "How correctness was judged, and the result under a second metric that follows the meaning; a length baseline in the same table; a paired bootstrap interval for the difference; number of samples and sampling temperature for the entropy; the share of ambiguous questions and of consistent errors in the benchmark, since spread-based scores cannot see the latter; whether a supervised score was tested on shifted questions; calibration separately from ranking; the spread over models or training seeds."
+  tags: [integrative, llm, evaluation]

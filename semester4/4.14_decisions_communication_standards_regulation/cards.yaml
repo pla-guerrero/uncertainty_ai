@@ -1,0 +1,33 @@
+- q: "Two actions (irrigate, leave) with excess costs \\(c_{FP}\\), \\(c_{FN}\\): at which probability of stress does the action change?"
+  a: "\\(t=c_{FP}/(c_{FP}+c_{FN})\\); irrigate above it. It is 1/2 only for equal costs."
+  tags: [decision]
+- q: "Deferral interval with a perfect second decision at price \\(c_D\\), and when it exists."
+  a: "\\(c_D/c_{FN}\\le\\eta\\le 1-c_D/c_{FP}\\); exists iff \\(c_D\\le c_{FN}c_{FP}/(c_{FN}+c_{FP})\\), the cost at the tie \\(\\eta=t\\)."
+  tags: [decision, abstention]
+- q: "What does a second decision with false-alarm rate \\(\\alpha\\) and miss rate \\(\\beta\\) do to the deferral interval?"
+  a: "Both ends move inwards: \\(\\eta_1=(c_D+\\alpha c_{FP})/((1-\\beta)c_{FN}+\\alpha c_{FP})\\), \\(1-\\eta_2=(c_D+\\beta c_{FN})/((1-\\alpha)c_{FP}+\\beta c_{FN})\\)."
+  tags: [decision, abstention]
+- q: "Regression, squared error times k, deferral at \\(c_D\\) buys a second measurement with noise s: when is the value reported at once?"
+  a: "If the drop in variance \\(\\sigma^4/(\\sigma^2+s^2)\\le c_D/k\\). For s = 0 this is \\(\\sigma^2\\le c_D/k\\)."
+  tags: [decision, abstention]
+- q: "Upper bound on the expected regret of acting on a miscalibrated probability p."
+  a: "\\((c_{FN}+c_{FP})\\,E|p-\\eta|\\) with \\(\\eta=P(S=1|p)\\). Zero wherever p and \\(\\eta\\) lead to the same action."
+  tags: [decision, calibration]
+- q: "Average regret over cost ratios t uniform on (0, 1), two actions, costs t and 1 - t."
+  a: "\\(\\tfrac12(p-\\eta)^2\\): half the calibration term of the Brier score."
+  tags: [calibration, scoring]
+- q: "Value of a measurement for a linear loss and a normal posterior."
+  a: "\\(b\\tilde\\sigma[\\phi(u)-u\\Phi(-u)]\\), \\(u=|m-F_0|/\\tilde\\sigma\\), with \\(\\tilde\\sigma^2\\) the drop in variance."
+  tags: [decision, voi]
+- q: "A repeat flight redraws variance \\(\\sigma_r^2\\) and repeats \\(\\sigma_c^2\\). Drop in variance (flat prior)?"
+  a: "\\(\\sigma_r^2/2\\), and at most \\(\\sigma_r^2\\) for any number of repeats. Treating all errors as new gives \\((\\sigma_r^2+\\sigma_c^2)/2\\), too much."
+  tags: [voi, correlation]
+- q: "EU AI Act, Articles 13 and 15: whom do they bind, and from when (as read on 2 January 2027)?"
+  a: "High-risk AI systems. After Regulation (EU) 2026/1744: 2 December 2027 (Annex III), 2 August 2028 (Article 6(1), Annex I). Check for later changes. Neither text uses the word uncertainty."
+  tags: [law]
+- q: "What did the studies on trust find about numeric ranges and verbal hedges?"
+  a: "van der Bles et al. (2020): numeric ranges lowered trust in a number little or not at all; verbal statements of uncertainty lowered it clearly. News topics, mostly UK samples."
+  tags: [communication]
+- q: "INTEGRATIVE. You deliver a fluorescence map to somebody who will decide per plot, average over the field, and consider a second flight. What must the delivery contain for each of the three, and what happens if it contains only a total uncertainty per plot?"
+  a: "Per plot: estimate and calibrated uncertainty (or the probability of crossing his threshold); his own costs turn it into irrigate, leave or look. Field mean: the correlation of each effect over plots, since shared effects do not average. Second flight: which effects it redraws, since only these can change the decision. With the total alone the first decision is still right; the uncertainty of the mean comes out far too small, and the second flight looks far more valuable than it is."
+  tags: [integrative, decision, correlation, communication]

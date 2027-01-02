@@ -1,0 +1,33 @@
+- q: "Which choices must be stated before a pose covariance means anything? Give the course's choices."
+  a: "Direction of the pose (body to world), side of the error (right: \\(T=\\bar T\\,\\mathrm{Exp}(\\xi)\\)), order of the twist (translation first, \\((\\rho,\\theta)\\)), and axes. GTSAM: right error, rotation first. Barfoot: left error."
+  tags: [lie-groups, conventions]
+- q: "Adjoint of SE(3): defining identity and matrix for \\((\\rho,\\theta)\\)."
+  a: "\\(T\\,\\mathrm{Exp}(\\xi)\\,T^{-1}=\\mathrm{Exp}(\\mathrm{Ad}_T\\xi)\\), exact. \\(\\mathrm{Ad}_T\\) has diagonal blocks \\(R, R\\), upper right block \\([p]_\\times R\\) (the lever arm), lower left 0."
+  tags: [lie-groups]
+- q: "First-order covariance of \\(T_1T_2\\) with independent right errors."
+  a: "\\(\\Sigma=A\\Sigma_1A^\\top+\\Sigma_2\\), \\(A=\\mathrm{Ad}_{\\bar T_2^{-1}}\\). The only approximation is dropping the brackets of the BCH series."
+  tags: [lie-groups, propagation]
+- q: "What do second-order terms do to the covariance of two compounded independent poses?"
+  a: "\\(\\tfrac12[A\\xi_1,\\xi_2]\\) has mean zero and is uncorrelated with the first-order error, so the covariance changes only at fourth order. It matters first along the lever arm, where the first-order variance is smallest."
+  tags: [lie-groups, propagation]
+- q: "Gaussian conditioning, and the one-line reason."
+  a: "\\(x|z\\sim N(m+K(z-\\bar z),P-KSK^\\top)\\), \\(K=CS^{-1}\\). The residual \\(x-m-K(z-\\bar z)\\) is uncorrelated with z, hence independent under joint normality."
+  tags: [kalman, gaussian]
+- q: "What does an error-state filter keep, and what happens after an update?"
+  a: "A nominal state on the manifold and a normal distribution for the small error in the tangent space. After an update the error's mean is injected into the nominal state and the covariance is transformed by the reset Jacobian \\(J_r\\)."
+  tags: [kalman, lie-groups]
+- q: "NEES: definition, distribution, condition, and how to average it."
+  a: "\\(e^\\top P^{-1}e\\sim\\chi^2_n\\) if \\(e\\sim N(0,P)\\) with the stated P. Average over independent runs (\\(M\\,\\overline{\\mathrm{NEES}}\\sim\\chi^2_{nM}\\)), not along one run: errors are correlated in time."
+  tags: [consistency]
+- q: "What can NIS not see?"
+  a: "Errors the state can follow or that never reach the innovations: slow GNSS errors, a constant offset, an unmodelled mounting angle. NIS can then be below nominal while the estimate is overconfident."
+  tags: [consistency, misspecification]
+- q: "Ground error of a centre pixel from a pose error, and the limit set by the accelerometer."
+  a: "\\(\\delta X=\\delta p_h+h(-\\theta_y,\\theta_x)\\). Unaccelerated, tilt and bias are inseparable: \\(u(\\theta)\\approx u(b_a)/g\\); 0.05 m/s² is 0.29°, 0.15 m per axis from 30 m."
+  tags: [georeferencing, observability]
+- q: "Why does a particle filter lose a mode that the data never excluded?"
+  a: "Each mode's weight performs a random walk through the resampling steps and zero is absorbing. More particles slow the walk. The effective sample size at one moment does not reveal it."
+  tags: [particle-filter]
+- q: "INTEGRATIVE. Your flight software reports a pose covariance per frame and its innovations look fine. What do you need before you use it as the georeferencing uncertainty of a fluorescence map?"
+  a: "The conventions (side, order, frame); the cross-covariance between frames, since bias and slow GNSS errors are shared and do not average; the camera mounting angles, which the filter never sees; a check against independent ground targets (NEES or coverage), because NIS is blind to errors the state absorbs. Then propagate to the ground with the height as lever arm. The common displacement shifts the map of F by its own gradient; a displacement between the two bands is amplified and has its own, far stricter tolerance."
+  tags: [integrative, georeferencing, consistency]
