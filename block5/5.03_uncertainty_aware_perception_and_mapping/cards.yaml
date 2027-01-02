@@ -1,0 +1,33 @@
+- q: "Log-odds occupancy update, both forms."
+  a: "\\(\\ell_t=\\ell_{t-1}+\\ln\\frac{p(z_t|m=1)}{p(z_t|m=0)}=\\ell_{t-1}+\\mathrm{logit}\\,p(m|z_t)-\\ell_0\\). In the inverse form the prior is subtracted once per reading."
+  tags: [mapping, bayes]
+- q: "Which independence does the per-cell log-odds recursion need, and which does it not need?"
+  a: "Needs: readings independent given the state of this one cell (static world, known poses). Does not need independence between cells; that is needed to treat the marginals as a distribution over maps."
+  tags: [mapping, independence]
+- q: "Why does the occupancy update use odds?"
+  a: "In the ratio of the two posteriors the normaliser \\(p(z_t|z_{1:t-1})\\), a sum over all maps, cancels."
+  tags: [mapping]
+- q: "A range sensor has independent noise. Why is the grid update still not exact?"
+  a: "Its readings are independent given the whole map, not given one cell: the other cells in the beam are a hidden common cause."
+  tags: [mapping, independence]
+- q: "Six readings agree, pairwise correlation 0.64 (p1 = 0.7, p0 = 0.3, prior 0.5). Probability, against the naive one?"
+  a: "0.80 against 0.994. The six readings are worth about 1.6."
+  tags: [mapping, correlation]
+- q: "Fisher information of scene parameters from rendered images, and variance of a new rendered value."
+  a: "\\(\\mathcal I=J^\\top J/\\sigma^2\\); \\(J_*(\\Lambda_0+\\mathcal I)^{-1}J_*^\\top\\), plus \\(\\sigma^2\\) for a noisy pixel. Linearised, one mode, right renderer."
+  tags: [fisher, rendering]
+- q: "Diagonal approximation of the precision H: how wrong can the variance of a prediction be?"
+  a: "The ratio diagonal/full lies between the smallest and largest eigenvalue of \\(D^{-1/2}HD^{-1/2}\\), which enclose 1. Single parameters are never overstated; the sum over training pixels is never understated."
+  tags: [fisher, laplace]
+- q: "Why can the information of a view be computed before the image is taken?"
+  a: "\\(J_*\\) depends on the pose and the current scene, not on the pixel values of the new image."
+  tags: [fisher, design]
+- q: "Define the sparsification curve and AUSE."
+  a: "Error of the cases that remain after removing the fraction with the largest predicted uncertainty, divided by the error of all. AUSE is the mean of this curve minus the oracle curve, which removes by the true error."
+  tags: [evaluation]
+- q: "What does AUSE not test?"
+  a: "Calibration: it is unchanged by any strictly increasing map of the uncertainties. A calibrated forecaster with constant width and normal errors has AUSE 0.57."
+  tags: [evaluation, calibration]
+- q: "INTEGRATIVE. A splatting model of a canopy reports depth with a Fisher standard deviation and AUSE 0.07. What must be added before the depth enters an uncertainty budget?"
+  a: "Coverage or spread against skill on held-out views with a reference, per scene as the independent unit (Weeks 2.8, 4.13); the effect of the diagonal approximation; model misfit, which the Fisher width does not contain (Week 2.6); and the error shared by all pixels, such as the stereo baseline (Weeks 1.6, 3.9)."
+  tags: [evaluation, fisher, integrative]

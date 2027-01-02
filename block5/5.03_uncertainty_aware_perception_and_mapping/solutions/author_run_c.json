@@ -1,0 +1,77 @@
+{
+ "note": "Author's run of Part C with NS = 60, SEED_C = 7000 and both generators seeded with 7000; otherwise the code of the lab.",
+ "colour": {
+  "mean5": {
+   "random": 0.17474643478498172,
+   "farthest": 0.1620242144740026,
+   "diagonal": 0.16312865672477644,
+   "full": 0.16392880429860368
+  },
+  "diff": {
+   "farthest-random": [
+    -0.012722220310979089,
+    0.0030741711167973714
+   ],
+   "diagonal-random": [
+    -0.01161777806020523,
+    0.0035267294244414192
+   ],
+   "full-random": [
+    -0.010817630486377981,
+    0.003351997411701183
+   ],
+   "diagonal-farthest": [
+    0.0011044422507738587,
+    0.0037268749849124977
+   ],
+   "full-farthest": [
+    0.0019045898246011098,
+    0.003182116385000415
+   ]
+  },
+  "wins": {
+   "farthest-random": 41,
+   "diagonal-random": 40,
+   "full-random": 41,
+   "diagonal-farthest": 32,
+   "full-farthest": 30
+  }
+ },
+ "depth": {
+  "mean5": {
+   "random": 0.5831790851494821,
+   "farthest": 0.5683076580806239,
+   "diagonal": 0.5654883294888582,
+   "full": 0.5636043751890673
+  },
+  "diff": {
+   "farthest-random": [
+    -0.014871427068858288,
+    0.01177148359737424
+   ],
+   "diagonal-random": [
+    -0.0176907556606238,
+    0.022688140670633593
+   ],
+   "full-random": [
+    -0.019574709960414948,
+    0.016051905099143834
+   ],
+   "diagonal-farthest": [
+    -0.0028193285917655166,
+    0.025230433761526727
+   ],
+   "full-farthest": [
+    -0.004703282891556664,
+    0.013748246932047426
+   ]
+  },
+  "wins": {
+   "farthest-random": 35,
+   "diagonal-random": 39,
+   "full-random": 34,
+   "diagonal-farthest": 37,
+   "full-farthest": 36
+  }
+ }
+}
