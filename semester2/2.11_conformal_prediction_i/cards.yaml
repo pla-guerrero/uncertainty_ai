@@ -1,0 +1,33 @@
+- q: "Define exchangeability. How does it differ from independence, and what breaks it?"
+  a: "The joint distribution of \\(Z_1,\\dots,Z_m\\) is the same in every order. IID implies it; it does not imply independence (a common random factor, sampling without replacement). Asymmetry between positions breaks it: drift, a test point from another flight, a model fitted on some of the points."
+  tags: [conformal, exchangeability]
+- q: "The quantile lemma."
+  a: "If \\(S_1,\\dots,S_{n+1}\\) are exchangeable and \\(S_{(k)}\\) is the k-th smallest of the first n, then \\(P(S_{n+1}\\le S_{(k)})\\ge k/(n+1)\\), with equality if ties have probability zero. Proof: compare with the k-th smallest of all n+1, which is symmetric; each score is at or below it with the same probability, and at least k are."
+  tags: [conformal, lemma]
+- q: "Split conformal prediction: the recipe and its guarantee."
+  a: "Fix a score s on training data. On n calibration points take \\(\\hat q\\) = the k-th smallest score, \\(k=\\lceil(n+1)(1-\\alpha)\\rceil\\) (infinite if k > n). \\(C(x)=\\{y: s(x,y)\\le\\hat q\\}\\). Then \\(1-\\alpha\\le P(Y\\in C(X)) < 1-\\alpha+1/(n+1)\\); the upper bound needs distinct scores."
+  tags: [conformal, split]
+- q: "Why n + 1 and not n in the conformal rank, and how many calibration points are needed at least?"
+  a: "The test score is one of n + 1 exchangeable scores, and its rank among them is uniform. The empirical (1 - alpha) quantile of n scores under-covers by about 1/(n+1). A finite set needs \\(n+1\\ge 1/\\alpha\\): 9 points for 90 %, 19 for 95 %, 99 for 99 %."
+  tags: [conformal, split]
+- q: "Over what is the conformal coverage probability taken, and what is it not conditional on?"
+  a: "Over the calibration set and the test point jointly. Not conditional on x (some groups may get 99.99 %, others 80 %), not conditional on the calibration set, not valid after a shift or for selected test points."
+  tags: [conformal, coverage]
+- q: "Distribution of the coverage of one calibration set."
+  a: "With independent continuous scores: \\(G(\\hat q)\\sim\\mathrm{Beta}(k, n+1-k)\\), mean \\(k/(n+1)\\), sd \\(\\approx\\sqrt{\\alpha(1-\\alpha)/(n+2)}\\): 0.030 for n = 100 and 0.0095 for n = 1000 at 90 %. It is the k-th order statistic of n uniforms."
+  tags: [conformal, beta]
+- q: "How do you validate a conformal procedure on m test points after calibrating on n?"
+  a: "The covered count is beta-binomial; the observed coverage has variance about \\(\\alpha(1-\\alpha)(1/m+1/(n+2))\\). An exact binomial interval tests the coverage of this calibration, not the procedure, and rejects 0.90 far more often than its level."
+  tags: [conformal, beta, validation]
+- q: "Why must the score function be fixed before the calibration data are used?"
+  a: "If the model was fitted on the calibration points, their residuals are systematically smaller than a fresh one; the scores are no longer exchangeable with the test score and the interval under-covers, the more the more flexible the model. Full conformal instead refits with the candidate point included, symmetrically."
+  tags: [conformal, split, full]
+- q: "Conformalised quantile regression: score, set, and the meaning of a negative correction."
+  a: "\\(s=\\max\\{\\hat q_{lo}(x)-y,\\ y-\\hat q_{hi}(x)\\}\\); set \\([\\hat q_{lo}(x)-\\hat q,\\ \\hat q_{hi}(x)+\\hat q]\\). \\(\\hat q<0\\): the raw band was too wide and is trimmed. The correction is constant in x; the adaptivity is the quantile regressors'. Quantiles are fitted with the pinball loss \\(\\max\\{\\tau u,(\\tau-1)u\\}\\)."
+  tags: [conformal, cqr]
+- q: "LAC and APS prediction sets: scores and behaviour."
+  a: "LAC: \\(1-\\hat\\pi_y\\); small sets (the smallest on average if the probabilities are true), misses concentrated on ambiguous inputs. APS: probability mass of the labels ranked before y plus U times its own; uniform given x if the probabilities are true, so coverage is even across difficulty; larger sets, and empty sets on easy inputs."
+  tags: [conformal, classification]
+- q: "INTEGRATIVE. You have an uncertainty budget u(x) for a retrieval and a set of pixels with reference values. How does conformal prediction use both, what does the result tell you about the budget, and what must you not conclude?"
+  a: "Use the score |y - prediction| / u(x): the interval is prediction ± q̂ u(x), an expanded uncertainty whose coverage factor comes from data, with marginal coverage at least 1 - alpha if calibration and future pixels are exchangeable. q̂ near the Gaussian factor supports the budget; a larger value says it is short on average, not which term is missing (Weeks 1.1, 1.5, 1.7 supply candidates). Do not conclude coverage for each brightness or crop (check it in strata, rank methods with the interval score of Week 1.11), coverage for another flight, coverage of the truth when the references carry errors, or that one calibration has exactly the nominal coverage: it is one draw from a Beta distribution (test with the beta-binomial, not the binomial of Week 1.2)."
+  tags: [integrative, conformal, budget]

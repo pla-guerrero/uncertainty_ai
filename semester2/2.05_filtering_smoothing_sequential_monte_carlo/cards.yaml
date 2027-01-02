@@ -1,0 +1,33 @@
+- q: "The two recursions of Bayesian filtering, and the assumptions behind them."
+  a: "Predict: \\(p(x_k|y_{1:k-1})=\\int p(x_k|x_{k-1})p(x_{k-1}|y_{1:k-1})dx_{k-1}\\). Update: \\(p(x_k|y_{1:k})\\propto p(y_k|x_k)p(x_k|y_{1:k-1})\\). Needs a Markov state and observations that depend on the current state only."
+  tags: [filtering]
+- q: "Kalman filter: prediction and update in gain form."
+  a: "\\(m^-=Fm\\), \\(P^-=FPF^\\top+Q\\); \\(v=y-Hm^-\\), \\(S=HP^-H^\\top+R\\), \\(K=P^-H^\\top S^{-1}\\), \\(m=m^-+Kv\\), \\(P=(I-KH)P^-\\)."
+  tags: [filtering, kalman]
+- q: "In what sense is the Kalman update a regression?"
+  a: "It is the Week 1.9 posterior with prior \\(N(m^-,P^-)\\), design matrix \\(H\\), noise \\(R\\): \\(P^{-1}=(P^-)^{-1}+H^\\top R^{-1}H\\). The gain form is the same thing after the matrix inversion lemma. With \\(F=I\\), \\(Q=0\\) the filter is recursive least squares."
+  tags: [kalman, regression]
+- q: "What is the innovation, and what are its two uses?"
+  a: "\\(v_k=y_k-Hm_k^-\\sim N(0,S_k)\\). (1) Likelihood: \\(\\log p(y_{1:K})=\\sum_k\\log N(v_k;0,S_k)\\), used to estimate \\(Q\\). (2) Check without truth: \\(v^\\top S^{-1}v\\) has mean \\(\\dim y\\) if the stated uncertainty is right."
+  tags: [kalman, diagnostics]
+- q: "What does the process noise Q do, and what happens at Q = 0 and at very large Q?"
+  a: "It sets the filter's memory. Q = 0: gain falls to zero, the filter becomes certain of its model and stops listening (overconfident). Q large: gain near 1, the filter holds the last observation (safe, wasteful)."
+  tags: [kalman, misspecification]
+- q: "Steady state of a random walk (variance q per step) seen with noise r."
+  a: "\\(P^-_\\infty=\\tfrac12(q+\\sqrt{q^2+4qr})\\), \\(K=P^-_\\infty/(P^-_\\infty+r)\\): an exponentially weighted mean whose constant is fixed by \\(q/r\\)."
+  tags: [kalman]
+- q: "RTS smoother: the backward recursion and what it uses."
+  a: "\\(G_k=P_kF^\\top(P^-_{k+1})^{-1}\\), \\(m^s_k=m_k+G_k(m^s_{k+1}-m^-_{k+1})\\), \\(P^s_k=P_k+G_k(P^s_{k+1}-P^-_{k+1})G_k^\\top\\). Only the stored filter output; equals the filter at the last step."
+  tags: [smoothing]
+- q: "Variance of a random walk pinned exactly at times 0 and T."
+  a: "\\(q_c\\,t(T-t)/T\\) (Brownian bridge): forward and backward predictions are independent and their precisions add. At mid-interval \\(q_cT/4\\), half the filtered variance."
+  tags: [smoothing]
+- q: "Extended, unscented and ensemble Kalman filters in one line each."
+  a: "Extended: Kalman on the tangent of f and h at the mean; fails when curvature times spread exceeds the noise. Unscented: 2n+1 sigma points on the covariance's axes; blind to mixed terms of uncorrelated components. Ensemble: N samples through the full model, gain from the sample covariance; linear update, no weights."
+  tags: [nonlinear]
+- q: "Effective sample size of a particle filter after one Gaussian look, and what it implies."
+  a: "\\(N_{eff}/N=s\\sqrt{2P+s^2}/(P+s^2)\\approx\\sqrt2\\,s/\\sqrt P\\) at best. Precise observations starve the bootstrap filter; without resampling the fractions compound and one particle keeps all the weight."
+  tags: [particles]
+- q: "INTEGRATIVE. A flight sees the reference every five minutes. You must state the band depth and its uncertainty for every frame. Which estimate do you use when, which number in the model do you trust least, and what do you check on the data?"
+  a: "After the flight: the smoother (0.05 % here); in real time: the filter, whose sd is a sawtooth (0.05 % to 0.21 %, above the 0.147 % requirement before each look). Both curves can be computed before the flight, since the covariance does not depend on the data. The least trusted number is the process noise: one flight barely determines it; pool flights or take more looks, and run with an upper limit. Check the normalised innovations (mean 1, no run of one sign), predict looks that were held out, and watch for spoiled looks, which a Gaussian filter believes in full. The depth error is common to all pixels of a frame and does not average down."
+  tags: [integrative, filtering, smoothing]

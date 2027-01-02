@@ -3,3 +3,7 @@ scikit-learn>=1.4
 SALib>=1.5
 torch>=2.2
 gpytorch>=1.11
+mapie>=1.0
+sbi>=0.23
+# Optional (Week 2.5 library part; the lab and its checkpoints skip the calls without it):
+# dynamax>=1.0

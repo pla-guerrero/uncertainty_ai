@@ -1,0 +1,33 @@
+- q: "Limit of least squares when the inputs carry classical error with covariance \\(\\Sigma_\\delta\\)."
+  a: "\\(\\hat\\beta\\to\\Lambda\\beta\\), \\(\\Lambda=(\\Sigma_\\xi+\\Sigma_\\delta)^{-1}\\Sigma_\\xi\\). One input: \\(\\lambda=\\sigma_\\xi^2/(\\sigma_\\xi^2+\\sigma_\\delta^2)\\). The bias does not shrink with n."
+  tags: [errors-in-variables, attenuation]
+- q: "Why does noise in the inputs bias a regression while noise in the labels does not?"
+  a: "Input noise enters \\(\\mathrm{Cov}(x)\\) but not \\(\\mathrm{Cov}(x,y)\\); label noise enters neither. The slope is the ratio of the two."
+  tags: [errors-in-variables, attenuation]
+- q: "Classical against Berkson error."
+  a: "Classical: \\(x=\\xi+\\delta\\), error independent of the truth (an instrument): attenuation. Berkson: \\(\\xi=x+\\delta\\), error independent of the nominal value (a set-point): no attenuation."
+  tags: [errors-in-variables]
+- q: "Moment correction for attenuation, and what it needs."
+  a: "\\((S_{xx}-\\Sigma_\\delta)^{-1}s_{xy}\\to\\beta\\). It needs \\(\\Sigma_\\delta\\) from outside the regression data: the measurement budget. Second moments alone do not identify the relation."
+  tags: [errors-in-variables, budget]
+- q: "Tweedie's formula, and what it says about a flexible model trained on noisy inputs."
+  a: "\\(E[\\xi|x]=x+\\Sigma_\\delta\\nabla\\log p(x)\\), \\(\\mathrm{Cov}(\\xi|x)=(\\partial m/\\partial x)\\Sigma_\\delta\\) for Gaussian noise. The model learns the conditional mean; its slope is the local ratio of posterior to noise variance. A constant factor is the Gaussian special case."
+  tags: [tweedie, attenuation]
+- q: "Three variances for a model trained on inputs with noise \\(\\sigma^2\\) and attenuation \\(\\lambda\\)."
+  a: "Structural estimate: \\(\\sigma^2\\). Learned predictor's error (posterior variance): \\(\\lambda\\sigma^2=J\\Sigma_\\delta\\beta\\). Spread of its output under the noise: \\(\\lambda^2\\sigma^2=J\\Sigma_\\delta J^\\top\\). Propagating the training noise gives the last, too small by \\(\\sqrt\\lambda\\)."
+  tags: [tweedie, propagation]
+- q: "Jacobian of a feed-forward network, and first-order propagation of an input covariance."
+  a: "\\(J=W_LD_{L-1}W_{L-1}\\cdots D_1W_1\\), \\(D_l=\\mathrm{diag}(\\varphi'(a_l))\\); \\(\\mathrm{Cov}(f)\\approx J\\Sigma J^\\top\\). By effect: \\(u^2=\\sum_kJ\\Sigma^{(k)}J^\\top\\). Weights fixed."
+  tags: [propagation, jacobian]
+- q: "In which direction does dropping input covariances err?"
+  a: "By the sign of \\(J_iJ_j\\mathrm{Cov}(x_i,x_j)\\). Opposite-signed sensitivities (two bands of the FLD): overstated, 13-fold for the calibration. Like-signed (pixels of a field mean): understated, 3-fold for 100 pixels."
+  tags: [propagation, correlation]
+- q: "Jacobian propagation and sampling through a network agree. What does that establish?"
+  a: "That the tangent plane describes this function over the input spread. Not that the function is right: outside the training range both agree on a Jacobian that is not the retrieval's, and retrained networks disagree."
+  tags: [propagation, extrapolation]
+- q: "Class-conditional label noise: what a classifier trained on the given labels estimates."
+  a: "\\(p(\\tilde y|x)=T^\\top p(y^*|x)\\). Symmetric binary noise compresses probabilities to \\([\\rho,1-\\rho]\\) and keeps the boundary; asymmetric noise moves it. Noisy test labels cap the measured accuracy at \\(\\sum_j\\pi_jT_{jj}\\) for a perfect classifier."
+  tags: [label-noise]
+- q: "INTEGRATIVE. A network is to turn the two band radiances of your cameras into F, and you are to attach an uncertainty to its output. List the decisions that determine whether that uncertainty means anything."
+  a: "What it was trained on: clean simulations (it learns the structural relation; check its Jacobian against the invariance \\(\\sum_iJ_ix_i=F\\)) or noisy field pixels (it learns a shrunk predictor tied to that noise level and population; its error is \\(J\\Sigma_\\delta\\beta\\), not the propagated noise). The input covariance from the effects table, with the between-band and between-pixel structure; the band-specific term decides it. First order or sampling: compare \\(\\tfrac12\\mathrm{tr}(H\\Sigma)\\) with u. Whether the input lies inside the training range. What is not in it: the weights, the labels' own errors, and the model being wrong."
+  tags: [integrative, propagation, errors-in-variables]

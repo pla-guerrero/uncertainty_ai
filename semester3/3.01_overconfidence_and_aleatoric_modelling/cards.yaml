@@ -1,0 +1,33 @@
+- q: "Why is the softmax output not a probability of being right?"
+  a: "On a training set the network classifies correctly, scaling the logits by \\(a>1\\) lowers the cross-entropy: \\(d\\ell/da=-\\sum_{k\\ne y}p_k(z_y-z_k)<0\\). The optimiser sets the scale; confidence tends to 1 while the decisions, and the test accuracy, do not change."
+  tags: [softmax, calibration]
+- q: "What does temperature scaling repair, and what not?"
+  a: "A common scale of the logits, fitted by the log score on held-out data. It leaves the ranking and the accuracy unchanged, and has no authority far from the data, where a ReLU network's logits grow linearly and confidence tends to 1."
+  tags: [softmax, calibration]
+- q: "Loss of a mean–variance network per point, and its two gradients."
+  a: "\\(\\ell=\\tfrac12 s+\\tfrac12(y-\\mu)^2e^{-s}\\), \\(s=\\log\\sigma^2\\). \\(\\partial_\\mu\\ell=(\\mu-y)/\\sigma^2\\); \\(\\partial_s\\ell=\\tfrac12(1-(y-\\mu)^2/\\sigma^2)\\)."
+  tags: [nll, derivation]
+- q: "To what does the variance output settle when the mean is off by \\(b\\)?"
+  a: "To the expected squared residual, \\(\\sigma_t^2+b^2\\): noise plus squared misfit. It measures the spread around the network's own mean, not the noise."
+  tags: [nll, aleatoric]
+- q: "Expected pull of the NLL on the mean with the variance settled, and its shape."
+  a: "\\(b/(\\sigma_t^2+b^2)\\): largest at \\(b=\\sigma_t\\) (value \\(1/2\\sigma_t\\)), decaying as \\(1/b\\). It is the derivative of the Cauchy loss \\(\\tfrac12\\log(\\sigma_t^2+b^2)\\), a redescending loss: the network treats its own misfit as outliers."
+  tags: [nll, derivation]
+- q: "β-NLL: definition, pull on the mean, and the recommended value."
+  a: "\\(\\ell_\\beta=\\lfloor\\sigma^{2\\beta}\\rfloor\\,\\ell\\) with the factor not differentiated. Pull \\(b(\\sigma_t^2+b^2)^{\\beta-1}\\): squared error for \\(\\beta=1\\), pseudo-Huber for \\(\\beta=\\tfrac12\\) (recommended by Seitzer et al.). Same stationary points; not the gradient of any loss."
+  tags: [beta-nll]
+- q: "Time for a misfit of \\(u_0\\) noise standard deviations to fall to 1, NLL against squared error (settled variance, one mean per point)."
+  a: "\\(\\log u_0+\\tfrac12(u_0^2-1)\\) against \\(\\log u_0\\), in time constants of a fitted point: 51.8 against 2.30 for \\(u_0=10\\); 9.42 for \\(\\beta=\\tfrac12\\)."
+  tags: [nll, beta-nll]
+- q: "When is the weight \\(1/\\sigma^2\\) the right one, and what does β-NLL cost then?"
+  a: "When \\(\\sigma^2\\) is the true noise variance: inverse-variance weighting, optimal by Cauchy–Schwarz. β-NLL uses \\(\\sigma^{2\\beta-2}\\); for the case study's spread of noise the efficiency is 0.94 (\\(\\beta=\\tfrac12\\)) and 0.80 (\\(\\beta=1\\))."
+  tags: [beta-nll, weighting]
+- q: "The predictive decomposition of Kendall & Gal, and what each term contains."
+  a: "\\(\\mathbb V[y]=\\mathbb E_\\theta\\sigma_\\theta^2+\\mathbb V_\\theta\\mu_\\theta\\) (law of total variance). With settled variances the first term is \\(\\sigma_t^2+\\bar b^2+v\\) and the second \\(v\\): a misfit shared by all members is reported as aleatoric, and disagreement is counted twice."
+  tags: [decomposition, aleatoric, epistemic]
+- q: "What does a test by injecting a known fluorescence into real frames validate?"
+  a: "The retrieved increment is \\(\\iota\\) for any calibration coefficient and any band depth, so the test sees only the noise model and the additivity of the processing. It shares every bias of the frames: band depth, calibration, path; and it bypasses the detector."
+  tags: [validation, own-data]
+- q: "INTEGRATIVE. A mean–variance network trained on per-superpixel retrievals reports a standard deviation of 0.36 in the canopy. List the things this number could be made of, and the check that separates each from the camera noise."
+  a: "(1) Camera noise: compare with the photon-transfer value propagated through the retrieval (0.089 here). (2) Squared misfit of the mean absorbed by the variance head: compare held-out log score or CRPS with the noise floor, retrain with β-NLL, look at residuals against position. (3) Fixed pattern or scene texture not explained by the inputs: does not average down over frames; add the pixel or a flat-field. What it cannot contain: errors common to all labels (band depth, calibration), which shift the mean and must be added from the Semester 1 budget; and it says nothing outside the training range."
+  tags: [integrative, nll, aleatoric, validation]

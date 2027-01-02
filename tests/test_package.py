@@ -151,3 +151,12 @@ def test_reference_series_in_standin(tmp_path):
     assert len(series) == 15 and series[0]["frames"]["in"].shape == (3, 16, 16)
     assert series[0]["sza_deg"] == 33.0 and series[-1]["height_m"] == 120.0
     assert max(e["frames"]["out"].max() for e in series) < 65535
+
+
+def test_evaluation_module_is_the_week_2_8_file():
+    """uqcourse/evaluation.py is a copy of the module written in Week 2.8; the two must stay identical."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    assert (root / "uqcourse" / "evaluation.py").read_text() == (root / "semester2" / "2.08_calibration_i" / "evaluation.py").read_text()
+    from uqcourse import evaluation
+    assert evaluation.ece([0.8, 0.8, 0.2, 0.2], [1, 1, 0, 0], n_bins=2) == pytest.approx(0.2)

@@ -1,0 +1,33 @@
+- q: "Definition of a calibrated binary forecaster, and of its calibration error of order q."
+  a: "\\(\\mu(p)=E[Y|P=p]=p\\) for every forecast issued. \\(CE_q=(E|\\mu(P)-P|^q)^{1/q}\\); the ECE tries to estimate \\(CE_1\\)."
+  tags: [calibration]
+- q: "Calibration–refinement decomposition of the Brier score, and what a map of the forecast can change."
+  a: "\\(E(P-Y)^2=E(P-\\mu(P))^2+E[\\mu(P)(1-\\mu(P))]\\). A monotone map of P can remove the first term only; the second (refinement, \\(\\bar y(1-\\bar y)\\) minus the resolution) depends on how P sorts the cases."
+  tags: [calibration, scoring-rules]
+- q: "The two biases of the binned ECE estimator: sign, cause, cure."
+  a: "Binning: downwards, gaps of opposite sign cancel inside a bin (Jensen), cured by more bins, indifferent to n. Sampling: upwards, \\(E|\\hat\\Delta_b|\\ge|\\Delta_b|\\) (Jensen again), cured by more cases per bin."
+  tags: [calibration, ece]
+- q: "Expected ECE of a perfectly calibrated forecaster."
+  a: "\\(\\sqrt{2/(\\pi n)}\\sum_b\\sqrt{w_b}\\,\\sigma_b\\) with \\(\\sigma_b^2=E[P(1-P)|\\text{bin }b]\\); for equal-mass bins \\(\\sqrt{2B/(\\pi n)}\\,\\bar\\sigma\\). About 0.02 for 15 bins and 2000 cases. Report an ECE with this reference (formula or consistency resampling)."
+  tags: [calibration, ece]
+- q: "Why can the squared calibration error be debiased and the absolute one not?"
+  a: "\\(E\\hat\\Delta_b^2=\\Delta_b^2+s_b^2/n_b\\) exactly: the excess does not depend on \\(\\Delta_b\\) and the sample variance estimates it. The bias of \\(|\\hat\\Delta_b|\\) runs from \\(0.80\\tau_b\\) at \\(\\Delta_b=0\\) to nearly 0 at \\(2\\tau_b\\): it depends on the unknown."
+  tags: [calibration, ece]
+- q: "Temperature scaling: objective, derivatives in \\(\\beta=1/T\\), and the equation at the optimum."
+  a: "Mean log score \\(L(\\beta)=\\frac1n\\sum_i[A_i(\\beta)-\\beta z_{iy_i}]\\), \\(A=\\log\\sum_je^{\\beta z_j}\\). \\(L'=\\) mean of \\(E_q[z]-z_y\\), \\(L''=\\) mean of \\(V_q[z]\\ge0\\): convex. Binary: \\(\\sum_iz_i(y_i-q_i)=0\\)."
+  tags: [calibration, temperature]
+- q: "What does temperature scaling guarantee, and when does it calibrate exactly?"
+  a: "One moment condition: residuals uncorrelated with the log-odds. Not \\(\\sum(y_i-q_i)=0\\), not \\(\\mu(q)=q\\). Exact only if the true logits are the classifier's divided by a constant; otherwise a bias floor at the KL-closest member. It shrinks towards the uniform distribution, the wrong centre for unbalanced classes."
+  tags: [calibration, temperature, misspecification]
+- q: "Pool-adjacent-violators, and three consequences of the isotonic fit."
+  a: "Merge neighbouring blocks into their weighted mean while an earlier mean exceeds a later one. The fit is calibrated on its own data (in-sample ECE = 0 for any binning); end blocks give probabilities 0 and 1 (infinite log score); one parameter per block, so high variance on small calibration sets."
+  tags: [calibration, isotonic]
+- q: "What does a flat PIT histogram establish, and which check looks inside it?"
+  a: "Probabilistic calibration on average: every central interval covers nominally over all cases. Spread against skill, grouped by predicted spread or by a covariate, tests the second moment conditionally. One scale factor or a PIT map cannot repair an error that depends on a covariate."
+  tags: [calibration, regression]
+- q: "Rank histogram: null distribution, and the correction when the ensemble mean is the point forecast."
+  a: "If outcome and M members are exchangeable the rank is uniform on M+1 values; outside with probability \\(2/(M+1)\\). \\(E(Y-\\bar X)^2=\\sigma^2(1+1/M)\\). An ensemble of mean predictions is not exchangeable with outcomes: add the predictive noise first."
+  tags: [calibration, ensembles]
+- q: "INTEGRATIVE. A colleague reports that a shade classifier has an ECE of 0.02 after temperature scaling and that the retrieval's 90 % intervals cover 90 % of the field references. List what you would ask for before trusting either statement."
+  a: "ECE: n, the number and kind of bins, and the value a calibrated forecaster would score with the same forecasts (about 0.02 for 15 bins and 2000 cases); whether test and calibration sets are separate, independent (neighbouring pixels are not) and from the population of use (shade fraction, sun angle); a proper score beside it, since the base rate has calibration error zero; whether the base rate is far from one half, where temperature scaling leaves an intercept error. Coverage: spread against skill by brightness and by predicted spread, because marginal coverage hides intervals too wide for dark pixels and too narrow for bright ones; sharpness or an interval score; and the error of the references themselves, which is counted as miscalibration."
+  tags: [integrative, calibration]
