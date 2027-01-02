@@ -1,0 +1,33 @@
+- q: "Consistency resampling: null hypothesis, recipe, p-value."
+  a: "Under calibration \\(Y_i\\sim\\mathrm{Bernoulli}(P_i)\\) given the forecasts. Simulate outcomes, recompute the statistic R times, \\(\\hat p=(1+\\#\\{T^{(r)}\\ge T\\})/(R+1)\\). Valid for any statistic and n, for independent cases not used to fit the forecasts."
+  tags: [calibration, testing]
+- q: "Binned calibration test: statistic and what sets its power."
+  a: "\\(Q=\\sum_b(\\sum_{i\\in b}(Y_i-P_i))^2/\\sum_{i\\in b}P_i(1-P_i)\\), about \\(\\chi^2_B\\) under calibration, non-central with \\(\\lambda=n\\sum_b w_b\\Delta_b^2/v_b\\) otherwise. Few bins cancel residuals; many bins cost degrees of freedom."
+  tags: [calibration, testing]
+- q: "What is the CORP reliability diagram?"
+  a: "Isotonic regression of the outcomes on the forecasts (pool-adjacent-violators) instead of bins. No tuning parameter; assumes a non-decreasing reliability function."
+  tags: [calibration, corp]
+- q: "CORP decomposition of a mean proper score, and the sign of its terms."
+  a: "\\(\\bar S(p)=\\mathrm{MCB}-\\mathrm{DSC}+\\mathrm{UNC}\\) with \\(\\mathrm{MCB}=\\bar S(p)-\\bar S(\\hat g)\\), \\(\\mathrm{DSC}=\\bar S(\\bar y)-\\bar S(\\hat g)\\). Both are non-negative because p and the constant compete in the isotonic fit. MCB > 0 also for calibrated forecasts."
+  tags: [calibration, corp, scores]
+- q: "Define multicalibration with tolerance epsilon."
+  a: "\\(\\mu_S\\Delta_S^2<\\varepsilon\\) for every set S = group ∩ level set of f, with \\(\\mu_S=P(S)\\) and \\(\\Delta_S=E[Y-f|S]\\). Groups may overlap."
+  tags: [multicalibration]
+- q: "Potential argument for the boosting algorithm: the key identity."
+  a: "For a shift c on S, \\(E(Y-f)^2\\) falls by \\(\\mu_S(2c\\Delta_S-c^2)=\\mu_S(\\Delta_S^2-(c-\\Delta_S)^2)\\); with \\(c=\\Delta_S\\) by \\(\\mu_S\\Delta_S^2\\ge\\varepsilon\\). Clipping to [0,1] cannot raise it."
+  tags: [multicalibration, derivation]
+- q: "Bound on the number of multicalibration rounds, and why."
+  a: "\\(T\\le E(f_0-p^*)^2/\\varepsilon\\), at most \\(1/(4\\varepsilon)\\) from a calibrated start: the potential is \\(E(Y-p^*)^2+E(f-p^*)^2\\) and cannot fall below the first term."
+  tags: [multicalibration, derivation]
+- q: "When does an update from n_S cases help the population?"
+  a: "For a set fixed in advance the expected gain is \\(\\mu_S(\\Delta_S^2-s^2/n_S)\\): only if \\(n_S>s^2/\\Delta_S^2\\). For sets selected for a large residual it is smaller. Convergence on the sample says nothing about this."
+  tags: [multicalibration, small-samples]
+- q: "What calibration does a decision need, and what does it give?"
+  a: "\\(E[(Y-f)1\\{\\delta(f)=a\\}]=0\\) for each action a. Then the announced cost equals the realised cost, and no relabelling of the recommended actions lowers the cost. All thresholds together: full calibration."
+  tags: [decision, calibration]
+- q: "Accept (cost 20 if bad) or refly (cost 5): which forecast errors leave the announced cost honest?"
+  a: "Any error among the reflown plots (their cost does not depend on Y), and errors that average to zero over the accepted plots (f < 0.25)."
+  tags: [decision, calibration]
+- q: "INTEGRATIVE. A retrieval's probabilities pass a global calibration test on 2000 plots. A planner will use them only on shaded plots. What do you check, what do you repair, and what do you report?"
+  a: "Test the shaded plots themselves (resampled null, also their intersections with crop and view), since a global pass says nothing about them. State the decision and its regions; check the mean residual in each region within shade. If the cause is known, model it; otherwise multicalibrate on a separate calibration set, with decision regions as levels if plots are few. Report held-out error next to the value for a calibrated forecaster, the announced and realised cost, and the number of plots per group, naming groups too small for any claim. The calibration set must come from the population of use and its plots must be independent, or the counts overstate the evidence."
+  tags: [integrative, multicalibration, decision, testing]

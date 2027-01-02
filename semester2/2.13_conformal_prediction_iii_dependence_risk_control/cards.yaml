@@ -1,0 +1,33 @@
+- q: "What does spatial dependence do to split conformal prediction: for a random pixel of the sampled plots, and for a new plot?"
+  a: "Random pixel of the same plots: nothing, it is exchangeable with the others. New plot: under-coverage, because calibration pixels share errors with their neighbours and the test pixel does not. The number of observations is the number of plots \\(K\\); a finite 90 % interval needs \\(K\\ge 9\\)."
+  tags: [conformal, dependence]
+- q: "Swap bound: coverage without exchangeability."
+  a: "\\(P(S_{n+1}\\le S_{(k)})\\ge 1-\\alpha-\\frac{1}{n+1}\\sum_i d_{TV}(S,S^i)\\), with \\(S^i\\) the scores after swapping i and n+1. Dependence costs nothing if swaps leave the joint distribution unchanged."
+  tags: [conformal, dependence]
+- q: "How can all pixels of K plots be used with a valid guarantee for a new plot?"
+  a: "Mass \\(1/((K+1)m)\\) on each pixel score and \\(1/(K+1)\\) at infinity; take the \\(1-\\alpha\\) quantile. Needs exchangeable plots and a random pixel of the new plot. It is an average over plots, not a statement about each plot."
+  tags: [conformal, blocking]
+- q: "Conformal risk control: rule, conditions, guarantee."
+  a: "\\(\\hat\\lambda=\\inf\\{\\lambda:(n\\hat R_n(\\lambda)+B)/(n+1)\\le\\alpha\\}\\). Losses exchangeable, non-increasing, right-continuous, in \\([0,B]\\), at most \\(\\alpha\\) at \\(\\lambda_{max}\\). Then \\(E[L_{n+1}(\\hat\\lambda)]\\le\\alpha\\), averaged over calibration sets."
+  tags: [conformal, risk-control]
+- q: "The four steps of the risk-control proof."
+  a: "(1) Oracle \\(\\hat\\lambda'\\) using all n+1 losses has \\(\\hat R_{n+1}(\\hat\\lambda')\\le\\alpha\\). (2) \\(L_{n+1}\\le B\\) gives \\(\\hat\\lambda'\\le\\hat\\lambda\\). (3) Monotone loss: \\(L_{n+1}(\\hat\\lambda)\\le L_{n+1}(\\hat\\lambda')\\). (4) \\(\\hat\\lambda'\\) is symmetric, so \\(E[L_{n+1}(\\hat\\lambda')]=E[\\hat R_{n+1}(\\hat\\lambda')]\\le\\alpha\\)."
+  tags: [conformal, risk-control]
+- q: "Learn-then-test: idea, guarantee, when to use it."
+  a: "Each setting is a null 'risk above alpha' with a p-value, e.g. \\(\\exp(-2n(\\alpha-\\hat R_n)_+^2)\\) for independent losses in [0,1]; reject with family-wise control (Bonferroni or a fixed order). With probability \\(1-\\delta\\) every certified setting is safe. For non-monotone losses, or a guarantee for this calibration set."
+  tags: [risk-control, multiple-testing]
+- q: "Conformal predictive distribution, and why the random \\(\\tau\\)?"
+  a: "\\(Q(y,\\tau)=(\\#\\{C_i<y\\}+\\tau(1+\\#\\{C_i=y\\}))/(n+1)\\), \\(C_i=\\hat\\mu(x)+u(x)S_i\\) with signed scores. \\(\\tau\\sim U(0,1)\\) spreads the discrete rank and ties over intervals that tile (0,1), so Q at the outcome is exactly uniform for every n."
+  tags: [conformal, predictive-distribution]
+- q: "Prediction-powered mean: estimate and variance."
+  a: "\\(\\frac{\\omega}{N}\\sum f(\\tilde X_i)+\\frac1n\\sum(Y_i-\\omega f(X_i))\\); unbiased for any f fixed beforehand; variance \\(\\omega^2\\sigma_f^2/N+V[Y-\\omega f]/n\\)."
+  tags: [ppi]
+- q: "When does a map at \\(\\omega=1\\) beat the labelled mean, and what does the best weight give?"
+  a: "If \\(Cov(Y,f)/\\sigma_f^2>\\frac12(1+n/N)\\): the slope of Y on f exceeds about one half. Best \\(\\omega^*=Cov(Y,f)/(\\sigma_f^2(1+n/N))\\), variance \\(\\frac{\\sigma_y^2}{n}(1-\\rho^2/(1+n/N))\\), never above the labelled mean."
+  tags: [ppi]
+- q: "Why does random placement of reference plots make spatial correlation irrelevant for the mean of one field?"
+  a: "The probability comes from the draw: for a simple random sample of n of N plots the variance is \\((1-n/N)S_e^2/n\\) for any fixed values. Random clusters: use cluster means. A convenient corner has no design, and its shared error is invisible in its scatter."
+  tags: [ppi, spatial, sampling]
+- q: "INTEGRATIVE. You will deliver, for next season's flights, a mask of shaded pixels, per-pixel distributions of F and field means. For each, name the exchangeable or randomised unit, the guarantee you can state, and what it does not say."
+  a: "Mask: unit = tile from comparable flights; risk control gives an expected miss rate of at most alpha over tiles and calibrations, not per tile; learn-then-test gives confidence for this calibration. Distributions: unit = plot or flight; the PIT is uniform on average over units, not at each x; sharpness needs the CRPS. Field means: randomly placed reference plots give an unbiased mean with design-based variance for that field only. All refer to the reference values, and a new flight needs several calibration flights."
+  tags: [integrative, conformal, risk-control, ppi]

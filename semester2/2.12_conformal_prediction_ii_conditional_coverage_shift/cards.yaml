@@ -1,0 +1,33 @@
+- q: "State the impossibility of distribution-free conditional coverage, with its conditions."
+  a: "If \\(P(Y\\in C(x)|X=x)\\ge1-\\alpha\\) for almost every x and for every distribution P with real-valued labels, then at almost every non-atom x the set has infinite length with probability at least \\(1-\\alpha\\) over the data."
+  tags: [conformal, conditional-coverage]
+- q: "The idea of the proof that conditional coverage is impossible without assumptions."
+  a: "Change the label distribution on a set B of inputs with probability \\(\\varepsilon\\) to uniform on a wide interval. The n data points reveal it with probability at most \\(n\\varepsilon\\), yet C must cover there too. Shrink B, widen the interval."
+  tags: [conformal, conditional-coverage]
+- q: "Mondrian conformal prediction: recipe and guarantee."
+  a: "One conformal quantile per group, from the calibration scores of that group. Coverage \\(\\ge1-\\alpha\\) within each group if points are exchangeable within groups; the group proportions may change between calibration and test. Finite only if \\(n_k+1\\ge1/\\alpha\\)."
+  tags: [conformal, mondrian]
+- q: "Weighted conformal quantile under a known likelihood ratio w."
+  a: "The \\(1-\\alpha\\) quantile of \\(\\sum_{i\\le n}p_i\\delta_{S_i}+p_{n+1}\\delta_{+\\infty}\\), \\(p_i=w(Z_i)/\\sum_{j\\le n+1}w(Z_j)\\). The test point's own weight enters."
+  tags: [conformal, covariate-shift]
+- q: "The key step in deriving coverage under weighted exchangeability."
+  a: "Given the unordered set of the n+1 values, the test point is value i with probability \\(p_i\\propto w(z_i)\\). So its score is a draw from \\(\\sum p_i\\delta_{s_i}\\) and lies at or below that distribution's \\(1-\\alpha\\) quantile with probability at least \\(1-\\alpha\\)."
+  tags: [conformal, covariate-shift, derivation]
+- q: "Why does covariate shift make the likelihood ratio estimable without labels?"
+  a: "\\(P_{Y|X}\\) is the same in both, so it cancels: \\(w(x)=\\tilde p(x)/p(x)\\), proportional to the odds of a classifier that tells the unlabelled inputs of the two flights apart. The constant is not needed."
+  tags: [conformal, covariate-shift]
+- q: "Effective sample size of weights: formula, use and limit."
+  a: "\\((\\sum w_i)^2/\\sum w_i^2\\). The coverage of one calibration scatters by about \\(\\sqrt{\\alpha(1-\\alpha)/n_{eff}}\\). It does not say whether the weights are right: equal weights have the largest value."
+  tags: [conformal, weights]
+- q: "How much coverage can wrong weights, or a concept shift, cost?"
+  a: "At most \\(d_{TV}(\\hat P,\\tilde P)\\), where \\(\\hat P\\) has density proportional to \\(\\hat w\\) with respect to P, for weights fixed before calibration."
+  tags: [conformal, covariate-shift]
+- q: "Adaptive conformal inference: update and long-run guarantee."
+  a: "\\(\\alpha_{t+1}=\\alpha_t+\\gamma(\\alpha-err_t)\\). \\(|\\overline{err}-\\alpha|\\le(\\max(\\alpha_1,1-\\alpha_1)+\\gamma)/(T\\gamma)\\) for every sequence, provided the set is everything for \\(\\alpha_t\\le0\\), empty for \\(\\alpha_t\\ge1\\), and the outcome is revealed."
+  tags: [conformal, online]
+- q: "What can labels made by injecting a known fluorescence validate, and what not?"
+  a: "They test the noise and the response to added signal in the flight's conditions. They cannot see errors acting on the scene's own light: a wrong band depth or calibration coefficient returns the injected amount unchanged."
+  tags: [validation, injection, sif]
+- q: "INTEGRATIVE. Your intervals were calibrated on a clear flight with reference values. The next flight is cloudy and an hour later. What do you check, what can you repair without labels, and what not?"
+  a: "Separate the changes. Illumination and crop mix change \\(P_X\\): check overlap, weight by the likelihood ratio (classifier on unlabelled patches, Week 2.8 for its calibration) or use Mondrian groups, and report the effective sample size. The sun angle changes the band depth (Week 1.8, -0.54 % per degree near 30 degrees), which changes \\(P_{Y|X}\\): 1 % of depth is about 1.02 in F at reflectance 0.40 and full sun (Week 1.7). Weights cannot repair that; a reference panel removes it, and labels from the new flight calibrate around it. Injected labels will not reveal it."
+  tags: [integrative, conformal, shift, sif]
