@@ -1,0 +1,33 @@
+- q: "Conformal factuality: score of a prompt, threshold, and the exact statement."
+  a: "\\(S_i=\\max\\{v_{ij}: a_{ij}=0\\}\\) (\\(-\\infty\\) if no claim is annotated false); keep claims with \\(v>S_{(k)}\\), \\(k=\\lceil(n+1)(1-\\alpha)\\rceil\\). With probability at least \\(1-\\alpha\\) over calibration set and prompt, no kept claim is annotated false."
+  tags: [llm, conformal]
+- q: "Why is claim filtering a prediction set?"
+  a: "A shortened answer corresponds to the set of worlds in which all it says is correct. Deleting claims enlarges the set, so the sets are nested in \\(\\lambda\\), and the event is \\(S\\le\\lambda\\)."
+  tags: [llm, conformal]
+- q: "Name four things a conformal factuality guarantee does not promise."
+  a: "Truth (only the annotation rule), this prompt or topic (only the average), prompts or models other than the calibrated ones, and usefulness (an empty answer counts as correct)."
+  tags: [llm, conformal]
+- q: "Error among non-empty answers, given the guarantee at \\(\\alpha\\) and a share \\(e\\) of empty answers."
+  a: "At most \\(\\alpha/(1-e)\\): the empty answers are all counted as correct."
+  tags: [llm, abstention]
+- q: "Annotators overlook false claims. Bound on the error against the truth, and the condition."
+  a: "\\(\\alpha/(1-\\eta)\\), if each false claim is overlooked with probability at most \\(\\eta\\) given its confidence, all truths and the calibration data. Lapses that go with high confidence void it."
+  tags: [llm, references]
+- q: "Joint against selective target for withheld answers."
+  a: "Joint \\(P(\\text{given and wrong})\\): monotone, quantile rule. Selective \\(P(\\text{wrong}|\\text{given})\\) = joint divided by the share given: not monotone, use a binomial p-value and a fixed sequence of thresholds."
+  tags: [llm, abstention, risk-control]
+- q: "Fréchet bounds on the success of \\(T\\) steps with error rates \\(p_t\\)."
+  a: "\\(\\max(0,1-\\sum p_t)\\le P\\le 1-\\max p_t\\). Lower end: disjoint errors. Upper end: nested errors. Both attained."
+  tags: [agents, probability]
+- q: "When is the product of benchmark step accuracies a lower bound on trajectory success?"
+  a: "If the step hazards, measured in correct contexts of random tasks, are all non-decreasing in one common difficulty. Then \\(E\\prod f_t(Z)\\ge\\prod E f_t(Z)\\). Hazards that grow with context length are not seen by a short-context benchmark."
+  tags: [agents, probability]
+- q: "Calibration on whole trajectories: score, sample size, and the assumption that retries break."
+  a: "\\(S=\\min_{s\\le t^*}v_s\\), \\(t^*\\) the first wrong step; needs \\(n+1\\ge1/\\alpha\\) in place of \\(T/\\alpha\\). The run up to the stop must be the one seen without the monitor; redoing flagged steps creates new trajectories."
+  tags: [agents, conformal]
+- q: "Repeated checks with an e-process: factors, guarantee, and the failure mode."
+  a: "Pass \\(\\pi_1/\\pi_0\\), fail \\((1-\\pi_1)/(1-\\pi_0)\\); accept at \\(1/\\alpha\\), safe at any stopping time (Ville) if the pass probability given the past is at most \\(\\pi_0\\). A claim-specific bias of the verifier breaks this."
+  tags: [agents, e-values]
+- q: "INTEGRATIVE. Why does averaging nine frames and asking a verifier nine times fail in the same way, and what is the remedy in each case?"
+  a: "Both reduce independent noise and leave the part common to all repetitions: fixed-pattern non-uniformity, or the verifier's bias on this claim. The spread of the repetitions does not show it. Remedy: an independent reference, a panel or flat field for the camera and claims of known truth (calibrating the whole procedure) for the verifier."
+  tags: [integrative, noise, llm]

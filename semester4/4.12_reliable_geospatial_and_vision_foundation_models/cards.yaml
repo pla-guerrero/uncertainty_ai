@@ -1,0 +1,33 @@
+- q: "Posterior of a linear last layer on a frozen encoder, regression. Where is the approximation?"
+  a: "Exact Bayesian linear regression: \\(V=(aI+Z^\\top Z/\\sigma^2)^{-1}\\), \\(m=VZ^\\top y/\\sigma^2\\). The log posterior is quadratic, so Laplace has no error; the approximations are the fixed features and the linear model."
+  tags: [laplace, last-layer]
+- q: "Relation between last-layer epistemic variance and the Mahalanobis distance in the embedding."
+  a: "\\(u_{ep}^2=\\frac{\\sigma^2}{n}(1+D_a^2)\\), \\(D_a^2=z^\\top(S+\\frac{a\\sigma^2}{n}I)^{-1}z\\), for standardised \\(z\\) and a flat prior on the intercept. Same ranking: not two independent checks."
+  tags: [laplace, ood]
+- q: "At which squared distance does the last-layer epistemic variance equal the noise variance (flat prior)?"
+  a: "\\(D^2=n-1\\). With 400 labels that is 399, while home tiles have about \\(p\\). A tile can be clearly out of distribution and get a hardly wider interval."
+  tags: [laplace, ood]
+- q: "Probit-corrected prediction of a logistic last layer, and where the \\(\\pi/8\\) comes from."
+  a: "\\(s(m/\\sqrt{1+\\pi v/8})\\), \\(m=\\phi^\\top\\hat w\\), \\(v=\\phi^\\top H^{-1}\\phi\\). Replace \\(s(f)\\) by \\(\\Phi(\\lambda f)\\) with equal slope at 0: \\(\\lambda^2=\\pi/8\\)."
+  tags: [laplace, classification]
+- q: "What can last-layer Laplace change for a classifier, and what can it not?"
+  a: "It lowers confidence and bounds it below 1 far away; it changes the ranking by confidence. It never changes the answered class or the accuracy."
+  tags: [laplace, calibration]
+- q: "Feature collapse: what does a frozen encoder with \\(h(x)=h(x')\\) imply?"
+  a: "Same prediction, variance, distance and conformal interval for every head and prior. At home the lost quantity sits in the fitted noise; under shift it is an unreported bias."
+  tags: [representation, ood]
+- q: "Which directions does the best linear autoencoder keep?"
+  a: "Those of the K largest eigenvalues of the input covariance, whatever their relevance. Fluorescence: 99.97 % of the variance retained, 0.16 % of the variance of F."
+  tags: [representation, sif]
+- q: "How do you detect a collapsed quantity on home data?"
+  a: "Compare the head's residual sigma with the known label uncertainty and with a regression on physical inputs; look at R2. Home coverage does not show it."
+  tags: [representation, validation]
+- q: "Can an embedding make more shifts detectable than the input?"
+  a: "Not in principle: \\(d_{TV}(P_{h(X)},\\tilde P_{h(X)})\\le d_{TV}(P_X,\\tilde P_X)\\). In practice distances in an embedding can work better than in pixels."
+  tags: [ood]
+- q: "You want a conformal guarantee for a new region. What counts as the sample size?"
+  a: "The number of exchangeable regions: one random labelled tile from each of \\(J\\) regions, \\(J\\ge9\\) for 90 %. Otherwise labels from the new region itself, at least 9."
+  tags: [conformal, shift]
+- q: "INTEGRATIVE. A publisher offers a geospatial foundation model for your fluorescence flights. List the checks, in order, before you report an interval from a frozen head."
+  a: "(1) Bands, units, scaling and ground sampling distance as in pretraining. (2) Collapse: head sigma against label uncertainty and against an FLD regression on band means. (3) Split by flight; calibrate on tiles the head has not seen. (4) Coverage, interval score and reliability per region or flight, not pooled. (5) Distance to the labelled tiles in the embedding and in physical inputs; abstain or collect labels where it is large. (6) State what remains: changed relations and biases common to all tiles are seen by none of these."
+  tags: [integrative, foundation-models, sif]

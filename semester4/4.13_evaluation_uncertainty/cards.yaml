@@ -1,0 +1,33 @@
+- q: "Variance of the mean paired difference for independent clusters, general and with equal correlation."
+  a: "\\(n^{-2}\\sum_g v_g\\), \\(v_g\\) the variance of the cluster sum. With equal sizes and intraclass correlation \\(\\rho_I\\): \\(\\frac{\\sigma_D^2}{n}[1+(m-1)\\rho_I]\\)."
+  tags: [evaluation, clustering]
+- q: "What does pairing remove, and what does clustering account for?"
+  a: "Pairing removes the difficulty of cluster and case that both methods share. Clustering accounts for the cluster-by-method interaction that is left in the difference."
+  tags: [evaluation, clustering]
+- q: "Cluster-robust variance CR0 of a mean: formula, and its bias for equal cluster sizes."
+  a: "\\(\\hat V_0=n^{-2}\\sum_g(\\sum_i(D_{gi}-\\bar D))^2\\). Expectation \\((1-1/G)V\\): each cluster pulls the mean towards itself. CR1 multiplies by \\(G/(G-1)\\)."
+  tags: [evaluation, clustering]
+- q: "CR1 is unbiased for equal clusters. Why does \\(\\pm1.96\\) still under-cover with five clusters?"
+  a: "The variance estimate has a relative standard deviation of \\(\\sqrt{2/(G-1)}=71\\,\\%\\). Use \\(t_{G-1}\\): the coverage with 1.96 is 0.88."
+  tags: [evaluation, small-sample]
+- q: "Number of clusters for a two-sided 5 % test with 80 % power."
+  a: "\\(G\\ge 7.85(\\sigma_b^2+\\sigma_w^2/m)/\\Delta^2\\). It does not go to zero as \\(m\\to\\infty\\). With about ten clusters add two for the \\(t\\) distribution."
+  tags: [evaluation, power]
+- q: "Cost-optimal number of cases per cluster."
+  a: "\\(m^*=\\sqrt{(c_g/c_i)\\,\\sigma_w^2/\\sigma_b^2}\\), independent of \\(\\Delta\\)."
+  tags: [evaluation, power]
+- q: "Variance of a mean difference over R training sets and S seeds, one search, one test sample."
+  a: "\\(v_{hpo}+v_{test}+v_{data}/R+v_{init}/(RS)\\). Seeds on one training set estimate only \\(v_{init}/S\\)."
+  tags: [evaluation, seeds]
+- q: "Why does a confidence interval over seeds of one training set get worse with more seeds?"
+  a: "It shrinks around the result of that training set. Coverage \\(P(|t_{S-1}|<t_{0.975}/\\sqrt{1+S\\lambda})\\), \\(\\lambda\\) = omitted variance over \\(v_{init}\\): 0.68 at 5 seeds, 0.28 at 30 for \\(\\lambda=1\\)."
+  tags: [evaluation, seeds]
+- q: "Holm's procedure and the one-line reason why it works."
+  a: "Compare sorted p-values with \\(\\alpha/M,\\alpha/(M-1),\\dots\\), stop at the first failure. The first true null rejected comes after at most \\(M-M_0\\) false ones, so its p-value is at most \\(\\alpha/M_0\\)."
+  tags: [evaluation, multiple-testing]
+- q: "Rank set of a method from simultaneous pairwise intervals."
+  a: "\\([1+B_j,\\ K-W_j]\\) with \\(B_j\\) methods significantly better and \\(W_j\\) significantly worse. All true ranks are covered at once with probability at least \\(1-\\alpha\\)."
+  tags: [evaluation, ranking]
+- q: "INTEGRATIVE. A paper compares a network with the FLD on 2000 plots from four flights, network averaged over ten seeds, \\(p<0.001\\). List what was replicated, what was not, and the analysis you would ask for."
+  a: "Replicated: plots within flights, and seeds. Not: flights beyond four, the training set, the calibration. Ask for one paired difference per flight with a \\(t_3\\) interval (Results 1, 2), the flights listed, several training sets with one seed each (Week 3.5: seeds show only \\(v_{init}\\)), the detectable difference, and the number of methods tried (Week 1.4)."
+  tags: [evaluation, integrative]
