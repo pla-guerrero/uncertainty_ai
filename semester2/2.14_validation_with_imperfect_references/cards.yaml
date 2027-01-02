@@ -1,0 +1,33 @@
+- q: "Define the ζ score and the E_n score, and give their distributions under a correct budget."
+  a: "\\(\\zeta=(x-y)/\\sqrt{u_x^2+u_y^2-2u(x,y)}\\sim N(0,1)\\). \\(E_n=(x-y)/\\sqrt{U_x^2+U_y^2}\\); with k = 2 it is ζ/2, so \\(|E_n|\\le 1\\) holds with probability 95.45 %. Over n independent comparisons \\(\\sum\\zeta^2\\sim\\chi^2_n\\) and the mean is \\(N(0,1/n)\\)."
+  tags: [validation, compatibility]
+- q: "A histogram of ζ is too wide, too narrow, or shifted. What does each mean?"
+  a: "Too wide: a variance is missing (reference error, representativeness). Too narrow: budgets inflated, or product and reference share an error, so the comparison does not test that part. Shifted: bias. E_n one at a time has almost no power against a bias of half the uncertainty; the mean of ζ does."
+  tags: [validation, compatibility]
+- q: "Attenuation: limits of the least-squares slope and intercept when the regressor has error variance \\(\\sigma_\\delta^2\\)."
+  a: "\\(\\hat b\\to\\kappa\\beta\\), \\(\\hat a\\to\\alpha+(1-\\kappa)\\beta\\mu_\\xi\\), with reliability ratio \\(\\kappa=\\sigma_\\xi^2/(\\sigma_\\xi^2+\\sigma_\\delta^2)\\). Because \\(\\mathrm{Cov}(x,y)=\\beta\\sigma_\\xi^2\\) but \\(V[x]=\\sigma_\\xi^2+\\sigma_\\delta^2\\). More data shrinks the interval around the wrong value."
+  tags: [regression, errors-in-variables]
+- q: "What do the two least-squares lines (y on x, and x on y inverted) establish without knowing any error variance?"
+  a: "They bracket the true slope: \\(\\kappa\\beta\\le\\beta\\le\\beta(1+\\sigma_\\epsilon^2/\\beta^2\\sigma_\\xi^2)\\). If the bracket contains 1, the data do not contradict a slope of 1. Deming regression picks a point inside it and needs the ratio λ of the error variances to do so."
+  tags: [regression, errors-in-variables]
+- q: "York regression: the weight of a point, and why the fit is iterative."
+  a: "\\(W_i=1/(\\sigma_{y,i}^2+b^2\\sigma_{x,i}^2-2br_i\\sigma_{x,i}\\sigma_{y,i})\\), the reciprocal variance of the residual \\(y_i-a-bx_i\\); it follows from minimising the two-dimensional Mahalanobis distance over the true abscissa. The weights contain the slope, so one iterates. Special cases: \\(\\sigma_x=0\\) is weighted least squares; equal errors and r = 0 is Deming."
+  tags: [regression, york]
+- q: "What does no errors-in-variables fit remove?"
+  a: "An error common to all reference values (its scale). It rescales every abscissa, leaves the fit perfect, and changes the slope to b/(1+s). Add it afterwards: \\(u^2(b)=\\sigma_b^2+b^2u_{common}^2\\)."
+  tags: [regression, traceability]
+- q: "Triple collocation: model, assumptions and the error variance of system 1."
+  a: "\\(x_j=\\alpha_j+\\beta_jT+\\varepsilon_j\\); linear calibration, errors uncorrelated with each other and with T, stationarity. Then \\(C_{jk}=\\beta_j\\beta_k\\sigma_T^2+\\delta_{jk}\\sigma_j^2\\) and \\(\\sigma_1^2=C_{11}-C_{12}C_{13}/C_{23}\\), in the units of system 1. Scale factors: \\(\\beta_2/\\beta_1=C_{23}/C_{13}\\)."
+  tags: [triple-collocation]
+- q: "Two of three collocated systems share an error. What does triple collocation report?"
+  a: "The shared covariance c enters \\(C_{23}\\) only and is read as signal. The two that share look better (\\(\\hat\\sigma_2^2=\\sigma_2^2-c\\beta_2/\\beta_3\\)); the independent one is blamed (\\(\\hat\\sigma_1^2=\\sigma_1^2+\\beta_1^2\\sigma_T^2c/(\\beta_2\\beta_3\\sigma_T^2+c)\\)). Nothing in the output warns of it."
+  tags: [triple-collocation, correlation]
+- q: "What can triple collocation not see, even when its assumptions hold?"
+  a: "The absolute scale and offset (one system is the reference by convention), hence any gain error of that system; and it returns random-error variances about a linear relation, as an average over the collocations. It needs about 2.5 to 3 times as many collocations as a comparison with a perfect reference, and can return negative variances."
+  tags: [triple-collocation]
+- q: "Representativeness uncertainty of a comparison between two footprints."
+  a: "\\(u_{rep}^2=(w_A-w_B)^\\top C(w_A-w_B)\\) for normalised footprint weights and field covariance C; \\(\\sigma_s^2(1/n_A-1/n_B)\\) for an uncorrelated field and nested footprints. It is an error of neither system: it goes into the denominator of ζ, and it is largest when the correlation length is comparable with the footprints."
+  tags: [validation, representativeness]
+- q: "INTEGRATIVE. You fly three times over two LED panels at five levels, 400 pixels each, and over a grey panel. State what the experiment tests, with how many independent comparisons, and what limits each conclusion."
+  a: "The dose–response slope tests the common-mode gain (slope = 1 + ε_c + …), with 30 cells as the unit if the LED's errors differ from cell to cell, and no better than the LED's common scale uncertainty, which is added to the slope's fit uncertainty and is untested if LED and cameras share a calibration. The intercept and the grey panel test the differential mode, amplified by G = rE_in/(π(1-d)) ≈ 100 for a target as bright as vegetation; an error of the band depth per overpass has the same signature, so the unit is the overpass: 3 comparisons, 2 degrees of freedom. Fit by York with the LED's uncertainty in x, check S/(n-2), and compute ζ per cell with a budget that includes the LED and a predicted overpass term. The 12 000 pixels only fix the noise of each cell mean."
+  tags: [integrative, validation, fld]

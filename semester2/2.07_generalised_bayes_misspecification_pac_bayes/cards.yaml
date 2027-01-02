@@ -1,0 +1,33 @@
+- q: "Donsker–Varadhan variational formula."
+  a: "\\(\\log\\int e^{h}d\\pi=\\sup_\\rho\\{E_\\rho[h]-KL(\\rho\\|\\pi)\\}\\), attained only at \\(\\rho_h\\propto e^{h}\\pi\\). Proof: \\(KL(\\rho\\|\\rho_h)=KL(\\rho\\|\\pi)-E_\\rho[h]+\\log Z\\ge 0\\)."
+  tags: [generalised-bayes, variational]
+- q: "The Gibbs posterior: definition, and the problem it solves."
+  a: "\\(\\rho_\\eta\\propto\\pi\\,e^{-\\eta L_n}\\). It minimises \\(E_\\rho[L_n]+KL(\\rho\\|\\pi)/\\eta\\) over all distributions; the minimum is \\(-\\log Z_\\eta/\\eta\\), and any other \\(\\rho\\) is worse by \\(KL(\\rho\\|\\rho_\\eta)/\\eta\\)."
+  tags: [generalised-bayes, variational]
+- q: "Bayes' rule as an optimisation problem: which settings of which three parts?"
+  a: "Loss: the log loss. Divergence from the prior: KL with weight 1. Set searched: all distributions. The optimal value is minus the log evidence. Changing the weight gives tempering, changing the loss a Gibbs posterior, restricting the set variational inference."
+  tags: [generalised-bayes, bayes]
+- q: "Tempered posterior of a normal mean."
+  a: "\\(1/v_\\eta=1/s_0^2+\\eta n/s^2\\): the learning rate multiplies the number of observations. For the parameter it equals inflating the noise to \\(s/\\sqrt\\eta\\); the predictive's noise term \\(s^2\\) is not changed. With a flat prior the centre does not move."
+  tags: [generalised-bayes, tempering]
+- q: "Which learning rate gives a tempered posterior correct coverage, and of what?"
+  a: "\\(\\eta^*=A/B\\), curvature over score variance; in the normal model, assumed variance over actual variance. Coverage of the pseudo-true value is \\(2\\Phi(z\\sqrt{\\eta^*/\\eta})-1\\). It is the sandwich standard error in Bayesian dress."
+  tags: [generalised-bayes, misspecification, coverage]
+- q: "A wrong forward model has a bias b. What learning rate covers the true value?"
+  a: "The interval must reach across the bias: \\(\\eta n\\to z^2/(A b^2)\\), a constant. The learning rate falls as 1/n and the whole data set counts as a fixed number of observations (under a third of a frame for the flight at 20–60 m). Tempering corrects precision, not trueness."
+  tags: [generalised-bayes, misspecification]
+- q: "Name three ways to choose a learning rate from the data and what each calibrates."
+  a: "Information matching \\(\\hat\\eta=\\hat A/\\hat B\\) and bootstrap calibration of coverage: an interval for the pseudo-true parameter (the Birge ratio is the same idea for a weighted mean). Held-out log score (SafeBayes, leave-one-out): the predictive. None of them can see a bias common to all the data."
+  tags: [generalised-bayes, learning-rate]
+- q: "Why do the coverage-based and the prediction-based learning rate differ?"
+  a: "The predictive variance is \\(s^2+s^2/(\\eta n)\\) with the noise term fixed. Prediction needs it to equal the true scatter, so \\(\\eta_{pred}=1/(n(R-1)+R)\\), of order 1/n (0.022 against 0.48 for the flight). One number cannot repair the parameter's width and the predictive's width; a learning rate is relative to a purpose."
+  tags: [generalised-bayes, learning-rate, scoring-rules]
+- q: "Catoni's PAC-Bayes bound: statement and assumptions."
+  a: "Losses in [0,1], i.i.d. data, prior and \\(\\lambda\\) fixed before the data. With probability \\(\\ge 1-\\delta\\), for all \\(\\rho\\): \\(E_\\rho R\\le E_\\rho r_n+\\lambda/(8n)+(KL(\\rho\\|\\pi)+\\log(1/\\delta))/\\lambda\\)."
+  tags: [pac-bayes]
+- q: "The four steps of the proof of a PAC-Bayes bound."
+  a: "Hoeffding's lemma for one parameter: \\(E e^{\\lambda(R-r_n)}\\le e^{\\lambda^2/(8n)}\\). Integrate over the prior and exchange integrals (prior independent of the sample). Donsker–Varadhan turns the prior integral into a supremum over \\(\\rho\\). Markov's inequality gives probability \\(1-\\delta\\)."
+  tags: [pac-bayes, proof]
+- q: "INTEGRATIVE. A retrieval of fluorescence from 160 frames uses a forward model without the air between canopy and sensor. The frames scatter more than the noise model says. A colleague proposes a tempered posterior. Say what it will and will not achieve, how to choose the learning rate, and what else is needed."
+  a: "The posterior concentrates on the value the wrong model fits best, about a quarter below the truth at 20–60 m (Week 1.8). The extra scatter (heights differ between frames) makes the plain posterior too narrow; a learning rate of assumed over observed variance, from information matching, bootstrap or a Birge ratio, restores 95 % coverage of that pseudo-true value: an honest statement of repeatability. It does not move the centre, so coverage of the true F stays zero; forcing it needs a learning rate of order 1/n and an interval twelve times wider than a corrected retrieval. A prediction-based learning rate answers yet another question. The bias is invisible in the frames; it needs the physics (path terms with the logged height, its error in the budget, common height errors as a separate term) or a reference seen from flight height. A PAC-Bayes bound would guarantee the prediction of further biased frames, not F."
+  tags: [integrative, generalised-bayes, misspecification, retrieval]

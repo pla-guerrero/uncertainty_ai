@@ -1,0 +1,33 @@
+- q: "Definition of a Gaussian process."
+  a: "A distribution over functions such that the values at any finite set of inputs are jointly normal, with mean \\(m(x_i)\\) and covariance \\(k(x_i,x_j)\\). It is fixed by the mean function and the kernel."
+  tags: [gp]
+- q: "Conditioning of a joint normal: \\(a|b\\) for blocks \\(A, C, B\\)."
+  a: "\\(N(\\mu_a+CB^{-1}(b-\\mu_b),\\ A-CB^{-1}C^\\top)\\). Proof: \\(z=a-CB^{-1}b\\) is uncorrelated with \\(b\\), hence independent."
+  tags: [gp, gaussian]
+- q: "GP regression: posterior mean and variance of \\(f_*\\)."
+  a: "\\(k_*^\\top K_y^{-1}y\\) and \\(k_{**}-k_*^\\top K_y^{-1}k_*\\), with \\(K_y=K+\\sigma^2I\\). The variance does not contain \\(y\\). A new observation adds \\(\\sigma^2\\)."
+  tags: [gp]
+- q: "How is Bayesian linear regression a GP?"
+  a: "\\(f=\\phi^\\top w\\), \\(w\\sim N(0,V_0)\\) is a GP with \\(k(x,x')=\\phi(x)^\\top V_0\\phi(x')\\); the predictives are identical. Weight space inverts \\(M\\times M\\), function space \\(N\\times N\\)."
+  tags: [gp, regression]
+- q: "Log marginal likelihood of a GP and the role of its terms."
+  a: "\\(-\\tfrac12y^\\top K_y^{-1}y-\\tfrac12\\log|K_y|-\\tfrac N2\\log2\\pi\\): fit, and complexity (minus the log volume the model spreads its probability over, \\(\\propto|K_y|^{1/2}\\)). Their sum is the Occam factor."
+  tags: [gp, evidence]
+- q: "Gradient of the log marginal likelihood."
+  a: "\\(\\tfrac12\\mathrm{tr}[(\\alpha\\alpha^\\top-K_y^{-1})\\,\\partial_jK_y]\\) with \\(\\alpha=K_y^{-1}y\\)."
+  tags: [gp, evidence]
+- q: "Two identities at the maximum of the marginal likelihood."
+  a: "Free noise: \\(\\sigma^2=\\mathrm{RSS}/(N-\\gamma)\\), \\(\\gamma=\\mathrm{tr}(KK_y^{-1})\\). Free overall scale: \\(y^\\top K_y^{-1}y=N\\), so the training chi-square is uninformative."
+  tags: [gp, evidence]
+- q: "What decides the roughness of GP samples?"
+  a: "The kernel at the origin: \\(E[(f(x+h)-f(x))^2]=2(k(0)-k(h))\\). Quadratic at 0: differentiable, derivative variance \\(-k''(0)\\) (\\(s^2/\\ell^2\\) for the squared exponential). Kink at 0 (exponential kernel): not differentiable."
+  tags: [gp, kernels]
+- q: "Kriging in GP terms."
+  a: "Simple kriging = GP posterior mean and variance, derived as the best linear predictor from second moments. Ordinary kriging (weights sum to one) = flat prior on a constant mean, kernel \\(k+b^2\\) with \\(b\\to\\infty\\)."
+  tags: [gp, kriging]
+- q: "Why can a Kalman smoother compute a GP posterior in O(n)?"
+  a: "The exponential kernel is Markov: \\(f_k=a_kf_{k-1}+q_k\\), \\(a_k=e^{-\\Delta_k/\\ell}\\), \\(Q_k=s^2(1-a_k^2)\\) has the same covariance. Matérn \\(\\nu=p+\\tfrac12\\) needs a state of \\(p+1\\) components; the squared exponential has no finite state. One dimension only."
+  tags: [gp, kalman]
+- q: "INTEGRATIVE. You replace the polynomial band-depth surface of Week 1.7 by a GP with fitted hyperparameters and report a map with a per-pixel uncertainty. What does that uncertainty include, what does it omit, and how do you check it?"
+  a: "It includes the noise of the reference frames propagated through the smoother, given the kernel. It omits the uncertainty of the hyperparameters (empirical Bayes, Week 1.10), any mismatch of the kernel family (smoothness, stationarity: too narrow where the map varies most), and everything common to the reference itself. Its errors are correlated between neighbouring pixels, so over a plot they average down far less than \\(1/\\sqrt N\\) (Week 1.1). Check with predictions of data not used in the fit and proper scores (Week 1.11): held-out pixels or frames, PIT, coverage; the training chi-square is N by construction and leave-one-out is only a necessary check."
+  tags: [integrative, gp, fld]
