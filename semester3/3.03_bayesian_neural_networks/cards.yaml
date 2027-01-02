@@ -1,0 +1,33 @@
+- q: "Reparametrised gradient of Bayes by Backprop for \\(q=N(\\mu,\\mathrm{diag}(s^2))\\), prior \\(N(0,s_0^2)\\), \\(\\theta=\\mu+s\\varepsilon\\), \\(g=-\\nabla_\\theta\\log p(D|\\theta)\\)."
+  a: "\\(\\nabla_\\mu F=E[g]+\\mu/s_0^2\\); \\(\\nabla_s F=E[g\\varepsilon]+s/s_0^2-1/s\\); \\(\\nabla_\\rho F=\\nabla_s F/(1+e^{-\\rho})\\) for \\(s=\\log(1+e^\\rho)\\). One draw of \\(\\varepsilon\\) gives an unbiased estimate."
+  tags: [bnn, variational, derivation]
+- q: "In the sampled gradient of Bayes by Backprop, what do the terms from \\(\\log q\\) contribute?"
+  a: "For \\(\\mu\\): \\(-\\varepsilon/s\\) through \\(\\theta\\) and \\(+\\varepsilon/s\\) explicitly, cancelling draw by draw. For \\(s\\): exactly \\(-1/s\\), the derivative of minus the entropy. The entropy is the only term that keeps the width from collapsing to zero."
+  tags: [bnn, variational, derivation]
+- q: "Stationarity conditions of the factorised Gaussian fitted to a posterior."
+  a: "\\(E_q[g]+\\mu/s_0^2=0\\) and \\(1/s_i^2=E_q[H_{ii}]+1/s_{0,i}^2\\) (Stein's lemma). For a linear-Gaussian model: exact mean, \\(s_i^2=1/\\Lambda_{ii}\\), the conditional variance."
+  tags: [bnn, variational]
+- q: "Mean-field makes every weight too narrow. What does it do to predictions?"
+  a: "Along the eigen-directions of \\(D^{-1/2}\\Lambda D^{-1/2}\\) the variance ratio is \\(c_k\\), and the \\(c_k\\) average to 1: too wide for stiff combinations (the function at the data), too narrow for soft ones (between and beyond the data). Calibration line: 20.3 against 14.7 DN at the centre, 14.4 against 35.1 DN at the origin."
+  tags: [bnn, variational, function-space]
+- q: "Why compare Bayesian neural networks in function space, not weight space?"
+  a: "A one-hidden-layer tanh network has \\(H!\\,2^H\\) weight vectors for every function (permutations, sign flips). All copies give the same predictive distribution, and a statement about a weight's variance does not determine a prediction's variance."
+  tags: [bnn, function-space]
+- q: "Stationary variance of Langevin dynamics along an eigen-direction \\(\\lambda\\), step \\(\\epsilon\\), gradient-noise variance \\(c\\), and its approach."
+  a: "\\(V_\\infty=(1+\\epsilon c/4)/(\\lambda(1-\\epsilon\\lambda/4))\\); \\(V_k=V_\\infty(1-(1-\\epsilon\\lambda/2)^{2k})\\) from the mode. Too wide in stiff directions (step, minibatch noise), too narrow in soft ones after a short run; cost per independent draw of the order of the condition number."
+  tags: [bnn, sgld, mcmc]
+- q: "What is the MC-dropout spread of a linear model, and why is it not a posterior?"
+  a: "\\(p(1-p)\\sum_j w_j^2\\phi_j(x)^2\\): set by the rate and the fitted weights. With fixed \\(p\\) it does not shrink as data grow, and its shape follows the activity of the units, not the absence of data. For one feature the relative spread is \\(\\sqrt{p/(1-p)}\\) at every \\(N\\)."
+  tags: [bnn, dropout]
+- q: "MC dropout: what is established and what is disputed?"
+  a: "Established: no contraction at fixed rate; shape follows unit activity (no in-between uncertainty with one hidden ReLU layer, Foong et al.); dropout is a feature-weighted ridge that changes the fit; the variational derivation needs an approximation because the KL to a continuous prior is infinite. Disputed or empirical: how far a tuned or learned rate rescues it, and whether to call it Bayesian."
+  tags: [bnn, dropout]
+- q: "What can a short HMC run on a network establish?"
+  a: "Not a sample of the weight posterior (\\(\\hat R\\) of weights is poor, symmetric copies unvisited). Agreement of chains in function space (\\(\\hat R\\) of \\(f(x)\\) near 1) is necessary for a valid predictive reference, not sufficient. Use it as a reference whose resolution is its own chain-to-chain disagreement."
+  tags: [bnn, mcmc, diagnostics]
+- q: "Why must the optimal temperature be 1 for a well-specified model, and what does a cold-posterior effect therefore indicate?"
+  a: "At \\(T=1\\) the posterior predictive is the conditional distribution of new data, and a strictly proper score cannot be beaten on average. \\(T^*<1\\) indicates a misspecified likelihood (information undercounted: \\(T^*\\to1/K\\)), a prior that is too wide, or a sampler that is not sampling \\(p_T\\). It does not say which; the cause in deep networks is disputed (augmentation, curation, priors)."
+  tags: [bnn, tempering, scoring]
+- q: "INTEGRATIVE. A retrieval network for fluorescence comes with 'Bayesian' uncertainty from Bayes by Backprop, MC dropout or SGLD. No HMC reference is possible at its size. Which checks would you ask for before using the band, and what error does each method make by construction?"
+  a: "Checks: (1) the sanity case: freeze all but the last layer and compare with the exact linear-Gaussian posterior of Week 1.9; (2) contraction: retrain with more simulated data, and the epistemic part must shrink; (3) held-out scores and coverage split by region of input space, including scenes unlike the training set, not only on average (Weeks 1.11, 2.8); (4) for samplers: dependence on run length and \\(\\hat R\\) of predictions between chains. By construction: Bayes by Backprop is too wide where data are dense and too narrow between and beyond them, and prunes units; MC dropout's size is the rate and its shape the unit activity; SGLD is too wide at the data (step, minibatch) and too narrow in poorly determined directions for short runs. None of them contains errors common to all training labels (band depth, calibration): those come from the Semester 1 budget. And closeness to the posterior is not forecast quality if the prior over functions is wrong."
+  tags: [integrative, bnn, validation]
