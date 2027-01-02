@@ -24,6 +24,8 @@ $F = (L_\text{in} - d\,L_\text{out})/(1 - d)$, with the band depth $d$ taken fro
 | panels in new flights | 0.104 | 0.061 | 0.068 | 0.114 |
 | vegetation in new flights | 0.119 | 0.076 | 0.084 | 0.112 |
 
+The table has no error bars. Week 4.13 adds them over twelve simulated campaigns: the repair beats the hybrid, narrowly on vegetation, and the order of the direct network and the FLD is not resolved.
+
 Sun angle and rate are constant within a flight and identify it. With weak weight decay (0.0001) the network has the best log score on held-out patches, −1.68, and the worst in held-out flights, +1.46; the chosen value (0.001) has −1.32 there. Outside the training range the correction saturates: at 60° it is −0.19 %, where −0.44 % is needed and the repair gives −0.28 %.
 
 ## 4. Where the uncertainty comes from (S)

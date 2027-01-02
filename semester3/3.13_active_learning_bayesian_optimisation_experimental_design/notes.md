@@ -62,7 +62,7 @@ An emulator is judged by its squared error over the inputs where it will be used
 | 50 | 0.030 | 0.027 | 0.028 | 0.036 | 0.022 |
 | 72 | 0.026 | 0.024 | 0.023 | 0.026 | 0.020 |
 
-BALD is *worse than random* at 30 runs in every seed: 85 % of its first 18 choices are quiet inputs, which make up a fifth of the target. IVR reaches the error of 72 random runs after 38. The variance rules gain less, and at 72 runs total variance beats random in 8 of 12 seeds only. Results of this kind without the spread over seeds mean little.
+BALD is *worse than random* at 30 runs in every seed: 85 % of its first 18 choices are quiet inputs, which make up a fifth of the target. IVR reaches the error of 72 random runs after 38. The variance rules gain less (at 30 runs their gain is not resolved after a correction for twelve comparisons, Week 4.13), and at 72 runs total variance beats random in 8 of 12 seeds only. Results of this kind without the spread over seeds mean little.
 
 > **Why?** BALD maximises information and loses to random choice. Explain why this contradicts neither Result 1 nor the use of information as a utility.
 

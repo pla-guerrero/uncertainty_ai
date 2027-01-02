@@ -392,7 +392,7 @@ print(f"three true groups: all seven rank sets contain the true rank in {100 * r
 # %% [markdown]
 # ## B1. Week 4.1: linear regression against boosting, on fields
 #
-# Week 4.1 cross-validates on one synthetic field of 4096 cells and reports root-mean-square errors without an error bar: random folds 0.251 (linear) and 0.209 (boosting), blocked folds 0.277 and 0.287. Its conclusion: boosting is ahead only where the test cells are neighbours of training cells.
+# Week 4.1 cross-validates on one synthetic field of 4096 cells and reports root-mean-square errors without an error bar: random folds 0.251 (linear) and 0.209 (boosting), blocked folds 0.277 and 0.287. On that one field boosting is ahead only where the test cells are neighbours of training cells.
 #
 # The generator below is that of Week 2.10 in a compact form; seed 210 is the field of Week 4.1. Compute, for the difference of squared errors (boosting minus linear):
 #
