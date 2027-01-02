@@ -4,7 +4,7 @@
 
 Semester 2 — Models, simulators, guaranteed prediction · Part G — Predictive UQ with guarantees
 
-**Materials:** outline only — notes, problems, lab and solutions are not written yet
+**Materials:** ready
 
 ## Scope
 
@@ -43,6 +43,22 @@ Reading and video are on top of these hours.
 ## Minimum viable week (5 h)
 
 The derivation closed-book, the from-scratch part of the lab up to its first checkpoint, and the cards. Nothing else.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `problem_zero.md` | the week's central problem, attempted before the notes (30 min cap) |
+| `notes.md` | self-contained notes with every step of the derivations justified |
+| `problems.md` | worked-example fading, then cumulative problems |
+| `hints.md` | three levels of hints per problem |
+| `predictions.md` | numerical predictions committed before the lab |
+| `lab.ipynb` | the lab, generated from `lab_master.py` |
+| `tests/` | `pytest` checkpoints that mark the numbers your lab produced |
+| `explain.md` | your 300-word explanation |
+| `cards.yaml` | spaced-retrieval cards |
+| `attempt.md` | your written attempt; commit it before opening the solutions |
+| `solutions/` | worked solutions and the solved notebook, behind `make reveal` |
 
 ## Read (outside the 10 h)
 

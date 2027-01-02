@@ -59,7 +59,7 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 ## Progress
 
 <!-- progress:start -->
-32 of 75 entries have full materials; the rest are outlines.
+37 of 75 entries have full materials; the rest are outlines.
 
 | Week | Topic | Materials |
 |---|---|---|
@@ -89,15 +89,15 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 | 2.5 | [Filtering, smoothing, sequential Monte Carlo (sprint on Kalman)](semester2/2.05_filtering_smoothing_sequential_monte_carlo/) | ready |
 | 2.6 ◆ | [Model discrepancy and simulation-based inference](semester2/2.06_model_discrepancy_and_simulation_based_inference/) | ready |
 | 2.7 | [Generalised Bayes, misspecification, PAC-Bayes](semester2/2.07_generalised_bayes_misspecification_pac_bayes/) | ready |
-| 2.C | [Consolidation and gate](semester2/2.07c_consolidation_gate/) | outline |
+| 2.C | [Consolidation and gate](semester2/2.07c_consolidation_gate/) | ready |
 | 2.8 ◆ | [Calibration I](semester2/2.08_calibration_i/) | ready |
-| 2.9 | [Calibration II: tests, multicalibration, decision calibration](semester2/2.09_calibration_ii_tests_multicalibration_decision_calibration/) | outline |
+| 2.9 | [Calibration II: tests, multicalibration, decision calibration](semester2/2.09_calibration_ii_tests_multicalibration_decision_calibration/) | ready |
 | 2.10 ◆ | [Distributional regression](semester2/2.10_distributional_regression/) | ready |
 | 2.11 ◆ | [Conformal prediction I](semester2/2.11_conformal_prediction_i/) | ready |
-| 2.12 ◆ | [Conformal prediction II: conditional coverage, shift, online](semester2/2.12_conformal_prediction_ii_conditional_coverage_shift/) | outline |
-| 2.13 | [Conformal prediction III: dependence, risk control, predictive distributions](semester2/2.13_conformal_prediction_iii_dependence_risk_control/) | outline |
+| 2.12 ◆ | [Conformal prediction II: conditional coverage, shift, online](semester2/2.12_conformal_prediction_ii_conditional_coverage_shift/) | ready |
+| 2.13 | [Conformal prediction III: dependence, risk control, predictive distributions](semester2/2.13_conformal_prediction_iii_dependence_risk_control/) | ready |
 | 2.14 ◆ | [Validation with imperfect references](semester2/2.14_validation_with_imperfect_references/) | ready |
-| 2.P | [Project 2 (two weeks): the retrieval budget, three ways](semester2/2.15_project/) | outline |
+| 2.P | [Project 2 (two weeks): the retrieval budget, three ways](semester2/2.15_project/) | ready |
 | | **Semester 3 — Deep-learning UQ, generative and scientific ML** | |
 | 3.1 ◆ | [Overconfidence and aleatoric modelling](semester3/3.01_overconfidence_and_aleatoric_modelling/) | ready |
 | 3.2 ◆ | [Errors-in-variables and data-centric uncertainty](semester3/3.02_errors_in_variables_and_data_centric/) | ready |
