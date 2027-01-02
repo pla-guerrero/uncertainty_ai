@@ -10,7 +10,9 @@ A self-study graduate programme on uncertainty quantification and explainability
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt           # enough up to Week 1.12
+pip install -r requirements-semester1.txt # from Week 1.13 (numpyro, arviz)
+pip install -r requirements-semester2.txt # from Semester 2 (scikit-learn, torch, gpytorch, SALib, mapie, sbi)
 make test                      # unit tests of the shared package
 export UQCOURSE_DATA=/path/to/your/data    # optional; see uqcourse/data/README.md
 jupyter lab week0_orientation/pipeline.ipynb
@@ -57,7 +59,7 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 ## Progress
 
 <!-- progress:start -->
-10 of 75 entries have full materials; the rest are outlines.
+29 of 75 entries have full materials; the rest are outlines.
 
 | Week | Topic | Materials |
 |---|---|---|
@@ -72,33 +74,33 @@ The notes, problems and solutions are written by an AI assistant. They are guard
 | 1.7 ◆ | [Retrieval theory: anatomy of the FLD error](semester1/1.07_retrieval_theory_anatomy_of_the_fld/) | ready |
 | 1.8 | [Atmosphere, illumination, geometry](semester1/1.08_atmosphere_illumination_geometry/) | ready |
 | 1.C | [Consolidation and gate](semester1/1.08c_consolidation_gate/) | ready |
-| 1.9 ◆ | [Bayesian inference](semester1/1.09_bayesian_inference/) | outline |
-| 1.10 ◆ | [Hierarchical models, empirical Bayes, model comparison](semester1/1.10_hierarchical_models_empirical_bayes_model_comparison/) | outline |
-| 1.11 ◆ | [Information theory and proper scoring rules](semester1/1.11_information_theory_and_proper_scoring_rules/) | outline |
-| 1.12 | [Decision theory and risk](semester1/1.12_decision_theory_and_risk/) | outline |
-| 1.13 ◆ | [Monte Carlo, importance sampling, MCMC](semester1/1.13_monte_carlo_importance_sampling_mcmc/) | outline |
-| 1.14 ◆ | [Variational inference and the Laplace approximation](semester1/1.14_variational_inference_and_the_laplace_approximation/) | outline |
-| 1.P | [Project 1 (two weeks): the instrument budget](semester1/1.15_project/) | outline |
+| 1.9 ◆ | [Bayesian inference](semester1/1.09_bayesian_inference/) | ready |
+| 1.10 ◆ | [Hierarchical models, empirical Bayes, model comparison](semester1/1.10_hierarchical_models_empirical_bayes_model_comparison/) | ready |
+| 1.11 ◆ | [Information theory and proper scoring rules](semester1/1.11_information_theory_and_proper_scoring_rules/) | ready |
+| 1.12 | [Decision theory and risk](semester1/1.12_decision_theory_and_risk/) | ready |
+| 1.13 ◆ | [Monte Carlo, importance sampling, MCMC](semester1/1.13_monte_carlo_importance_sampling_mcmc/) | ready |
+| 1.14 ◆ | [Variational inference and the Laplace approximation](semester1/1.14_variational_inference_and_the_laplace_approximation/) | ready |
+| 1.P | [Project 1 (two weeks): the instrument budget](semester1/1.15_project/) | ready |
 | | **Semester 2 — Models, simulators, guaranteed prediction** | |
-| 2.1 ◆ | [Gaussian processes I](semester2/2.01_gaussian_processes_i/) | outline |
-| 2.2 ◆ | [Gaussian processes II and spatial statistics](semester2/2.02_gaussian_processes_ii_and_spatial_statistics/) | outline |
-| 2.3 | [Forward UQ and global sensitivity analysis (sprint)](semester2/2.03_forward_uq_and_global_sensitivity_analysis/) | outline |
-| 2.4 ◆ | [Bayesian inverse problems and optimal estimation](semester2/2.04_bayesian_inverse_problems_and_optimal_estimation/) | outline |
-| 2.5 | [Filtering, smoothing, sequential Monte Carlo (sprint on Kalman)](semester2/2.05_filtering_smoothing_sequential_monte_carlo/) | outline |
+| 2.1 ◆ | [Gaussian processes I](semester2/2.01_gaussian_processes_i/) | ready |
+| 2.2 ◆ | [Gaussian processes II and spatial statistics](semester2/2.02_gaussian_processes_ii_and_spatial_statistics/) | ready |
+| 2.3 | [Forward UQ and global sensitivity analysis (sprint)](semester2/2.03_forward_uq_and_global_sensitivity_analysis/) | ready |
+| 2.4 ◆ | [Bayesian inverse problems and optimal estimation](semester2/2.04_bayesian_inverse_problems_and_optimal_estimation/) | ready |
+| 2.5 | [Filtering, smoothing, sequential Monte Carlo (sprint on Kalman)](semester2/2.05_filtering_smoothing_sequential_monte_carlo/) | ready |
 | 2.6 ◆ | [Model discrepancy and simulation-based inference](semester2/2.06_model_discrepancy_and_simulation_based_inference/) | outline |
-| 2.7 | [Generalised Bayes, misspecification, PAC-Bayes](semester2/2.07_generalised_bayes_misspecification_pac_bayes/) | outline |
+| 2.7 | [Generalised Bayes, misspecification, PAC-Bayes](semester2/2.07_generalised_bayes_misspecification_pac_bayes/) | ready |
 | 2.C | [Consolidation and gate](semester2/2.07c_consolidation_gate/) | outline |
-| 2.8 ◆ | [Calibration I](semester2/2.08_calibration_i/) | outline |
+| 2.8 ◆ | [Calibration I](semester2/2.08_calibration_i/) | ready |
 | 2.9 | [Calibration II: tests, multicalibration, decision calibration](semester2/2.09_calibration_ii_tests_multicalibration_decision_calibration/) | outline |
-| 2.10 ◆ | [Distributional regression](semester2/2.10_distributional_regression/) | outline |
-| 2.11 ◆ | [Conformal prediction I](semester2/2.11_conformal_prediction_i/) | outline |
+| 2.10 ◆ | [Distributional regression](semester2/2.10_distributional_regression/) | ready |
+| 2.11 ◆ | [Conformal prediction I](semester2/2.11_conformal_prediction_i/) | ready |
 | 2.12 ◆ | [Conformal prediction II: conditional coverage, shift, online](semester2/2.12_conformal_prediction_ii_conditional_coverage_shift/) | outline |
 | 2.13 | [Conformal prediction III: dependence, risk control, predictive distributions](semester2/2.13_conformal_prediction_iii_dependence_risk_control/) | outline |
-| 2.14 ◆ | [Validation with imperfect references](semester2/2.14_validation_with_imperfect_references/) | outline |
+| 2.14 ◆ | [Validation with imperfect references](semester2/2.14_validation_with_imperfect_references/) | ready |
 | 2.P | [Project 2 (two weeks): the retrieval budget, three ways](semester2/2.15_project/) | outline |
 | | **Semester 3 — Deep-learning UQ, generative and scientific ML** | |
-| 3.1 ◆ | [Overconfidence and aleatoric modelling](semester3/3.01_overconfidence_and_aleatoric_modelling/) | outline |
-| 3.2 ◆ | [Errors-in-variables and data-centric uncertainty](semester3/3.02_errors_in_variables_and_data_centric/) | outline |
+| 3.1 ◆ | [Overconfidence and aleatoric modelling](semester3/3.01_overconfidence_and_aleatoric_modelling/) | ready |
+| 3.2 ◆ | [Errors-in-variables and data-centric uncertainty](semester3/3.02_errors_in_variables_and_data_centric/) | ready |
 | 3.3 ◆ | [Bayesian neural networks](semester3/3.03_bayesian_neural_networks/) | outline |
 | 3.4 | [Function-space view: NNGP, NTK, linearised Laplace](semester3/3.04_function_space_view_nngp_ntk_linearised/) | outline |
 | 3.5 ◆ | [Ensembles, SWAG and Laplace in practice](semester3/3.05_ensembles_swag_and_laplace_in_practice/) | outline |
