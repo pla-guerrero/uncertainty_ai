@@ -1,0 +1,33 @@
+- q: "Belief update of a POMDP."
+  a: "\\(b'(s')=O(o|s',a)\\sum_s T(s'|s,a)b(s)/P(o|b,a)\\): predict with the action, weight with the observation, normalise. The policy does not appear."
+  tags: [pomdp, belief]
+- q: "In which sense is the belief sufficient?"
+  a: "Among all policies that use the full history there is an optimal one that uses only the belief and the steps to go. It holds relative to the model: a shared error left out of the state breaks it."
+  tags: [pomdp, belief]
+- q: "What is an alpha-vector?"
+  a: "The expected return of one complete conditional plan (action now, plan after each reading) as a function of the true state. The belief only supplies the weights."
+  tags: [pomdp, alpha-vectors]
+- q: "Why is the finite-horizon value function piecewise linear and convex?"
+  a: "\\(P(o|b,a)\\) cancels the normaliser of the posterior, so each plan's value is linear in \\(b\\). \\(V_n\\) is the maximum over finitely many plans. Needs finite states, actions, observations."
+  tags: [pomdp, alpha-vectors, derivation]
+- q: "How many vectors does an exact backup build before pruning?"
+  a: "\\(|A|\\,|\\Gamma_{n-1}|^{|O|}\\): for each action, one assignment of an old vector to every observation."
+  tags: [pomdp, alpha-vectors]
+- q: "Why is the gross value of an observation non-negative, and when is it zero?"
+  a: "The posteriors average to the predicted belief and \\(V_{n-1}\\) is convex: Jensen. Zero iff one vector is optimal at every posterior that can occur, i.e. no reading changes the plan."
+  tags: [pomdp, value-of-information]
+- q: "One look has value zero. Is looking pointless?"
+  a: "Not necessarily. Values of looks do not add: a first look can be worth taking because it makes a second one decisive. The value uses \\(V_{n-1}\\), not \\(V_0\\)."
+  tags: [pomdp, value-of-information]
+- q: "What is QMDP, and why is its value an upper bound?"
+  a: "\\(\\max_a\\sum_s b(s)Q^{MDP}(s,a)\\): it assumes that the state is revealed after the next step. Free perfect information cannot have less value than the real observations."
+  tags: [pomdp, qmdp]
+- q: "State precisely: QMDP does not pay for information."
+  a: "Its values contain \\(T\\) and \\(r\\) but not \\(O\\). Of two actions with the same transitions it takes the cheaper one, however different their observations. It may still look, if that is the cheapest way to pass a step."
+  tags: [pomdp, qmdp]
+- q: "Why does POMCP fail with continuous observations, and what does POMCPOW change?"
+  a: "Every reading is new, so each node holds one state and plans as if it knew the truth; values tend to QMDP's. POMCPOW inserts each arriving state into existing nodes with weight \\(O(o|s',a)\\)."
+  tags: [pomdp, tree-search]
+- q: "INTEGRATIVE. A UAV takes 12 looks at a plot from one height and then errs more often than its belief states. Name two different causes from this week and a check for each."
+  a: "(1) The planner ignores the sensor (QMDP or one state per node): it never descends; check whether its choice changes when the noise at low height is set to zero. This alone wastes looks but leaves the belief calibrated. (2) The looks share a calibration error (Weeks 1.6, 4.14), so the belief is overconfident: check by comparing stated probabilities with outcomes per flight, with the flight as unit. Only (2) explains the excess errors; the remedy is to add the shared error to the state and to visit a reference."
+  tags: [pomdp, calibration, integrative]

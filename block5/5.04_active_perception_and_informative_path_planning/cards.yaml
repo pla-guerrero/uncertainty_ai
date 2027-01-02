@@ -1,0 +1,33 @@
+- q: "Why does the posterior covariance of a GP not depend on the readings, even if the looks were chosen adaptively?"
+  a: "The choice factors \\(\\pi(x_t|D_{t-1})\\) do not contain f and cancel. The log posterior is quadratic in f with precision \\(K^{-1}+\\sum g_tg_t^\\top/\\sigma^2(x_t)\\); the readings appear in the linear term, hence in the mean only."
+  tags: [gp, planning]
+- q: "Adaptive against fixed plans for a loss that is a function of the posterior covariance: statement and conditions."
+  a: "No policy beats the best plan fixed before take-off. Needs a Gaussian prior with known kernel, noise known per look, and a feasible set known in advance."
+  tags: [planning, adaptivity]
+- q: "Which departures can make adapting worthwhile?"
+  a: "Noise that depends on the value; hyperparameters learned in flight; a loss that depends on the mean (level set, maximum, decision); a feasible set that depends on what is met."
+  tags: [planning, adaptivity]
+- q: "Noise depends on altitude. Is that a reason to replan in flight?"
+  a: "No. The altitude is chosen, so its noise is known beforehand. It makes the plan three-dimensional, not adaptive."
+  tags: [planning, adaptivity]
+- q: "Expected labelling error of a plot after looks that reduce v to v'."
+  a: "\\(e(a,\\rho)=E_u\\Phi(-|a+\\rho u|/\\sqrt{1-\\rho^2})\\), \\(a=(m-h)/\\sqrt v\\), \\(\\rho^2=1-v'/v\\). At the threshold: \\(\\arccos(\\rho)/\\pi\\)."
+  tags: [level-set, value-of-information]
+- q: "Why is the mutual information of looks with the field submodular?"
+  a: "The increment is \\(H[y_j|y_A]-H[y_j|f]\\). With readings independent given f the second term does not depend on A, and the first falls as A grows. A shared calibration offset breaks the independence."
+  tags: [submodularity, information]
+- q: "Greedy bound for a normalised, monotone, submodular function: statement and the key inequality."
+  a: "\\(g(O)-g(A_i)\\le k[g(A_{i+1})-g(A_i)]\\), so the gap shrinks by \\(1-1/k\\) per pick: l picks reach \\(1-e^{-l/k}\\) of the best k, and \\(1-1/e\\) for l = k."
+  tags: [submodularity, greedy]
+- q: "Which step of the greedy proof fails under a travel budget?"
+  a: "That every element of the best set was available to greedy at the same cost. Both greedy rules (largest gain, largest gain per second) can be arbitrarily bad, and the cost of a path is not a sum over its looks."
+  tags: [greedy, planning]
+- q: "With pixel noise only, how does the total precision of one image depend on altitude, and what follows?"
+  a: "Not at all: plots per image grow as z squared and so does the variance per plot. High images spread the same precision over more plots; only noise that grows faster (the path, for O2-A) brings the vehicle down."
+  tags: [sensor, altitude]
+- q: "What must a fair comparison of a planner with a lawnmower contain?"
+  a: "Equal flight time with turns and climbs; a pattern tuned in altitude and spacing under the same model; the same fields for both; paired differences over fields with an interval; true errors, not the error stated by the planner's own map."
+  tags: [evaluation, planning]
+- q: "INTEGRATIVE. A colleague proposes an adaptive UAV planner for a stress map and shows its posterior error falling faster than that of a lawnmower on one field. What do you ask for before you adopt it?"
+  a: "The loss: if it is a variance with known hyperparameters, a fixed plan does as well. How the lawnmower was tuned and whether turns and climbs are counted. True labelling errors on many independent fields with paired intervals, since the stated error rests on the model and the planner follows the model's optimism. What happens when length-scale and noise are wrong. Errors shared by all images, which no path removes. Whether the product needs more than the contour: averages over adaptive readings are biased. And whether the gain, in the units of the decision, is worth the complexity."
+  tags: [integrative, planning, evaluation]

@@ -1,0 +1,33 @@
+- q: "Distributional Bellman operator for a fixed policy."
+  a: "\\((\\mathcal T^\\pi\\eta)(s,a)\\) is the law of \\(R+\\gamma X\\) with \\((R,S')\\sim P\\), \\(A'\\sim\\pi(\\cdot|S')\\), \\(X\\sim\\eta(S',A')\\)."
+  tags: [rl, distributional]
+- q: "Why is the distributional operator a \\(\\gamma\\)-contraction in maximal \\(W_p\\) for policy evaluation?"
+  a: "Couple both sides with the same \\((R,S',A')\\) and the optimal coupling of the next laws. The reward cancels, \\(\\gamma\\) factors out, and the average over next pairs is at most the maximum."
+  tags: [rl, distributional, wasserstein]
+- q: "Why does the contraction fail for control?"
+  a: "The greedy action depends on the input. At a near tie, inputs at distance \\(2\\epsilon\\) can back up different actions whose laws are \\(\\gamma\\) apart. The means still contract."
+  tags: [rl, distributional]
+- q: "Return distribution against value uncertainty."
+  a: "\\(V[G]=E_M V[G|M]+V_M E[G|M]\\). The first is the spread of the outcome in one world and stays with more data; the second is ignorance about the world, shared by all episodes, and shrinks."
+  tags: [rl, aleatoric, epistemic]
+- q: "TS1 against TS∞ in PETS, and the variance of each after H steps for a constant unknown drift."
+  a: "TS1 redraws the ensemble member each step: \\(H\\tau^2+H\\sigma^2\\). TS∞ keeps it: \\(H^2\\tau^2+H\\sigma^2\\), right when the model error is constant in time."
+  tags: [rl, ensembles]
+- q: "Simulation identity for the value of one policy in model and world."
+  a: "\\(J(\\pi;\\hat P)-J(\\pi;P)=\\frac{\\gamma}{1-\\gamma}E_{\\hat d^\\pi}[(\\hat P-P)V^\\pi]\\): occupancy of the model, value function of the world. Exact."
+  tags: [rl, model-based]
+- q: "Pessimistic guarantee for model-based offline RL, with its assumption."
+  a: "With \\(TV(\\hat P,P)\\le u\\) at all pairs, \\(\\lambda=\\gamma\\varrho/(1-\\gamma)\\) and reward \\(r-\\lambda u\\), the maximiser satisfies \\(J(\\hat\\pi)\\ge J(\\pi)-2\\lambda\\mathcal E(\\pi)\\) for every \\(\\pi\\). An ensemble's spread is not such a u by construction."
+  tags: [rl, offline]
+- q: "Where do the optimistic and the pessimistic regret bounds evaluate the model error?"
+  a: "Pessimism: along the policy compared with (coverage needed). Optimism: along the policy played, so a large error is visited and reduced. Offline that second branch is missing."
+  tags: [rl, exploration, offline]
+- q: "Fixed point of CQL (tabular, exact), and for which policy the value is a lower bound."
+  a: "\\(\\hat Q=\\mathcal T^\\pi\\hat Q-\\alpha(\\mu/\\beta-1)\\). For \\(\\pi=\\mu\\) the average penalty is \\(\\alpha\\chi^2\\ge0\\). A greedy action with \\(\\mu<\\beta\\) gets a bonus instead."
+  tags: [rl, offline, cql]
+- q: "A dynamics network outputs a variance. When does it deserve the name aleatoric?"
+  a: "Where residuals were available to fit it. Away from the data it is an extrapolation: in the lab five times the true noise near upright, while the noise was the same everywhere."
+  tags: [calibration, ensembles]
+- q: "INTEGRATIVE. You get a log of flights with an autopilot and must propose a better one without flying. Which uncertainties enter, which bound can you state, and what do you report?"
+  a: "Return noise (aleatoric) and model error (epistemic, common to all future flights, Week 1.6). Fit an ensemble, check its calibration in and out of the log (Weeks 1.11, 3.5), penalise where the log is thin. The guarantee is relative to policies the log covers, and only if the penalty bounds the error. Report cloning as a baseline, the data set as the unit, a corrected family of comparisons (Week 4.13), and how the penalty was chosen."
+  tags: [integrative, rl, offline]

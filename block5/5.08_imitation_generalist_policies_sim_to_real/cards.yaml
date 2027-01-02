@@ -1,0 +1,33 @@
+- q: "Bound on the cost of behaviour cloning, with its assumptions."
+  a: "\\(J(\\hat\\pi)-J(\\pi^*)\\le\\sum_t(T-t+1)\\epsilon_t\\le T^2\\epsilon\\). Step costs in [0,1], same dynamics, deterministic expert, \\(\\epsilon_t\\) the disagreement in the population of the expert's states."
+  tags: [imitation]
+- q: "The key step in the derivation of the quadratic bound."
+  a: "Couple the two runs with common random numbers. Up to the first disagreement they coincide, so it happens in a state of the expert, with probability at most \\(\\epsilon_t\\) at step t, and costs at most \\(T-t+1\\)."
+  tags: [imitation]
+- q: "An example that attains the order \\(\\epsilon T^2\\)."
+  a: "On/off track: leave with probability \\(\\epsilon\\), never return, cost 1 per step off. Expected cost \\(\\approx\\epsilon T(T+1)/2\\) while \\(\\epsilon T\\le 1\\)."
+  tags: [imitation]
+- q: "Performance-difference lemma."
+  a: "\\(J(\\hat\\pi)-J(\\pi^*)=\\sum_t E_{s\\sim d_t^{\\hat\\pi},a\\sim\\hat\\pi}[Q_t^*(s,a)-V_t^*(s)]\\): learner's states, expert's values. Proof: telescope \\(V_t^*\\) along the learner's run."
+  tags: [imitation, mdp]
+- q: "DAgger: bound, and the two things it needs."
+  a: "Best of N policies: \\(\\le uT(\\epsilon_N+\\gamma_N)\\). Labels in the learner's own states (no-regret on the aggregated data), and recoverability \\(Q^*-V^*\\le u\\) with small u. On a cliff \\(u=T\\) and nothing is gained."
+  tags: [imitation, dagger]
+- q: "Why does squared-error cloning average modes while a diffusion policy, also trained with a squared error, does not?"
+  a: "Both learn a conditional mean. Cloning conditions on s only. The flow conditions also on the noisy action \\(a_t\\), which reveals the mode; the initial noise makes the choice."
+  tags: [diffusion-policy]
+- q: "Denoiser for modes \\(\\pm m\\) on \\(a_t=ta+(1-t)\\varepsilon\\), and when the centre starts to repel."
+  a: "\\(E[a|a_t]=m\\tanh(t m a_t/(1-t)^2)\\); repels once \\(t m^2>(1-t)^2\\), at t = 0.382 for m = 1."
+  tags: [diffusion-policy]
+- q: "Spread of sampled actions against disagreement of an ensemble of velocity fields."
+  a: "Spread tends to the covariance of the demonstrated actions (large where there are two good ways). Disagreement tends to zero where there are data and is large outside them."
+  tags: [uncertainty, diffusion-policy]
+- q: "What does a conformal alarm calibrated on successful nominal episodes guarantee, and what not?"
+  a: "At most \\(\\alpha\\) false alarms per new successful nominal episode, with \\(S=\\max_k m_k\\) and the episode as the unit. Nothing about the share of failures detected, nothing under shift."
+  tags: [conformal, robotics]
+- q: "Effect of drag that the simulator lacks on a fitted friction coefficient."
+  a: "\\(\\mu_{eff}\\approx\\mu(1+2z/3)\\), \\(z=c_d v/(\\mu g)\\): it depends on the speed of the calibration. Simulation-based calibration still passes; the error appears when the task is faster."
+  tags: [sim-to-real, misspecification]
+- q: "INTEGRATIVE. A flight policy cloned from 30 recorded flights, with an alarm and a simulator fitted to three hover tests, is offered to you as 'validated to 99.9 % with a 90 % guarantee'. What do you ask?"
+  a: "99.9 % of what: agreement in the expert's states, split by flight or by frame? What happens after a wrong command (recoverability), and was the policy ever evaluated in its own states? 90 % of what: false alarms in nominal successful flights, which says nothing about detected failures or new conditions; how many flights calibrated it, and what can the observations not contain? Were the simulator's parameters fitted near the speeds of the task, and was the fit checked against real data that could contradict it, and not only by simulation-based calibration?"
+  tags: [integrative, imitation, conformal, sim-to-real]
