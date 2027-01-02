@@ -1,0 +1,33 @@
+- q: "Integrated gradients: definition and completeness."
+  a: "\\(a_i=(x_i-x_i')\\int_0^1\\partial_i f(x'+\\alpha(x-x'))d\\alpha\\); \\(\\sum_i a_i=f(x)-f(x')\\)."
+  tags: [attribution]
+- q: "Regularity needed for completeness, and why 'differentiable almost everywhere' is not enough."
+  a: "f locally Lipschitz (so f along the path is absolutely continuous) and differentiable at almost every point of the path. The path has measure zero in input space and may lie inside a kink."
+  tags: [attribution, analysis]
+- q: "A ReLU network, path inside a kink: what is safe and what is not?"
+  a: "The sum is safe: the unit's argument is constant along the path, so the slope the software assigns is multiplied by zero. The shares depend on the implementation: max(1,1) gives (1,0), (0,1) or (½,½)."
+  tags: [attribution, analysis]
+- q: "How does the completeness gap fall with the number m of midpoints?"
+  a: "Smooth network: \\(m^{-2}\\). ReLU network: \\(m^{-1}\\), at most V/(2m) with V the summed jumps of the directional derivative. It is a quadrature error only."
+  tags: [attribution, numerics]
+- q: "When is gradient times input an exact attribution?"
+  a: "When f is homogeneous of degree one (Euler): ReLU network without biases, baseline 0. With biases \\(f=z^\\top\\nabla_z f+\\sum_l b_l^\\top\\nabla_{b_l}f\\)."
+  tags: [attribution, homogeneity]
+- q: "How does an attribution change under \\(x=Tz\\)?"
+  a: "\\(a_{z,k}=\\Delta z_k(T^\\top\\bar g)_k\\) with \\(\\Delta z=T^{-1}\\Delta x\\). The total is unchanged, the shares are not."
+  tags: [attribution, coordinates]
+- q: "Why are per-band attributions of an FLD-like network unreadable, and what is the remedy?"
+  a: "They are two large cancelling numbers (104.36 and -102.86 for F = 1.5) that describe reflected light. Use (r, F) or common and differential mode: the reflectance or common part is zero, the other carries F."
+  tags: [attribution, coordinates, fld]
+- q: "LRP: what is conserved, and what is LRP-0 for a ReLU network?"
+  a: "At each layer the summed relevance, minus what the biases absorb. LRP-0 is gradient times input. Rules with \\(\\gamma>0\\) are smoother and violate implementation invariance."
+  tags: [attribution, lrp]
+- q: "Grad-CAM: construction and when it adds up."
+  a: "\\(\\alpha_k=\\frac1N\\sum_p\\partial f/\\partial A_{kp}\\), map \\(\\mathrm{relu}(\\sum_k\\alpha_kA_{kp})\\). For a linear head on spatial means the map before the ReLU sums to f minus the bias. The ReLU drops negative evidence, wrong for regression."
+  tags: [attribution, gradcam]
+- q: "What do attention weights not show?"
+  a: "The sign of an effect, which output is meant, the content that was moved, what later layers did with it, and any amount in units of the output."
+  tags: [attribution, transformers]
+- q: "INTEGRATIVE. You want to publish a map 'pixels responsible for the plot fluorescence' from a trained network on your own frames. What do you state, and which checks can you do without ground truth?"
+  a: "State the output (plot mean, not a pixel), the baseline (a non-fluorescent target of stated reflectance), the coordinates (r, F) with the band ratio used, and the completeness gap. Checks: inputs inside the training range; reflectance attribution near zero; repeatability between frames; null test on a non-fluorescent reference. None shows the map is right, and the map is not an uncertainty: the budget uses the gradient at the input."
+  tags: [integrative, attribution, fld]

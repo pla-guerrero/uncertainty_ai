@@ -1,0 +1,33 @@
+- q: "Integrated gradients: formula and completeness."
+  a: "\\(\\phi_i=(x_i-b_i)\\int_0^1\\partial_i f(b+\\alpha(x-b))d\\alpha\\); \\(\\sum_i\\phi_i=f(x)-f(b)\\) by the chain rule along the path."
+  tags: [xai, integrated-gradients]
+- q: "Why can integrated gradients with a zero baseline not highlight a dark object?"
+  a: "The factor \\(x_i-b_i\\) is near zero there, whatever the model does. Completeness still holds: the credit goes elsewhere."
+  tags: [xai, integrated-gradients]
+- q: "IG attributions of \\(F=(L_{in}-dL_{out})/(1-d)\\) for the zero baseline and for the non-fluorescent reference (default scene)."
+  a: "Zero radiance: +104.36 and -102.86. Reference with the same d and L_out: +1.5 and 0. Both sum to F = 1.5; the baseline is part of the question."
+  tags: [xai, integrated-gradients, fld]
+- q: "The three choices of a removal-based explanation (Covert et al.)."
+  a: "How features are removed, which model behaviour is observed, how the set function is summarised. Deletion metrics make the same choices, so they are not neutral judges."
+  tags: [xai, shapley]
+- q: "Marginal against conditional removal: what does each give up?"
+  a: "Marginal: queries the model at composite points off the data manifold. Conditional: stays on the data but credits features the function never reads, if they are correlated with ones it does."
+  tags: [xai, shapley]
+- q: "Impossibility theorem for complete and linear attributions: statement and assumptions."
+  a: "For any two behaviours on a window around \\(x_j\\), every rule based on the attribution has Spec \\(\\le\\) 1 - Sens (worst case over the class). Needs: baseline mass outside the window, a rich class (prescribed inside, linear tails outside), a complete and linear method."
+  tags: [xai, impossibility]
+- q: "The key step in the proof of the impossibility theorem."
+  a: "For a function of \\(x_j\\) alone, completeness leaves one possible value, \\(g(x_j)-E\\,h(X_j)\\). The slope of the tail outside the window moves \\(E\\,h\\) freely without changing the behaviour inside. So two behaviours can share one attribution."
+  tags: [xai, impossibility]
+- q: "Three things the impossibility theorem does not say."
+  a: "That the attribution of a given network is wrong; that attributions agree poorly with local behaviour on average; that the model cannot be known: evaluating it at the two points answers the local question."
+  tags: [xai, impossibility]
+- q: "How does a model fool marginal SHAP, and what happens to the hidden feature's attribution under an ideal detector?"
+  a: "It answers recognisable composite points with a harmless model \\(\\psi\\). Then \\(\\phi^e_j=\\phi^\\psi_j+(\\Delta_N-\\Delta_\\emptyset)/p\\): the hidden feature gets the same extra credit as every other feature."
+  tags: [xai, shapley, adversarial]
+- q: "Probability that an evaluation on n tiles orders two methods wrongly."
+  a: "About \\(\\Phi(-\\Delta\\sqrt n/\\sigma_D)\\), with \\(\\sigma_D\\) the standard deviation of the paired difference. It covers the tiles only: not the training seed, not the choice of metric or fill."
+  tags: [xai, bootstrap, ranking]
+- q: "INTEGRATIVE. A report shows a SHAP plot and states that the stress classifier relies on NIR, and that the method scored best on a faithfulness metric. What do you ask before believing it?"
+  a: "Which background or baseline, as values, and what contrast that means. Whether the claim is about the contrast or about local change (then query the model; the impossibility theorem forbids the inference in general). Whether the queries were off the manifold, and whether an on-manifold version credits something else, such as the time of the flight. Whether the map changes under parameter randomisation. Which fill the metric used and whether it matches the method's baseline; paired intervals over tiles (blocks for one orthomosaic), corrected for the number of pairs, and results for several training seeds."
+  tags: [integrative, xai, bootstrap]

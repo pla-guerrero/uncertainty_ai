@@ -1,0 +1,5 @@
+# From Week 4.1, on top of requirements-semester2.txt
+shap>=0.51
+interpret-core>=0.7
+captum>=0.8
+quantus>=0.6

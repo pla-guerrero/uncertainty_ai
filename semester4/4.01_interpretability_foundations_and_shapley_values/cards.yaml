@@ -1,0 +1,33 @@
+- q: "The four Shapley axioms."
+  a: "Efficiency: values sum to \\(v(N)\\). Symmetry: interchangeable players get the same. Null player: no contribution anywhere, no pay. Additivity: \\(\\phi(v+w)=\\phi(v)+\\phi(w)\\)."
+  tags: [shapley]
+- q: "Idea of the uniqueness proof of the Shapley value."
+  a: "Unanimity games \\(u_T\\) are a basis, \\(v=\\sum_T c_T u_T\\). Null, symmetry and efficiency fix \\(\\phi_i(c_Tu_T)=c_T/|T|\\) for \\(i\\in T\\); additivity adds them up: \\(\\phi_i=\\sum_{T\\ni i}c_T/|T|\\)."
+  tags: [shapley, derivation]
+- q: "Shapley effect in terms of Sobol indices, and the condition."
+  a: "Independent inputs: the dividends of the variance game are the \\(S_u\\), so \\(\\mathrm{Sh}_i=\\sum_{u\\ni i}S_u/|u|\\) and \\(S_i\\le\\mathrm{Sh}_i\\le T_i\\)."
+  tags: [shapley, sobol]
+- q: "Can an input that the model ignores and that is independent of the output have a positive Shapley effect?"
+  a: "Yes, with dependent inputs: \\(Y=X_3\\), \\(X_2=X_3+X_1\\) gives \\(\\mathrm{Sh}_1=1/12\\). \\(X_1\\) cleans \\(X_2\\). It is information, not use."
+  tags: [shapley, dependence]
+- q: "For independent inputs, which statistic of the SHAP values is the Shapley effect?"
+  a: "\\(\\mathrm{Cov}(\\phi_i,f)/V\\). The variance \\(\\mathbb V[\\phi_i]/V=\\sum_{u\\ni i}S_u/|u|^2\\) is smaller (or equal), and \\(\\mathbb E|\\phi_i|\\) is neither."
+  tags: [shap, sobol]
+- q: "Marginal against conditional value function: definition and the property each one has."
+  a: "Marginal \\(\\mathbb E[f(x_S,X_{\\sim S})]\\): unused inputs get zero, but \\(f\\) is evaluated off the data. Conditional \\(\\mathbb E[f(X)|X_S=x_S]\\): depends only on \\(f\\) where the data are, but credits unused correlated inputs."
+  tags: [shap, dependence]
+- q: "Both radiances 2 % too high, error of F is 0.03. Marginal attributions, and what they mean?"
+  a: "+2.09 to \\(L_\\text{in}\\), -2.06 to \\(L_\\text{out}\\): the effect of resetting one radiance alone, a state the instrument does not enter. In common and differential mode: 0.03 and 0."
+  tags: [shap, case-study]
+- q: "PD, ALE and conditional mean for \\(f=x_1x_2\\), standard normal pair with correlation \\(\\rho\\)."
+  a: "PD: 0 (set \\(x_1\\) by hand). ALE: \\(\\rho z^2/2\\) (nudge it where the data are). Conditional mean: \\(\\rho z^2\\) (cells with this \\(x_1\\))."
+  tags: [effects]
+- q: "What does permutation importance estimate, and what goes wrong with correlated inputs?"
+  a: "For \\(f=\\mathbb E[Y|X]\\): \\(\\mathbb E[(f(X)-f(X_{\\sim i},X_i'))^2]\\), equal to \\(2VT_i\\) if inputs are independent. With correlation the shuffled rows are impossible cases, and the value can exceed \\(V\\) many times."
+  tags: [importance]
+- q: "What does the standard error of a sampled SHAP value leave out?"
+  a: "The choice and finite size of the background, the fit of the model (refits change attributions), and whether the coordinates make sense. It covers only the random orders and draws."
+  tags: [shap, uncertainty]
+- q: "INTEGRATIVE. A reviewer asks for 'a SHAP plot' of your fluorescence model. What do you need to decide and report, and what might you offer instead?"
+  a: "Decide who asks and why (function, information or cause). Report the value function (marginal, conditional, path-dependent), the background, the coordinates and the variation over refits. Use coordinates that vary separately: retrieval and brightness, not two radiances correlated at 0.9995. Offer instead: an additive model whose curves are the model, if it predicts as well on blocked folds; the loss of accuracy when a variable is dropped and the model refitted; the uncertainty budget of the retrieval, which an attribution does not replace."
+  tags: [integrative, shap, case-study]
