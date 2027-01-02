@@ -1,0 +1,33 @@
+- q: "What does a simulator provide, and what does it not provide, for Bayesian inference?"
+  a: "Draws from \\(p(x|\\theta)=\\int p(x,z|\\theta)dz\\) with the latent variables \\(z\\) integrated by sampling. It does not provide the value of that density. Inference must work from pairs \\((\\theta, x)\\)."
+  tags: [sbi]
+- q: "Kennedy–O'Hagan model, and the fact that limits it."
+  a: "Observation = simulator(θ) + discrepancy δ + noise, with a prior (a GP) on δ. The likelihood depends on θ and δ only through simulator(θ)+δ, so data cannot separate a change of θ from a discrepancy of the same shape. The prior of δ does."
+  tags: [discrepancy, identifiability]
+- q: "Linear simulator with sensitivity \\(J\\), discrepancy \\(\\delta=J c\\,t\\), \\(t\\sim N(0,\\tau^2)\\), flat prior on θ: posterior covariance with unlimited data?"
+  a: "\\(\\tau^2 c c^\\top\\): the prior of the discrepancy, mapped to the parameter. A discrepancy shape outside the column space of \\(J\\) gives zero; a flexible one gives \\((J^\\top\\Sigma_\\delta^{-1}J)^{-1}\\)."
+  tags: [discrepancy, identifiability]
+- q: "Floor of \\(u(F)\\) when the simulator's band depth is uncertain by \\(\\tau_d\\) and only the target is observed."
+  a: "\\(|\\partial F/\\partial d|\\,\\tau_d = 254.6\\,\\tau_d\\). For a 20 pm filter tolerance in the teaching model (0.74 % of d): 0.75, against 0.13 from noise. More pixels do not lower it."
+  tags: [discrepancy, fld]
+- q: "What does rejection ABC with tolerance ε sample from, exactly?"
+  a: "The posterior of the model \\(x_o = x + \\xi\\), \\(\\xi\\) uniform on the ε-ball. It is too wide by the ball's variance, \\(\\varepsilon^2/(k+2)\\) per axis for k summaries, mapped to the parameter."
+  tags: [abc]
+- q: "Cost of ABC as a function of tolerance and number of summaries."
+  a: "Acceptance probability \\(\\approx p(x_o)c_k\\varepsilon^k\\). Halving ε costs \\(2^k\\). Practical for a handful of well-scaled summaries only."
+  tags: [abc]
+- q: "Loss of neural posterior estimation and what its minimiser is."
+  a: "\\(-E_{p(\\theta)p(x|\\theta)}\\log q_\\phi(\\theta|x) = E_{p(x)}KL(p(\\theta|x)\\|q_\\phi)+\\)const. Minimised by the posterior for almost every x of the prior predictive. No likelihood evaluations; accuracy is an average over \\(p(x)\\)."
+  tags: [sbi, npe]
+- q: "NPE, NLE, NRE: what each learns and what is needed afterwards."
+  a: "NPE: \\(q(\\theta|x)\\), sample directly, fully amortised. NLE: \\(q(x|\\theta)\\), then MCMC. NRE: a classifier of joint against shuffled pairs whose log-odds are \\(\\log p(x|\\theta)-\\log p(x)\\), then MCMC."
+  tags: [sbi]
+- q: "State the theorem behind simulation-based calibration and the key step of its proof."
+  a: "If \\(\\theta^*\\sim p(\\theta)\\), \\(x^*\\sim p(x|\\theta^*)\\) and \\(\\theta_{1..L}\\) are independent exact posterior draws given \\(x^*\\), the rank of \\(\\theta^*\\) among them is uniform on \\(\\{0..L\\}\\). Key step: \\(p(\\theta)p(x|\\theta)=p(x)p(\\theta|x)\\), so given \\(x^*\\) the generating parameter is itself a posterior draw; the L+1 values are exchangeable."
+  tags: [sbc]
+- q: "What SBC can and cannot show."
+  a: "Can: wrong width (hump if too wide, U if too narrow), bias (slope), above a resolution of \\(0.5/\\sqrt N\\) in central-half coverage. Cannot: that a posterior is informative (the prior passes), that a single posterior is right, or anything about the instrument: no measured datum enters the test."
+  tags: [sbc]
+- q: "INTEGRATIVE. A neural posterior for F was trained on a simulator of your camera and 'passed SBC'. List what has been established, what has not, and what you would measure to close the gap."
+  a: "Established: the network inverts the simulator, on average over the prior, to within the resolution of the number of replicates. Not established: that the simulator matches the instrument (filter centre, path, angle of incidence), so the posterior may be narrow around a wrong value (Week 1.9); with as many parameters as informative summaries there are no residuals to show it. Not established either: accuracy at one particular observation, or validity outside the training range. To close the gap: check the flight data against the simulator's range; put the uncertain instrument quantities into the simulator with priors (honest, but the floor is |dF/dd| tau_d); above all, measure the discrepancy on a target of known fluorescence through the same filter and path: a non-fluorescent reference for the additive part, a known non-zero source for the scale."
+  tags: [integrative, sbc, discrepancy, fld]
