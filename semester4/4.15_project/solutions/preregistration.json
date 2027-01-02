@@ -1,0 +1,50 @@
+{
+  "choices": {
+    "alpha": 0.1,
+    "unit": "day",
+    "days": {
+      "calibration": 15,
+      "test": 15,
+      "min_training": 6
+    },
+    "split_seed": 4,
+    "patch": 8,
+    "grid": [
+      2,
+      3
+    ],
+    "members": 10,
+    "decays": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "family": [
+      [
+        "repair",
+        "FLD"
+      ],
+      [
+        "network",
+        "FLD"
+      ],
+      [
+        "network",
+        "repair"
+      ]
+    ],
+    "score": "interval score of the calibrated visible interval on injected panels, mean per day",
+    "test": "two-sided paired t test over test days, Holm over the family, level 0.05",
+    "min_coverage": 0.85,
+    "alarm_p": 0.1,
+    "sza_margin": 1.0,
+    "h_max": 0.2,
+    "minutes_if_missing": 3.0,
+    "u_haze": 0.0003,
+    "u_session": 0.002121320343559643,
+    "u_height": 5.0,
+    "kappa_F": 0.0004,
+    "sun": 0.0010629179673510237
+  },
+  "sha256": "97dd7a6bc7edeb3ef28ac811872ad4d0f896b3cebd8771f8fa3c51b5cf4af313"
+}
