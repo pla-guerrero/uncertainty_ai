@@ -1,0 +1,33 @@
+- q: "The ELBO: definition and its three forms."
+  a: "\\(\\mathcal L(q)=\\mathbb E_q[\\log p(y,\\theta)-\\log q(\\theta)]\\). (a) \\(\\log p(y)-\\mathrm{KL}(q\\|p(\\theta|y))\\): evidence minus gap. (b) \\(\\mathbb E_q[\\log p(y|\\theta)]-\\mathrm{KL}(q\\|p(\\theta))\\): fit minus complexity. (c) \\(\\mathbb E_q[\\log p(y,\\theta)]+\\mathbb H[q]\\): energy plus entropy, the form that is computed."
+  tags: [vi, elbo]
+- q: "Why is the ELBO a lower bound, and what can it tell you without a reference solution?"
+  a: "The gap is a KL divergence, which is non-negative (Gibbs) and zero only for q equal to the posterior. For one model and data set a higher ELBO is a smaller divergence, so it ranks families. It does not say how large the remaining gap is, and differences of ELBOs between models are not log Bayes factors."
+  tags: [vi, elbo]
+- q: "The two directions of the KL divergence between an approximation q and a posterior p."
+  a: "\\(\\mathrm{KL}(q\\|p)\\) averages under q: forbids mass where p has none, ignores parts of p that q does not reach; needs only expectations under q, so it is the one that can be optimised. \\(\\mathrm{KL}(p\\|q)\\) averages under p: q must cover p; among normals it is minimised by matching mean and covariance."
+  tags: [vi, divergence]
+- q: "Mean-field coordinate update, and its result for a normal target with precision matrix \\(\\Lambda\\)."
+  a: "\\(\\log q_i^*(\\theta_i)=\\mathbb E_{-i}[\\log p(y,\\theta)]+\\text{const}\\). Normal target: right means, variances \\(1/\\Lambda_{ii}\\), the conditional variances; in two dimensions \\(1-\\rho^2\\) times the marginal ones. Gap \\(\\tfrac12\\log(\\prod_i\\Lambda_{ii}/|\\Lambda|)\\); the means converge by a factor \\(\\rho^2\\) per sweep."
+  tags: [vi, mean-field]
+- q: "'Variational inference underestimates variance.' State it precisely."
+  a: "With a product family and the reverse divergence, the marginal variances of correlated parameters come out as conditional variances: too small. A function of several parameters can come out too wide: the product is too narrow along the ridge of the posterior and too wide across it (calibration line: each parameter 0.41 of its width, the radiance 37 % too wide)."
+  tags: [vi, mean-field]
+- q: "Hierarchy with known \\(\\tau\\): what does mean-field do to the variance of \\(\\mu\\) in centred and in non-centred coordinates?"
+  a: "True variance \\((s^2+\\tau^2)/J\\). Centred \\((\\mu,\\theta_j)\\): \\(\\tau^2/J\\), a factor \\(1-B\\). Non-centred \\((\\mu,\\eta_j)\\), \\(\\theta_j=\\mu+\\tau\\eta_j\\): \\(s^2/J\\), a factor \\(B\\), with \\(B=s^2/(s^2+\\tau^2)\\). Precisely measured groups suit the first, noisy groups the second."
+  tags: [vi, hierarchical]
+- q: "Two estimators of \\(\\nabla_\\lambda\\mathbb E_{q_\\lambda}[g(\\theta)]\\), and what each needs."
+  a: "Score function: \\(\\mathbb E_q[g\\,\\nabla_\\lambda\\log q_\\lambda]\\); needs only values of g, works for discrete unknowns, needs a baseline because its variance depends on additive constants. Reparametrisation: \\(\\theta=T(\\varepsilon,\\lambda)\\), \\(\\mathbb E_\\varepsilon[(\\partial T/\\partial\\lambda)^\\top\\nabla_\\theta g]\\); needs a differentiable model and continuous unknowns, usually lower variance."
+  tags: [vi, gradients]
+- q: "Conditions at the optimum of a variational normal \\(\\mathcal N(m,s^2)\\), against the Laplace approximation."
+  a: "\\(\\mathbb E_q[\\ell']=0\\) and \\(1/s^2=-\\mathbb E_q[\\ell'']\\) with \\(\\ell=\\log p(y,\\cdot)\\): gradient and curvature matched on average over q's own width. Laplace takes \\(\\ell'=0\\) and \\(1/s^2=-\\ell''\\) at one point, the mode."
+  tags: [vi, laplace]
+- q: "The Laplace approximation and the Laplace evidence, with their assumptions."
+  a: "With \\(f=-\\log p(y,\\theta)\\), mode \\(\\hat\\theta\\), Hessian H: \\(p(\\theta|y)\\approx\\mathcal N(\\hat\\theta,H^{-1})\\), \\(\\log p(y)\\approx -f(\\hat\\theta)+\\tfrac d2\\log2\\pi-\\tfrac12\\log|H|\\). Needs an interior mode, positive definite H, and the mass near the mode. It depends on the coordinates: the Jacobian moves the mode and changes the curvature."
+  tags: [laplace, evidence]
+- q: "Hessian of the negative log likelihood for outputs \\(\\mathbf f(\\theta)\\): the decomposition, and the link to the Fisher information."
+  a: "\\(J^\\top\\Lambda_fJ+\\sum_k r_k\\nabla^2f_k\\): generalised Gauss–Newton plus residuals times model curvature. The first term needs first derivatives only and is positive semi-definite; it equals the Fisher information when \\(\\Lambda_f\\) does not depend on y (normal noise, natural parameters). Laplace with it is the exact posterior of the linearised model."
+  tags: [laplace, fisher]
+- q: "INTEGRATIVE. Eight calibration sessions, hierarchical model. The budget needs an upper bound on the between-session standard deviation and the uncertainty of the next session's deviation. You have a mean-field fit, a full-covariance fit and a Laplace approximation of the joint mode. What do you trust, what do you check, and what do you do instead?"
+  a: "Trust none for the spread of tau: the posterior is a funnel, both normal families lose about 40 % of the standard deviation of tau and put its 95 % quantile 10 % low; the joint mode does not exist in centred coordinates and sits at a tau three times too large in non-centred ones. The predictive standard deviation of the next session can look right by compensation of a high mean and a low spread of tau. Check: compare ELBOs of the families (a gap of several tenths of a nat is a warning), change coordinates and see whether the answer moves, and compare the summaries the budget uses with NUTS and its diagnostics. Instead: integrate the normal part exactly and treat tau in one dimension (grid, or Laplace in log tau), or sample; and ask first whether the normal population model fits the sessions at all."
+  tags: [integrative, vi, laplace, hierarchical]
