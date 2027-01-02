@@ -1,0 +1,33 @@
+- q: "BALD: the two forms, and which one is computed."
+  a: "\\(H[\\theta|D]-E_y H[\\theta|D,x,y] = H[y|x,D]-E_\\theta H[y|x,\\theta]\\), both equal to the mutual information \\(I(y;\\theta|x,D)\\). The predictive form is computed: entropies of the outcome, no retraining."
+  tags: [active-learning, bald]
+- q: "The step that turns one form of BALD into the other."
+  a: "Write the expected entropy reduction as \\(E_{y,\\theta}\\ln[p(\\theta|y)/p(\\theta)]\\) and use Bayes' rule: the ratio equals \\(p(y|\\theta)/p(y)\\)."
+  tags: [active-learning, bald]
+- q: "BALD for a Gaussian outcome, and when it coincides with variance sampling."
+  a: "\\(\\tfrac12\\ln(1+v/\\sigma^2)\\). Same ranking as \\(v\\) and \\(v+\\sigma^2\\) if the noise variance is the same at every candidate."
+  tags: [active-learning, bald]
+- q: "Acquisition that targets an emulator's mean squared error on a target set."
+  a: "Integrated variance reduction \\(\\sum_t C(t,x)^2/(v(x)+\\sigma^2(x))\\). It needs the target inputs, and it does not depend on the outcome."
+  tags: [active-learning, gp]
+- q: "Expected improvement for minimisation, with both derivatives."
+  a: "\\((y_{best}-\\mu)\\Phi(z)+s\\phi(z)\\), \\(z=(y_{best}-\\mu)/s\\). \\(\\partial_\\mu=-\\Phi(z)\\), \\(\\partial_s=\\phi(z)\\): lower mean and larger uncertainty both raise it."
+  tags: [bayesian-optimisation]
+- q: "Expected information gain of a linear-Gaussian experiment, and its link to D-optimality."
+  a: "\\(\\tfrac12\\ln|S_a|/|\\hat S| = \\tfrac12\\sum\\ln(1+\\lambda_i^2)\\). The prior does not depend on the design, so maximising it maximises \\(|K^\\top S_\\epsilon^{-1}K+S_a^{-1}|\\): Bayesian D-optimality."
+  tags: [design, eig]
+- q: "How do the EIG and the degrees of freedom for signal relate?"
+  a: "For n repetitions \\(d\\,EIG/d\\ln n = d_s/2\\): each measured quantity gains half a nat when the data are multiplied by e, an unmeasured one gains nothing."
+  tags: [design, eig, retrieval]
+- q: "Greedy selection: guarantee and conditions."
+  a: "At least \\(1-1/e\\) of the best set of size k for a monotone submodular score. Mutual information is one if the observations are independent given the target and candidates cost the same. A nuisance parameter shared by observations breaks it."
+  tags: [design, submodularity]
+- q: "Why is nested Monte Carlo for the EIG biased, in which direction, and by how much?"
+  a: "The log of an unbiased evidence estimate is low on average (Jensen), and it enters with a minus sign: upwards. Leading term in the linear-Gaussian case \\((e^{2EIG}-1)/2M\\). Only the inner sample size M removes it."
+  tags: [design, eig, monte-carlo]
+- q: "Chosen training points: what stays valid, and what does not?"
+  a: "The posterior stays valid if the model is right, because the choice depends only on observed data. Averages over the chosen points (validation error, conformal quantile) do not: the points are not exchangeable with the target. Keep a random hold-out."
+  tags: [active-learning, conformal, exchangeability]
+- q: "INTEGRATIVE. You have one hour left in a campaign and could add a dark calibration level, more looks at the panel, or more frames per plot. How do you decide?"
+  a: "Name the target (F at a stated radiance, for a stated decision) and compute its posterior variance for each option from one model with offset, gain, drift and noise. Compare per minute. More frames reduce only noise; panel looks reduce the drift, which all pixels share; a dark level matters for shade and, in the stand-in, hardly for sunlit canopy. Information about all parameters is the wrong criterion, as is any option that changes no decision. The answer depends on the assumed drift and reference error, so state how far they can move before the choice changes."
+  tags: [integrative, design, calibration]

@@ -1,0 +1,33 @@
+- q: "Tweedie's formula for \\(x_t=a x_0+s\\varepsilon\\): mean and covariance of \\(x_0\\) given \\(x_t\\)."
+  a: "\\(\\hat x_0=(x_t+s^2\\nabla\\log p_t)/a\\); \\(C_t=(s^2/a)\\,\\partial\\hat x_0/\\partial x_t\\). Holds for any population; needs Gaussian noise."
+  tags: [diffusion, tweedie]
+- q: "The one step of Tweedie's derivation that carries the result."
+  a: "Differentiate \\(p_t=\\int N(x_t;ax_0,s^2)dP(x_0)\\) under the integral: the factor \\((ax_0-x_t)/s^2\\) averaged with weight \\(\\phi_t dP/p_t\\) is a conditional mean."
+  tags: [diffusion, tweedie]
+- q: "Exact decomposition of the conditional score, and the assumption in its second term."
+  a: "\\(\\nabla\\log p_t(x_t|y)=\\nabla\\log p_t(x_t)+\\nabla\\log p_t(y|x_t)\\) with \\(p_t(y|x_t)=\\int p(y|x_0)p(x_0|x_t)dx_0\\); needs \\(y\\) to depend on \\(x_t\\) only through \\(x_0\\)."
+  tags: [diffusion, guidance]
+- q: "What exactly does diffusion posterior sampling (DPS) approximate?"
+  a: "\\(\\mathbb E[p(y|x_0)|x_t]\\approx p(y|\\mathbb E[x_0|x_t])\\): the distribution of \\(x_0\\) given \\(x_t\\) is replaced by a point mass at its mean. It forgets the variance \\(HC_tH^\\top\\)."
+  tags: [diffusion, guidance]
+- q: "DPS guidance over exact guidance for prior \\(N(0,1)\\), datum \\(y=x_0+n\\)."
+  a: "\\(1+\\lambda s^2\\), \\(\\lambda\\) = prior over noise variance: too strong by \\(1+\\lambda\\) at the noise end, right at the data end."
+  tags: [diffusion, guidance]
+- q: "What does DPS sample in the scalar Gaussian case (stochastic sampler)?"
+  a: "\\(N((1-e^{-\\lambda})y,\\ (1-e^{-2\\lambda})/2\\lambda)\\), always narrower than the posterior variance \\(1/(1+\\lambda)\\); half of it for large \\(\\lambda\\), coverage of 95 % intervals → 83 %."
+  tags: [diffusion, guidance, overconfidence]
+- q: "A test of a guided diffusion sampler that needs no reference posterior."
+  a: "Run the reverse SDE and the probability-flow ODE. With the right score they end in the same distribution; with DPS they do not. Agreement does not prove correctness."
+  tags: [diffusion, validation]
+- q: "Why does a network trained on pairs give the conditional score?"
+  a: "Squared error is minimised by \\(\\mathbb E[x_0|x_t,y]\\), and conditional Tweedie turns this into \\(\\nabla\\log p_t(x_t|y)\\). The velocity of flow matching is an affine function of the same mean."
+  tags: [diffusion, amortisation]
+- q: "Fair CRPS of an ensemble: change and reason."
+  a: "Divide the pair sum by \\(2M(M-1)\\) instead of \\(2M^2\\). The ordinary one is too large by \\(\\mathbb E|X-X'|/2M\\) (factor \\(1+1/M\\) for a perfect normal ensemble) and prefers a spread of 0.825 for \\(M=10\\)."
+  tags: [scoring, ensembles]
+- q: "Interval from smallest to largest of \\(M\\) members: coverage, and \\(M\\) for 95 %."
+  a: "\\((M-1)/(M+1)\\) if the truth is exchangeable with the members; \\(M=39\\)."
+  tags: [ensembles, coverage]
+- q: "INTEGRATIVE. A diffusion sampler with likelihood guidance delivers maps of fluorescence with an ensemble per pixel. Name the checks you would require before its spread is called an uncertainty, and what none of them covers."
+  a: "Ranks and coverage on simulated pairs, for F and for the combination the camera measures, since errors hide in prior-dominated marginals; a fair score against a reference (ranks alone pass for the prior); stochastic against deterministic sampler; a low-dimensional case against a grid or HMC with its effective sample size; behaviour when the noise level changes, worst where data are good. Not covered: whether simulator, prior and the error terms in the likelihood (common calibration, band depth) are those of the instrument."
+  tags: [integrative, diffusion, validation]

@@ -1,0 +1,33 @@
+- q: "Posterior of the state when the forward model is an emulator with mean \\(m(x)\\) and covariance \\(S_{em}(x)\\)."
+  a: "\\(p(x|y)\\propto p(x)\\,N(y;m(x),S_\\epsilon+S_{em}(x))\\): integrate over the unknown value \\(f(x)\\). Exact for one pixel, also for non-linear \\(m\\)."
+  tags: [emulator, optimal-estimation]
+- q: "The two things that adding \\(S_{em}\\) to \\(S_\\epsilon\\) does in a retrieval, and which one survives with two bands, two unknowns and a flat prior."
+  a: "It re-weights the channels and widens the uncertainty. With \\(K\\) square and a flat prior \\(G=K^{-1}\\) for any covariance: only the widening survives."
+  tags: [emulator, optimal-estimation]
+- q: "Error covariance of a naive inversion that ignored the emulator error (linear case)."
+  a: "\\(\\hat S_n+G_nS_{em}G_n^\\top\\). It states only \\(\\hat S_n\\)."
+  tags: [emulator, budget]
+- q: "Why must \\(\\log|C(x)|\\) stay in the objective when the covariance depends on the state?"
+  a: "At the truth the mean gradient of the misfit is \\(-\\mathrm{tr}(C^{-1}\\partial_kC)\\); \\(\\log|C|\\) cancels it. Without it the estimate drifts towards states where the emulator is less certain."
+  tags: [emulator, likelihood]
+- q: "First-order displacement of the estimate if \\(\\log|C|\\) is dropped."
+  a: "\\(\\tfrac12\\hat S\\,t\\) with \\(t_k=\\mathrm{tr}(C^{-1}\\partial_kC)\\). For one state element it is at most \\(\\tfrac12\\sum_j\\hat s|\\partial\\log v_j|\\) posterior standard deviations."
+  tags: [emulator, likelihood]
+- q: "Why does emulator error not average down over a plot?"
+  a: "It is one smooth function of the state evaluated at nearly the same point for every pixel. The mean keeps \\(G\\bar S_{em}G^\\top\\), with \\(\\bar S_{em}\\) the average of \\(S_{em}(x_p,x_q)\\) over all pairs."
+  tags: [emulator, correlation]
+- q: "How to validate an emulator for a retrieval."
+  a: "On held-out runs: the error of the product \\(g^\\top(f-m)\\), its stated standard deviation, and the mean of \\(e^\\top C^{-1}e\\) against the number of channels. Per-channel percentages hide the differences between channels."
+  tags: [emulator, validation]
+- q: "Error bound from a physics residual for \\(u'=-\\kappa u\\), \\(\\kappa\\ge0\\)."
+  a: "\\(|e(z)|\\le T(z)|e(0)|+\\int_0^z|\\rho|ds\\). It needs the residual on the whole interval, the boundary error, the right equation, and stability."
+  tags: [pinn]
+- q: "What does \\(\\sigma_f\\) mean in a Bayesian physics-informed network?"
+  a: "The assumed size of the violation of the equation: a discrepancy prior. Where no measurement constrains the solution, the posterior width reports that assumption."
+  tags: [pinn, discrepancy]
+- q: "A simulator lacks an effect \\(\\Delta\\). When can the retrieval notice, and how does a poor emulator interfere?"
+  a: "Through \\(J_{min}\\sim\\chi'^2_m(\\Delta^\\top M^{-1}\\Delta)\\), \\(M=KS_aK^\\top+S_\\epsilon+S_{em}\\): only the part no state can imitate shows. A larger \\(S_{em}\\) lowers the power."
+  tags: [sim-to-real, emulator]
+- q: "INTEGRATIVE. Name the three errors of a hybrid inversion besides smoothing, what reveals each, and how each behaves in a plot mean."
+  a: "Noise: repeated frames, falls as \\(1/\\sqrt N\\). Emulator: held-out runs of the simulator, stays for pixels of one state. Simulator: a target of known truth or residuals, stays, and no held-out simulation shows it."
+  tags: [integrative, emulator, sim-to-real]

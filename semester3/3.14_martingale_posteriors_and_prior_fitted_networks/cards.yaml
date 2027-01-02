@@ -1,0 +1,33 @@
+- q: "Predictive resampling in three steps."
+  a: "Draw \\(y_{n+1}\\sim P_n\\), update the predictive with it, continue to \\(y_N\\); compute the quantity of interest of \\(y_{1:N}\\); repeat. For \\(N\\to\\infty\\) its distribution is the martingale posterior."
+  tags: [martingale-posterior]
+- q: "What does predictive resampling with the empirical predictive converge to?"
+  a: "Dirichlet(1,…,1) weights on the observed values: the Bayesian bootstrap."
+  tags: [martingale-posterior, bootstrap]
+- q: "Variance of the mean under the Bayesian bootstrap, in the limit and stopped at \\(N\\)."
+  a: "\\(s_n^2/(n+1)\\), with divisor \\(n\\) in \\(s_n^2\\); stopped at \\(N\\), times \\((N-n)/N\\). The ordinary bootstrap has \\(s_n^2/n\\)."
+  tags: [bootstrap]
+- q: "Key step in the proof that the Pólya urn gives Dirichlet weights."
+  a: "A sequence with counts \\(t_j\\) has probability \\((n-1)!\\prod t_j!/(n+T-1)!\\), which equals \\(\\int\\prod w_j^{t_j}\\,\\mathrm{Dir}(dw;1,…,1)\\). Equal laws, then the law of large numbers given \\(w\\)."
+  tags: [bootstrap, derivation]
+- q: "Predictive resampling with a Bayesian posterior predictive returns what, and why?"
+  a: "The posterior. By the chain rule the product of predictives equals \\(\\int\\prod p(y_i|\\theta)\\,\\pi(\\theta|y_{1:n})d\\theta\\), as if one \\(\\theta\\) had been drawn from the posterior."
+  tags: [martingale-posterior, bayes]
+- q: "The martingale condition on predictives."
+  a: "\\(E[P_{i+1}(A)|y_{1:i}]=P_i(A)\\) when \\(y_{i+1}\\sim P_i\\): no revision is foreseeable."
+  tags: [martingale-posterior]
+- q: "What does the martingale condition secure, and what does it not?"
+  a: "Secures: \\(P_i(A)\\) converges, the mean of the limit is \\(P_n(A)\\), every future value has law \\(P_n\\). Not: that the forecast is good or that intervals cover."
+  tags: [martingale-posterior]
+- q: "A prior-fitted network is trained on log loss. What is its expected excess loss over the posterior predictive?"
+  a: "\\(E_{x_*,D}\\,KL(p(\\cdot|x_*,D)\\|q(\\cdot|x_*,D))\\), averaged over datasets from the training prior; zero only for the posterior predictive itself."
+  tags: [pfn, scoring-rules]
+- q: "Best Gaussian output of a prior-fitted network when the posterior predictive is not Gaussian."
+  a: "The Gaussian with the mean and the variance of the posterior predictive (moment matching)."
+  tags: [pfn]
+- q: "How do you separate a wrong prior from an imperfect network when a prior-fitted network fails?"
+  a: "Compare with the exact predictive of the same prior, where it can be computed. Excess score = \\(E\\,KL(p'\\|p)\\) (wrong prior) + \\(E\\log(p/q)\\) (network)."
+  tags: [pfn, misspecification]
+- q: "INTEGRATIVE. A pretrained tabular model gives 90 % intervals for your 40 plots from one flight. Name three sources of failure, and for each the remedy or test."
+  a: "(1) Your noise or structure is outside the training prior: simulate tables like yours and measure coverage, or calibrate by split conformal on held-out plots. (2) The flight shares a calibration error that no row reveals: add the common term from the budget, for \\(F\\) about \\(103.6\\,\\varepsilon_d\\) in the default scene. (3) Plots are not exchangeable with those of another flight: hold out whole flights. Conformal repairs only (1), marginally."
+  tags: [pfn, conformal, calibration-chain]
